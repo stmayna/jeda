@@ -5,11 +5,66 @@
   const schedItems = Array.from(document.querySelectorAll(".sclass, .ttblk"));
   const buttons = Array.from(document.querySelectorAll(".filter"));
   const viewBtns = Array.from(document.querySelectorAll(".viewbtn"));
+  const dayBtns = Array.from(document.querySelectorAll(".daytab"));
+  const sdays = Array.from(document.querySelectorAll(".sday"));
   const countEl = document.getElementById("count");
   const listPane = document.getElementById("sched-list");
   const calPane = document.getElementById("sched-cal");
+  const dayTabs = document.querySelector(".daytabs");
   const cityNames = { banjarbaru: "Banjarbaru", banjarmasin: "Banjarmasin" };
   const params = new URLSearchParams(window.location.search);
+
+  // "Hari ini" = today's weekday in WITA (UTC+8); 0 = Senin … 6 = Minggu
+  const wd = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Makassar", weekday: "short" });
+  const today = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(wd);
+
+  let activeDay = null;
+
+  function dayTabNum(day) {
+    const b = dayBtns.find((x) => x.dataset.day === String(day));
+    return b ? b.querySelector(".n") : null;
+  }
+
+  function updateDayCounts() {
+    for (const day of sdays) {
+      let n = 0;
+      for (const item of day.querySelectorAll(".sclass")) if (!item.hidden) n += 1;
+      const c = day.querySelector(".sday__count");
+      if (c) c.textContent = n + " kelas";
+      const nEl = dayTabNum(day.dataset.day);
+      if (nEl) nEl.textContent = n;
+    }
+  }
+
+  function renderDay() {
+    if (activeDay === null) return;
+    for (const day of sdays) {
+      const on = Number(day.dataset.day) === activeDay;
+      day.hidden = !on;
+      if (!on) continue;
+      const n = [...day.querySelectorAll(".sclass")].filter((li) => !li.hidden).length;
+      const list = day.querySelector(".sday__list");
+      const empty = day.querySelector(".sday__empty");
+      if (list) list.hidden = n === 0;
+      if (empty) empty.hidden = n > 0;
+    }
+  }
+
+  function setDay(day, remember) {
+    if (!dayBtns.some((b) => b.dataset.day === String(day))) day = today >= 0 ? today : 0;
+    activeDay = Number(day);
+    for (const b of dayBtns) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.day) === activeDay));
+    }
+    renderDay();
+    if (remember) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("hari", String(activeDay));
+      history.replaceState(null, "", url);
+    }
+  }
+
+  for (const b of dayBtns) b.addEventListener("click", () => setDay(b.dataset.day, true));
 
   function applyCity(city) {
     let shown = 0;
@@ -21,13 +76,8 @@
     for (const item of schedItems) {
       item.hidden = !(city === "all" || item.dataset.city === city);
     }
-    for (const day of document.querySelectorAll(".sday")) {
-      let n = 0;
-      for (const item of day.querySelectorAll(".sclass")) if (!item.hidden) n += 1;
-      day.hidden = n === 0;
-      const c = day.querySelector(".sday__count");
-      if (c) c.textContent = n + " kelas";
-    }
+    updateDayCounts();
+    renderDay();
     for (const btn of buttons) {
       btn.setAttribute("aria-pressed", String(btn.dataset.filter === city));
     }
@@ -57,6 +107,7 @@
     if (!viewBtns.some((b) => b.dataset.view === view)) view = "list";
     if (listPane) listPane.hidden = view !== "list";
     if (calPane) calPane.hidden = view !== "kalender";
+    if (dayTabs) dayTabs.hidden = view !== "list";
     for (const btn of viewBtns) {
       btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
     }
@@ -72,22 +123,21 @@
     btn.addEventListener("click", () => setView(btn.dataset.view, true));
   }
 
-  // "Hari ini" = today's weekday in WITA (UTC+8); 0 = Senin … 6 = Minggu
-  const wd = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Makassar", weekday: "short" });
-  const today = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(wd);
   if (today >= 0) {
     document
-      .querySelectorAll(`.sday[data-day="${today}"], .tt__day[data-day="${today}"]`)
+      .querySelectorAll(`.sday[data-day="${today}"], .tt__day[data-day="${today}"], .daytab[data-day="${today}"]`)
       .forEach((el) => el.classList.add("is-today"));
-  }
-
-  // List view: start the week at today (Senin..Minggu order rotates), so today's classes are first.
-  if (listPane && today > 0) {
-    for (const day of Array.from(listPane.children)) {
-      if (Number(day.dataset.day) < today) listPane.appendChild(day);
-    }
   }
 
   setCity(params.get("kota") || "all", false);
   setView(params.get("tampilan") || "list", false);
+  if (dayBtns.length) {
+    setDay(params.get("hari") !== null ? params.get("hari") : today >= 0 ? today : 0, false);
+    const active = dayBtns.find((b) => b.getAttribute("aria-pressed") === "true");
+    if (active && dayTabs) {
+      const r = active.getBoundingClientRect();
+      const tr = dayTabs.getBoundingClientRect();
+      dayTabs.scrollLeft += Math.round(r.left - tr.left) - 8;
+    }
+  }
 })();

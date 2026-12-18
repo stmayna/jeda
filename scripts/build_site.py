@@ -112,14 +112,26 @@ def class_ask_link(studio: dict, c: dict) -> str:
     return wa_link(str(studio["whatsapp"]), text)
 
 
+def source_label(classes: list[dict]) -> str:
+    parts = []
+    if any(c.get("source") == "rezerv" for c in classes):
+        parts.append("Rezerv")
+    if any(c.get("source") == "image" for c in classes):
+        parts.append("foto poster studio")
+    return " & ".join(parts) or "data studio"
+
+
 def time_label(c: dict) -> str:
     return f'{c["start"]}–{c["end"]}' if c.get("end") else str(c["start"])
 
 
 def studio_short(name: str) -> str:
+    """Short label for tight timetable blocks (BJB/BJM instead of the full city name)."""
     for suffix in (" Studio", " Club"):
         if name.endswith(suffix):
-            return name[: -len(suffix)]
+            name = name[: -len(suffix)]
+    name = name.replace(" Movement ", " ")
+    name = name.replace("Banjarbaru", "BJB").replace("Banjarmasin", "BJM")
     return name
 
 
@@ -222,7 +234,7 @@ def render_card(s: dict, sched_count: int = 0) -> str:
 def render_list_item(c: dict, studio: dict) -> str:
     lvl = LEVEL_LABEL.get(str(c.get("level")))
     chip = f' <span class="chip chip--lvl">{esc(lvl)}</span>' if lvl else ""
-    coach = f' · {esc(c["coach"])}' if c.get("coach") else ""
+    coach = f' · <span class="sclass__coach">{esc(c["coach"]).replace(" ", "&nbsp;")}</span>' if c.get("coach") else ""
     aria = f'Tanya {c["name"]} hari {DAY_NAMES[c["weekday"]]} jam {c["start"]} ke {studio["name"]} via WhatsApp'
     return f"""      <li class="sclass" data-city="{esc(studio['city'])}">
         <span class="sclass__time">{esc(time_label(c))}</span>
@@ -236,11 +248,13 @@ def render_list_item(c: dict, studio: dict) -> str:
 
 def render_day_block(day: int, items: list[dict], studios_by_id: dict) -> str:
     name = DAY_NAMES[day]
+    empty = '      <p class="sday__empty"{hidden}>Belum ada kelas. <a href="#studios">Lihat daftar studio →</a></p>'
     if items:
         rows = "\n".join(render_list_item(c, studios_by_id[c["studio_id"]]) for c in items)
-        body = f'      <ul class="sday__list">\n{rows}\n      </ul>'
+        body = (f'      <ul class="sday__list">\n{rows}\n      </ul>\n      '
+                + empty.format(hidden=" hidden"))
     else:
-        body = '      <p class="sday__empty">Belum ada kelas. <a href="#studios">Lihat daftar studio →</a></p>'
+        body = empty.format(hidden="")
     return f"""    <section class="sday" data-day="{day}" aria-label="{name}">
       <div class="sday__head">
         <h3 class="sday__name">{name}</h3>
@@ -316,7 +330,7 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
     names = " &amp; ".join(esc(s["name"]) for s in have)
     others = len(studios) - len(have)
     other_line = f' · <a href="#studios">{others} studio lain belum ada jadwal →</a>' if others else ""
-    sub = f"{len(classes)} kelas dari {len(have)} studio: {names}{other_line}"
+    sub = f"{len(classes)} kelas dari {len(have)} studio{other_line}"
     last = max(c["last_verified"] for c in classes)
 
     days = []
@@ -332,6 +346,12 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
         for s in have
     )
     cal = render_timetable(classes, studios_by_id)
+    day_counts = {d: sum(1 for c in classes if c["weekday"] == d) for d in range(7)}
+    tabs = "\n".join(
+        f'      <button type="button" class="daytab" data-day="{d}" aria-pressed="false">{DAY_NAMES[d]} '
+        f'<span class="n">{day_counts[d]}</span></button>'
+        for d in range(7)
+    )
 
     return f"""  <section class="sched" id="jadwal" aria-labelledby="sched-title">
     <div class="sched__head">
@@ -346,6 +366,10 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
     </div>
     <p class="sched__legend">{legend}</p>
 
+    <div class="daytabs" role="group" aria-label="Pilih hari">
+{tabs}
+    </div>
+
     <div id="sched-list" class="sched-list">
 {chr(10).join(days)}
     </div>
@@ -355,7 +379,7 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
 {cal}
     </div>
 
-    <p class="sched__note">Dari foto poster studio, {esc(date_label(last))} — jadwal bisa berubah; konfirmasi dulu sebelum berangkat.</p>
+    <p class="sched__note">Sumber: {esc(source_label(classes))} · {esc(date_label(last))} — jadwal bisa berubah; konfirmasi dulu sebelum berangkat.</p>
   </section>"""
 
 
@@ -390,9 +414,17 @@ def main() -> None:
     n_bjb = sum(1 for s in studios if s["city"] == "banjarbaru")
     n_bjm = sum(1 for s in studios if s["city"] == "banjarmasin")
 
+    n_sched = sum(1 for s in studios if counts.get(s["id"], 0))
+    sched_notice = (
+        f"jadwal mingguan sudah ada untuk {n_sched} dari {len(studios)} studio "
+        f"(sumber: {source_label(classes)}, {date_label(max(c['last_verified'] for c in classes))}) — "
+        f"{len(studios) - n_sched} studio lain belum, ditandai <em>tanya studio</em>."
+    ) if classes else "jadwal kelas belum ada — semua studio ditandai <em>tanya studio</em>."
+
     page = (
         template.replace("{{STUDIO_CARDS}}", cards)
         .replace("{{SCHEDULE_SECTION}}", render_schedule_section(classes, studios, studios_by_id))
+        .replace("{{SCHED_NOTICE}}", sched_notice)
         .replace("{{N_ALL}}", str(n_all))
         .replace("{{N_BJB}}", str(n_bjb))
         .replace("{{N_BJM}}", str(n_bjm))
