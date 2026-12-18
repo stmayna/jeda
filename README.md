@@ -28,10 +28,21 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 |---|---|
 | `AGENTS.md` | Project context + rules for coding agents (incl. §7a colour palette) |
 | `data/studios.yaml` | 8 studios — contacts, booking links, schedule source |
-| `data/inbox/` | Raw schedule pictures (e.g. WhatsApp catalogue) waiting to be transcribed |
+| `data/inbox/` | Raw schedule pictures (e.g. WhatsApp catalogue) + vision-extracted drafts awaiting review |
 | `site/` | Page template, `style.css`, `app.js` (source) |
 | `scripts/build_site.py` | Builds `docs/` from `site/` + `data/studios.yaml` |
 | `docs/` | Generated static site — served by GitHub Pages |
+
+## Schedule drafts (`data/inbox/`)
+
+Raw schedule photos, plus vision-extracted drafts next to them. Drafts are **not in the app** yet — review the cells, then approve by moving `<studio>.draft.yaml` → `data/schedules/<studio>.yaml`.
+
+| Draft | Images | Classes |
+|---|---|---|
+| `data/inbox/eonni-studio.draft.yaml` | `eonni-studio__jadwal-mingguan.jpg`, `eonni-studio__samap-yoga.jpg` | 21 |
+| `data/inbox/rebatiq-club.draft.yaml` | `rebatiq-club__jadwal-olahraga.jpg` | 4 |
+
+All `source: image`, `confidence: medium`, `last_verified: 2026-12-18`.
 
 ## Data rules
 

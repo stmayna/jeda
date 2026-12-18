@@ -1,0 +1,81 @@
+# DRAFT — vision-extracted from the schedule poster; not yet approved, not shown in the app.
+# Image: data/inbox/rebatiq-club__jadwal-olahraga.jpg
+# Poster: "JADWAL OLAHRAGA" · "Jadwal kelas bisa berubah sewaktu-waktu"
+#         "PENDAFTARAN 0821 666 555 85" (= studios.yaml whatsapp 6282166655585)
+#
+# Review, then approve by moving this file to data/schedules/rebatiq-club.yaml (drop ".draft").
+# weekday: 0 = Senin … 6 = Minggu. start/end: WITA, normalised from "16.40 - 18.00 WITA".
+# style: the poster's class names are not ClassTemplate styles → other (name keeps the poster wording).
+# coach: not printed on this poster → null. level: from the poster's "(beginner friendly)".
+
+- studio_id: rebatiq-club
+  name: PROPS YOGA
+  style: other
+  level: beginner
+  coach: null
+  weekday: 1                 # Selasa
+  start: "16:40"
+  end: "18:00"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/rebatiq-club__jadwal-olahraga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: rebatiq-club
+  name: LUMINOUS YOGA
+  style: other
+  level: beginner
+  coach: null
+  weekday: 2                 # Rabu
+  start: "19:30"
+  end: "20:45"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/rebatiq-club__jadwal-olahraga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: rebatiq-club
+  name: LUMINOUS YOGA
+  style: other
+  level: beginner
+  coach: null
+  weekday: 4                 # Jumat
+  start: "19:30"
+  end: "20:45"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/rebatiq-club__jadwal-olahraga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: rebatiq-club
+  name: FATLOSS EXERCISE
+  style: other
+  level: beginner
+  coach: null
+  weekday: 5                 # Sabtu
+  start: "09:00"
+  end: "10:15"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/rebatiq-club__jadwal-olahraga.jpg
+  last_verified: 2026-12-18
+  confidence: medium

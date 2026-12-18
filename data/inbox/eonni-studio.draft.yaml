@@ -1,0 +1,389 @@
+# DRAFT — vision-extracted from two EONNI Studio schedule pictures; not yet approved, not shown in the app.
+# Image 1: data/inbox/eonni-studio__jadwal-mingguan.jpg — "Eonni Studio" weekly grid (Senin–Sabtu, 14 classes)
+# Image 2: data/inbox/eonni-studio__samap-yoga.jpg — poster "SAMAP YOGA SCHEDULE" carrying EONNI Studio's own
+#          contacts (@eonnistudio_bjm · WA 0812-5599-6773). Filed under eonni-studio — please confirm it belongs here.
+#          Poster notes: "*PRIVATE CLASS BY REQUEST"; "Lv. 1" mapped to level: beginner.
+#
+# Review, then approve by moving this file to data/schedules/eonni-studio.yaml (drop ".draft").
+# weekday: 0 = Senin … 6 = Minggu. start: WITA, normalised from "Jam 09.00" / "09.00 AM" (periods → "09:00").
+# end: not printed on either poster → null. style: poster class names are not ClassTemplate styles → other.
+
+# ---- eonni-studio__jadwal-mingguan.jpg — weekly grid (Senin–Sabtu) ----
+- studio_id: eonni-studio
+  name: "Trampoline"
+  style: other
+  level: unknown
+  coach: "Molly"
+  weekday: 0                 # Senin
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Yoga Prenatal"
+  style: prenatal
+  level: unknown
+  coach: "Lala"
+  weekday: 0                 # Senin
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Mat Pilates"
+  style: mat_pilates
+  level: unknown
+  coach: "Nina"
+  weekday: 0                 # Senin
+  start: "17:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Mat Pilates Spine Corrector"
+  style: mat_pilates
+  level: unknown
+  coach: "Nina"
+  weekday: 1                 # Selasa
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Mat Pilates Spine Corrector"
+  style: mat_pilates
+  level: unknown
+  coach: "Nina"
+  weekday: 1                 # Selasa
+  start: "10:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Barre Intensity"
+  style: barre
+  level: unknown
+  coach: "Febry"
+  weekday: 1                 # Selasa
+  start: "17:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Hatha Yoga"
+  style: hatha
+  level: unknown
+  coach: "Maureen"
+  weekday: 2                 # Rabu
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Mat Pilates Konnecting Band"
+  style: mat_pilates
+  level: unknown
+  coach: "Maureen"
+  weekday: 2                 # Rabu
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Mat Pilates"
+  style: mat_pilates
+  level: unknown
+  coach: "Nina"
+  weekday: 3                 # Kamis
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Trampoline"
+  style: other
+  level: unknown
+  coach: "Molly"
+  weekday: 3                 # Kamis
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Trampoline"
+  style: other
+  level: unknown
+  coach: "Molly"
+  weekday: 3                 # Kamis
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Yoga"
+  style: other
+  level: unknown
+  coach: "Nina"
+  weekday: 4                 # Jumat
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Hatha Yoga"
+  style: hatha
+  level: unknown
+  coach: "Maureen"
+  weekday: 5                 # Sabtu
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Pound Fit"
+  style: other
+  level: unknown
+  coach: "Tuti"
+  weekday: 5                 # Sabtu
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__jadwal-mingguan.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+# ---- eonni-studio__samap-yoga.jpg — "SAMAP YOGA SCHEDULE" poster (Selasa, Rabu, Jumat, Sabtu) ----
+- studio_id: eonni-studio
+  name: "Alignment Yoga Lv. 1"
+  style: other
+  level: beginner
+  coach: "Chendra"
+  weekday: 1                 # Selasa
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__samap-yoga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Alignment Yoga Lv. 1"
+  style: other
+  level: beginner
+  coach: "Chendra"
+  weekday: 1                 # Selasa
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__samap-yoga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Alignment Yoga Lv. 1"
+  style: other
+  level: beginner
+  coach: "Chendra"
+  weekday: 2                 # Rabu
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__samap-yoga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Alignment Yoga Lv. 1"
+  style: other
+  level: beginner
+  coach: "Maureen"
+  weekday: 2                 # Rabu
+  start: "19:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__samap-yoga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Alignment Yoga Lv. 1"
+  style: other
+  level: beginner
+  coach: "Maureen"
+  weekday: 4                 # Jumat
+  start: "08:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__samap-yoga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Alignment Yoga Lv. 1"
+  style: other
+  level: beginner
+  coach: "Chendra"
+  weekday: 4                 # Jumat
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__samap-yoga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: eonni-studio
+  name: "Alignment Yoga Lv. 1"
+  style: other
+  level: beginner
+  coach: "Chendra"
+  weekday: 5                 # Sabtu
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/eonni-studio__samap-yoga.jpg
+  last_verified: 2026-12-18
+  confidence: medium
