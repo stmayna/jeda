@@ -8,7 +8,9 @@ Status: MVP — the studio directory is live on GitHub Pages. Schedules for 2 st
 
 **https://stmayna.github.io/jeda/** — static, Bahasa Indonesia, no accounts, no analytics, no cookies.
 
-- City filter (Semua / Banjarbaru / Banjarmasin), shareable via `?kota=banjarbaru`
+- City filter (Semua / Banjarbaru / Banjarmasin), shareable via `?kota=banjarbaru` — applies to the schedule and the cards
+- **Weekly schedule** (`#jadwal`, from `data/schedules/`): **Daftar** (per day, starts at today with a "Hari ini" badge) and **Kalender** (rows = start time, columns = Senin–Minggu); share via `?tampilan=kalender`
+- Each class row / calendar block links to a wa.me chat prefilled with that class (day, time, studio)
 - Each studio card: "Tanya jadwal via WhatsApp" button with a prefilled message, schedule/booking link, Instagram, map
 - Nothing is invented: unknown values show as "tanya studio"
 
@@ -31,7 +33,7 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 | `data/schedules/` | Weekly class templates per studio (approved) |
 | `data/inbox/` | Raw schedule photos (source_ref for `data/schedules/`); new photos land here first |
 | `site/` | Page template, `style.css`, `app.js` (source) |
-| `scripts/build_site.py` | Builds `docs/` from `site/` + `data/studios.yaml` |
+| `scripts/build_site.py` | Builds `docs/` from `site/` + `data/studios.yaml` + `data/schedules/*.yaml` |
 | `docs/` | Generated static site — served by GitHub Pages |
 
 ## Schedules (`data/schedules/`)

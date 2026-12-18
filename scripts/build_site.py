@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the Jeda static site into docs/ (served by GitHub Pages).
 
-Source:  site/  +  data/studios.yaml
-Output:  docs/index.html, docs/assets/*, docs/data/studios.json
+Source:  site/ + data/studios.yaml + data/schedules/*.yaml
+Output:  docs/index.html, docs/assets/*, docs/data/studios.json, docs/data/schedules.json
 
 Usage:
     uv run --with pyyaml python scripts/build_site.py
@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
 import subprocess
 from datetime import datetime, timedelta, timezone
@@ -21,21 +22,37 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "studios.yaml"
+SCHED_DIR = ROOT / "data" / "schedules"
 SRC = ROOT / "site"
 OUT = ROOT / "docs"
 
 CITY_LABEL = {"banjarbaru": "Banjarbaru", "banjarmasin": "Banjarmasin"}
 PLATFORM_LABEL = {"instagram": "Instagram", "rezerv": "Rezerv", "whatsapp": "WhatsApp"}
 MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+DAY_NAMES = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+LEVEL_LABEL = {"beginner": "Pemula", "all": "Semua level", "intermediate": "Menengah", "advanced": "Mahir"}
 REQUIRED = [
     "id", "name", "city", "maps_url", "instagram", "whatsapp",
     "booking_url", "booking_platform", "schedule_source",
     "categories", "amenities", "drop_in_price", "price_note", "notes",
 ]
+SCHED_REQUIRED = [
+    "studio_id", "name", "style", "level", "coach", "weekday", "start", "end",
+    "price", "capacity", "women_only", "valid_from", "valid_until",
+    "source", "source_ref", "last_verified", "confidence",
+]
+TIME_RE = re.compile(r"^\d{2}:\d{2}$")
+UNKNOWN_DURATION = 60   # minutes drawn on the calendar when a poster lists only the start time
 
 
 def esc(value) -> str:
     return html.escape(str(value), quote=True)
+
+
+def date_label(v) -> str:
+    if isinstance(v, str):
+        return v
+    return f"{v.day} {MONTHS_ID[v.month - 1]} {v.year}"
 
 
 def check(studios: list[dict]) -> None:
@@ -55,6 +72,62 @@ def wa_link(number: str, text: str) -> str:
     return f"https://wa.me/{number}?text={quote(text, safe='')}"
 
 
+def to_min(value: str) -> int:
+    h, m = str(value).split(":")
+    return int(h) * 60 + int(m)
+
+
+def load_schedules(studios_by_id: dict) -> list[dict]:
+    classes: list[dict] = []
+    if not SCHED_DIR.is_dir():
+        return classes
+    for path in sorted(SCHED_DIR.glob("*.yaml")):
+        rows = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        for i, c in enumerate(rows):
+            where = f"{path.name}[{i}]"
+            missing = [k for k in SCHED_REQUIRED if k not in c]
+            if missing:
+                raise SystemExit(f"{where}: missing fields {missing}")
+            if c["studio_id"] not in studios_by_id:
+                raise SystemExit(f"{where}: unknown studio_id {c['studio_id']!r}")
+            if c["weekday"] not in range(7):
+                raise SystemExit(f"{where}: weekday must be 0-6")
+            if not TIME_RE.match(str(c["start"])):
+                raise SystemExit(f"{where}: start must be HH:MM")
+            if c["end"] and not TIME_RE.match(str(c["end"])):
+                raise SystemExit(f"{where}: end must be HH:MM or null")
+            c["_s"] = to_min(c["start"])
+            c["_e"] = to_min(c["end"]) if c["end"] else c["_s"] + UNKNOWN_DURATION
+            if c["_e"] <= c["_s"]:
+                raise SystemExit(f"{where}: end must be after start")
+            classes.append(c)
+    return classes
+
+
+def class_ask_link(studio: dict, c: dict) -> str:
+    text = (
+        f"Halo {studio['name']}, saya lihat jadwal {c['name']} hari {DAY_NAMES[c['weekday']]} "
+        f"jam {c['start']} di Jeda. Masih ada slot drop-in? Terima kasih."
+    )
+    return wa_link(str(studio["whatsapp"]), text)
+
+
+def time_label(c: dict) -> str:
+    return f'{c["start"]}–{c["end"]}' if c.get("end") else str(c["start"])
+
+
+def studio_short(name: str) -> str:
+    for suffix in (" Studio", " Club"):
+        if name.endswith(suffix):
+            return name[: -len(suffix)]
+    return name
+
+
+def pretty_name(name: str) -> str:
+    """Keep "Lv. 1" together when the name wraps (non-breaking space)."""
+    return re.sub(r"Lv\.\s*(\d+)", "Lv.\u00a0\\1", str(name))
+
+
 def price_fact(studio: dict) -> tuple[str, bool]:
     """Return (label, is_unknown) for the drop-in price."""
     price = studio.get("drop_in_price")
@@ -69,7 +142,7 @@ def price_fact(studio: dict) -> tuple[str, bool]:
     return note, True
 
 
-def render_card(s: dict) -> str:
+def render_card(s: dict, sched_count: int = 0) -> str:
     name = s["name"]
     city = s["city"]
 
@@ -104,11 +177,17 @@ def render_card(s: dict) -> str:
         ghost = ""
 
     notes = []
-    if schedule_url == "image":
+    if schedule_url == "image" and not sched_count:
         notes.append("Jadwal kelas ada di katalog WhatsApp — minta fotonya lewat chat.")
     if str(s.get("notes") or "").strip():
         notes.append(str(s["notes"]).strip())
     note_html = "\n".join(f'      <p class="note">{esc(n)}</p>' for n in notes)
+
+    schedline = (
+        f'\n      <p class="schedlink"><a href="#jadwal">Lihat jadwal mingguan: {sched_count} kelas →</a></p>'
+        if sched_count
+        else ""
+    )
 
     links = []
     if s.get("instagram"):
@@ -128,7 +207,7 @@ def render_card(s: dict) -> str:
       <dl class="facts">
         <div><dt>Harga drop-in</dt><dd{dd_class}>{esc(price)}</dd></div>
         <div><dt>Booking</dt><dd>{esc(platform)}</dd></div>
-      </dl>
+      </dl>{schedline}
 {note_html}
       <div class="actions">
         <a class="btn btn--primary" href="{esc(wa)}" target="_blank" rel="noopener">Tanya jadwal via WhatsApp</a>
@@ -138,11 +217,151 @@ def render_card(s: dict) -> str:
     </article>"""
 
 
+# --------------------------------------------------------------------------- schedule views
+
+def render_list_item(c: dict, studio: dict) -> str:
+    lvl = LEVEL_LABEL.get(str(c.get("level")))
+    chip = f' <span class="chip chip--lvl">{esc(lvl)}</span>' if lvl else ""
+    coach = f' · {esc(c["coach"])}' if c.get("coach") else ""
+    aria = f'Tanya {c["name"]} hari {DAY_NAMES[c["weekday"]]} jam {c["start"]} ke {studio["name"]} via WhatsApp'
+    return f"""      <li class="sclass" data-city="{esc(studio['city'])}">
+        <span class="sclass__time">{esc(time_label(c))}</span>
+        <div class="sclass__body">
+          <p class="sclass__name">{esc(pretty_name(c['name']))}{chip}</p>
+          <p class="sclass__meta">{esc(studio['name'])}{coach}</p>
+        </div>
+        <a class="sclass__ask" href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">Tanya</a>
+      </li>"""
+
+
+def render_day_block(day: int, items: list[dict], studios_by_id: dict) -> str:
+    name = DAY_NAMES[day]
+    if items:
+        rows = "\n".join(render_list_item(c, studios_by_id[c["studio_id"]]) for c in items)
+        body = f'      <ul class="sday__list">\n{rows}\n      </ul>'
+    else:
+        body = '      <p class="sday__empty">Belum ada kelas.</p>'
+    return f"""    <section class="sday" data-day="{day}" aria-label="{name}">
+      <div class="sday__head">
+        <h3 class="sday__name">{name}</h3>
+        <span class="sday__count">{len(items)} kelas</span>
+        <span class="sday__today">Hari ini</span>
+      </div>
+{body}
+    </section>"""
+
+
+def render_tt_block(c: dict, studio: dict) -> str:
+    short = studio_short(studio["name"])
+    coach = f'<span class="ttblk__coach">{esc(c["coach"])}</span>' if c.get("coach") else ""
+    aria = (
+        f'{c["name"]} — {DAY_NAMES[c["weekday"]]} {c["start"]}, {studio["name"]}. '
+        "Buka WhatsApp untuk tanya."
+    )
+    return (
+        f'<a class="ttblk" data-city="{esc(studio["city"])}" '
+        f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">'
+        f'<span class="ttblk__name">{esc(pretty_name(c["name"]))}</span>'
+        f'<span class="ttblk__studio">{esc(short)}</span>{coach}</a>'
+    )
+
+
+def render_timetable(classes: list[dict], studios_by_id: dict) -> str:
+    """Kalender view: rows = class start times (WITA), columns = Senin..Minggu."""
+    starts = sorted({c["_s"] for c in classes})
+    head_cells = "".join(
+        f'<th scope="col" class="tt__day" data-day="{day}">{DAY_NAMES[day]}</th>'
+        for day in range(7)
+    )
+    rows = []
+    for s in starts:
+        label = f"{s // 60:02d}:{s % 60:02d}"
+        cells = []
+        for day in range(7):
+            items = sorted(
+                (c for c in classes if c["weekday"] == day and c["_s"] == s),
+                key=lambda c: (c["studio_id"], c["name"]),
+            )
+            blocks = "".join(render_tt_block(c, studios_by_id[c["studio_id"]]) for c in items)
+            cells.append(f'          <td>{blocks}</td>')
+        rows.append(
+            "        <tr>\n"
+            f'          <th scope="row" class="tt__time">{label}</th>\n'
+            + "\n".join(cells)
+            + "\n        </tr>"
+        )
+    return "\n".join(
+        [
+            '    <div class="cal">',
+            '      <div class="cal__scroll">',
+            '        <table class="tt">',
+            '          <caption class="sr-only">Jadwal mingguan: kelas per hari dan jam (WITA)</caption>',
+            "          <thead>",
+            f'            <tr><th scope="col" class="tt__corner">WITA</th>{head_cells}</tr>',
+            "          </thead>",
+            "          <tbody>",
+            *rows,
+            "          </tbody>",
+            "        </table>",
+            "      </div>",
+            "    </div>",
+        ]
+    )
+
+
+def render_schedule_section(classes: list[dict], studios: list[dict], studios_by_id: dict) -> str:
+    if not classes:
+        return ""
+    have = [s for s in studios if any(c["studio_id"] == s["id"] for c in classes)]
+    names = " &amp; ".join(esc(s["name"]) for s in have)
+    sub = f"{len(classes)} kelas dari {len(have)} studio: {names}"
+    last = max(c["last_verified"] for c in classes)
+
+    days = []
+    for day in range(7):
+        items = sorted(
+            (c for c in classes if c["weekday"] == day),
+            key=lambda c: (c["_s"], c["_e"], c["studio_id"], c["name"]),
+        )
+        days.append(render_day_block(day, items, studios_by_id))
+
+    legend = " ".join(
+        f'<span class="legend"><span class="legend__dot" data-city="{esc(s["city"])}"></span>{esc(s["name"])}</span>'
+        for s in have
+    )
+    cal = render_timetable(classes, studios_by_id)
+
+    return f"""  <section class="sched" id="jadwal" aria-labelledby="sched-title">
+    <div class="sched__head">
+      <div>
+        <h2 class="sched__title" id="sched-title">Jadwal mingguan</h2>
+        <p class="sched__sub">{sub}</p>
+      </div>
+      <div class="sched__view" role="group" aria-label="Tampilan jadwal">
+        <button type="button" class="viewbtn" data-view="list" aria-pressed="true">Daftar</button>
+        <button type="button" class="viewbtn" data-view="cal" aria-pressed="false">Kalender</button>
+      </div>
+    </div>
+    <p class="sched__legend">{legend}</p>
+
+    <div id="sched-list" class="sched-list">
+{chr(10).join(days)}
+    </div>
+
+    <div id="sched-cal" class="sched-cal" hidden>
+      <p class="cal__hint">Geser ke kanan untuk hari lainnya · ketuk kelas untuk tanya via WhatsApp.</p>
+{cal}
+    </div>
+
+    <p class="sched__note">Dari foto poster studio, {esc(date_label(last))} — jadwal bisa berubah; konfirmasi dulu sebelum berangkat.</p>
+  </section>"""
+
+
 def updated_label() -> str:
-    """Last commit date of the data file, in WITA (UTC+8)."""
+    """Last commit date of anything under data/, in WITA (UTC+8)."""
     try:
         ts = subprocess.check_output(
-            ["git", "-C", str(ROOT), "log", "-1", "--format=%ct", "--", "data/studios.yaml"],
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%ct", "--", "data"],
             text=True,
         ).strip()
         if ts:
@@ -157,14 +376,21 @@ def main() -> None:
     studios = yaml.safe_load(DATA.read_text(encoding="utf-8")) or []
     check(studios)
 
+    studios_by_id = {s["id"]: s for s in studios}
+    classes = load_schedules(studios_by_id)
+    counts: dict[str, int] = {}
+    for c in classes:
+        counts[c["studio_id"]] = counts.get(c["studio_id"], 0) + 1
+
     template = (SRC / "index.html").read_text(encoding="utf-8")
-    cards = "\n".join(render_card(s) for s in studios)
+    cards = "\n".join(render_card(s, counts.get(s["id"], 0)) for s in studios)
     n_all = len(studios)
     n_bjb = sum(1 for s in studios if s["city"] == "banjarbaru")
     n_bjm = sum(1 for s in studios if s["city"] == "banjarmasin")
 
     page = (
         template.replace("{{STUDIO_CARDS}}", cards)
+        .replace("{{SCHEDULE_SECTION}}", render_schedule_section(classes, studios, studios_by_id))
         .replace("{{N_ALL}}", str(n_all))
         .replace("{{N_BJB}}", str(n_bjb))
         .replace("{{N_BJM}}", str(n_bjm))
@@ -194,8 +420,35 @@ def main() -> None:
     (data_out / "studios.json").write_text(
         json.dumps(studios, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    sched_json = [
+        {
+            "studio_id": c["studio_id"],
+            "studio_name": studios_by_id[c["studio_id"]]["name"],
+            "city": studios_by_id[c["studio_id"]]["city"],
+            "name": c["name"],
+            "style": c["style"],
+            "level": c["level"],
+            "coach": c["coach"],
+            "weekday": c["weekday"],
+            "start": c["start"],
+            "end": c["end"],
+            "source": c["source"],
+            "source_ref": c["source_ref"],
+            "last_verified": c["last_verified"].isoformat()
+            if hasattr(c["last_verified"], "isoformat")
+            else str(c["last_verified"]),
+            "confidence": c["confidence"],
+        }
+        for c in classes
+    ]
+    (data_out / "schedules.json").write_text(
+        json.dumps(sched_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
-    print(f"Built docs/index.html — {n_all} studios ({n_bjb} Banjarbaru, {n_bjm} Banjarmasin)")
+    print(
+        f"Built docs/index.html — {n_all} studios ({n_bjb} Banjarbaru, {n_bjm} Banjarmasin), "
+        f"{len(classes)} classes from {len(counts)} studio(s)"
+    )
 
 
 if __name__ == "__main__":

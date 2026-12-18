@@ -23,7 +23,7 @@
   </header>
 
   <aside class="notice" aria-label="Catatan data">
-    <strong>Catatan:</strong> jadwal kelas belum semuanya ada online. Yang belum terkonfirmasi ditandai <em>tanya studio</em> — selalu konfirmasi ke studio sebelum berangkat.
+    <strong>Catatan:</strong> jadwal mingguan untuk EONNI Studio &amp; REBATIQ Club sudah ada di bawah (dari foto poster, 18 Des 2026). Studio lain belum — ditandai <em>tanya studio</em>. Selalu konfirmasi ke studio sebelum berangkat.
   </aside>
 
   <section class="controls" aria-label="Filter kota">
@@ -35,13 +35,15 @@
     <p class="count" id="count" role="status" aria-live="polite">{{N_ALL}} studio</p>
   </section>
 
+{{SCHEDULE_SECTION}}
+
   <main id="studios" class="grid">
 {{STUDIO_CARDS}}
   </main>
 
   <footer>
     <p>Jeda — ambil jeda sebentar untuk dirimu.</p>
-    <p>Data: <a href="https://github.com/stmayna/jeda/blob/main/data/studios.yaml">data/studios.yaml</a> · diperbarui {{UPDATED}}</p>
+    <p>Data: <a href="https://github.com/stmayna/jeda/blob/main/data/studios.yaml">data/studios.yaml</a> · <a href="https://github.com/stmayna/jeda/tree/main/data/schedules">data/schedules/</a> · diperbarui {{UPDATED}}</p>
     <p>Semua data bisa berubah — konfirmasi jadwal &amp; harga ke studio dulu ya. <a href="https://github.com/stmayna/jeda">Repo GitHub</a></p>
   </footer>
 </div>
