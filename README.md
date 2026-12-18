@@ -86,7 +86,7 @@ Collected 2026-12-18 — **data only, not rendered in the UI yet**. One YAML per
 
 Rezerv packages: `GET https://customer-api.rezerv.co/v1/pricing/package` with the studio's `Origin`/`Referer` headers; price = `packagePricing.price` (some end in odd digits — as shown on the site). Raw JSON cached in `data/raw/rezerv/packages/<studio>.json` (git-ignored).
 
-Still **no price data**: `eonni-studio` (no printed price list; not asked yet).
+Still **no price data**: `eonni-studio` — price list requested via WhatsApp, waiting for the studio's reply (skipped for now, Mayna 2026-12-18).
 
 ## Data rules
 
