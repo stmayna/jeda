@@ -2,7 +2,7 @@
 
 **Jeda** ("pause") is a drop-in yoga class finder for Banjarbaru and Banjarmasin, South Kalimantan. Open it, see where you can do yoga today, tap through to ask the studio on WhatsApp, and put the class in your calendar.
 
-Status: MVP — the studio directory is live on GitHub Pages. Class schedules are the next step.
+Status: MVP — the studio directory is live on GitHub Pages. Schedules for 2 studios (EONNI Studio, REBATIQ Club) are in `data/schedules/`; the schedule view + Rezerv scraper are next.
 
 ## Live app
 
@@ -28,21 +28,22 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 |---|---|
 | `AGENTS.md` | Project context + rules for coding agents (incl. §7a colour palette) |
 | `data/studios.yaml` | 8 studios — contacts, booking links, schedule source |
-| `data/inbox/` | Raw schedule pictures (e.g. WhatsApp catalogue) + vision-extracted drafts awaiting review |
+| `data/schedules/` | Weekly class templates per studio (approved) |
+| `data/inbox/` | Raw schedule photos (source_ref for `data/schedules/`); new photos land here first |
 | `site/` | Page template, `style.css`, `app.js` (source) |
 | `scripts/build_site.py` | Builds `docs/` from `site/` + `data/studios.yaml` |
 | `docs/` | Generated static site — served by GitHub Pages |
 
-## Schedule drafts (`data/inbox/`)
+## Schedules (`data/schedules/`)
 
-Raw schedule photos, plus vision-extracted drafts next to them. Drafts are **not in the app** yet — review the cells, then approve by moving `<studio>.draft.yaml` → `data/schedules/<studio>.yaml`.
+Weekly class templates (ClassTemplate fields), approved by Mayna 2026-12-18 from photos kept in `data/inbox/`. Not shown in the app yet.
 
-| Draft | Images | Classes |
+| File | Source images (`source_ref`) | Classes |
 |---|---|---|
-| `data/inbox/eonni-studio.draft.yaml` | `eonni-studio__jadwal-mingguan.jpg`, `eonni-studio__samap-yoga.jpg` | 21 |
-| `data/inbox/rebatiq-club.draft.yaml` | `rebatiq-club__jadwal-olahraga.jpg` | 4 |
+| `data/schedules/eonni-studio.yaml` | `data/inbox/eonni-studio__jadwal-mingguan.jpg`, `data/inbox/eonni-studio__samap-yoga.jpg` | 21 |
+| `data/schedules/rebatiq-club.yaml` | `data/inbox/rebatiq-club__jadwal-olahraga.jpg` | 4 |
 
-All `source: image`, `confidence: medium`, `last_verified: 2026-12-18`.
+All `source: image`, `confidence: medium`, `last_verified: 2026-12-18`. Samap Yoga is EONNI Studio's programme (appended to `eonni-studio`).
 
 ## Data rules
 

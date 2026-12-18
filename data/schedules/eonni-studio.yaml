@@ -1,12 +1,11 @@
-# DRAFT — vision-extracted from two EONNI Studio schedule pictures; not yet approved, not shown in the app.
+# data/schedules/eonni-studio.yaml — weekly classes from two EONNI Studio schedule pictures (vision).
 # Image 1: data/inbox/eonni-studio__jadwal-mingguan.jpg — "Eonni Studio" weekly grid (Senin–Sabtu, 14 classes)
-# Image 2: data/inbox/eonni-studio__samap-yoga.jpg — poster "SAMAP YOGA SCHEDULE" carrying EONNI Studio's own
-#          contacts (@eonnistudio_bjm · WA 0812-5599-6773). Filed under eonni-studio — please confirm it belongs here.
+# Image 2: data/inbox/eonni-studio__samap-yoga.jpg — "SAMAP YOGA SCHEDULE" poster (Selasa, Rabu, Jumat, Sabtu, 7 classes).
+#          Samap Yoga is EONNI Studio's programme — confirmed by Mayna 2026-12-18 (poster carries EONNI contacts).
 #          Poster notes: "*PRIVATE CLASS BY REQUEST"; "Lv. 1" mapped to level: beginner.
-#
-# Review, then approve by moving this file to data/schedules/eonni-studio.yaml (drop ".draft").
+# Approved by Mayna 2026-12-18: "Konnecting Band" spelling confirmed; style: other for non-standard class names.
 # weekday: 0 = Senin … 6 = Minggu. start: WITA, normalised from "Jam 09.00" / "09.00 AM" (periods → "09:00").
-# end: not printed on either poster → null. style: poster class names are not ClassTemplate styles → other.
+# end: not printed on either poster → null.
 
 # ---- eonni-studio__jadwal-mingguan.jpg — weekly grid (Senin–Sabtu) ----
 - studio_id: eonni-studio

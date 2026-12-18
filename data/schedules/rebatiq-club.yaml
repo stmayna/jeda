@@ -1,11 +1,9 @@
-# DRAFT — vision-extracted from the schedule poster; not yet approved, not shown in the app.
+# data/schedules/rebatiq-club.yaml — weekly classes from the schedule poster (vision).
 # Image: data/inbox/rebatiq-club__jadwal-olahraga.jpg
 # Poster: "JADWAL OLAHRAGA" · "Jadwal kelas bisa berubah sewaktu-waktu"
 #         "PENDAFTARAN 0821 666 555 85" (= studios.yaml whatsapp 6282166655585)
-#
-# Review, then approve by moving this file to data/schedules/rebatiq-club.yaml (drop ".draft").
+# Approved by Mayna 2026-12-18: poster spelling kept; style: other for non-standard class names.
 # weekday: 0 = Senin … 6 = Minggu. start/end: WITA, normalised from "16.40 - 18.00 WITA".
-# style: the poster's class names are not ClassTemplate styles → other (name keeps the poster wording).
 # coach: not printed on this poster → null. level: from the poster's "(beginner friendly)".
 
 - studio_id: rebatiq-club
