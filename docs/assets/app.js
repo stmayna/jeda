@@ -173,7 +173,7 @@
     const vis = mapMarkers.filter((m) => city === "all" || m.jedaCity === city);
     mapCluster.addLayers(vis);
     if (vis.length === 1) map.setView(vis[0].getLatLng(), 15);
-    else if (vis.length) map.fitBounds(L.featureGroup(vis).getBounds().pad(0.2), { maxZoom: 15 });
+    else if (vis.length) map.fitBounds(L.featureGroup(vis).getBounds().pad(0.12), { maxZoom: 15 });
   }
 
   function initMap() {
@@ -191,7 +191,7 @@
 
     mapCluster = L.markerClusterGroup({
       showCoverageOnHover: false,
-      maxClusterRadius: 42,
+      maxClusterRadius: 60,
       iconCreateFunction: clusterIcon,
     });
     mapCluster.on("clusterclick", (e) => e.layer.zoomToBounds({ padding: [24, 24] }));

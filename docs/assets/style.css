@@ -385,7 +385,7 @@ a { color: inherit; }
   height: 320px; border: 1px solid var(--border); border-radius: var(--radius);
   overflow: hidden; background: var(--pink-light); z-index: 0;
 }
-@media (min-width: 720px) { .leafmap { height: 400px; } }
+@media (min-width: 720px) { .leafmap { height: 460px; } }
 .leaflet-container { font-family: inherit; background: #F1ECE8; }
 .jeda-tiles { filter: saturate(.45) sepia(.05); }
 .jeda-pin-wrap, .jeda-cluster-wrap { background: none; border: 0; }
