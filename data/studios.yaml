@@ -47,7 +47,7 @@
   booking_url: https://agapemovement-id.rezerv.co/timetable
   booking_platform: rezerv
   schedule_source: https://agapemovement-id.rezerv.co/timetable
-  categories: []            # confirm: yoga / pilates / other
+  categories: [pilates]   # Mayna 2026-12-18: pilates
   amenities: []
   drop_in_price: null
   price_note: check Rezerv
@@ -64,7 +64,7 @@
   booking_url: https://samasculptbjb.rezerv.co/timetable
   booking_platform: rezerv
   schedule_source: https://samasculptbjb.rezerv.co/timetable
-  categories: []            # confirm: likely pilates/sculpt, maybe yoga
+  categories: [hot_pilates]   # Mayna 2026-12-18: hot pilates
   amenities: []
   drop_in_price: null
   price_note: check Rezerv
@@ -98,7 +98,7 @@
   booking_url: https://sama-sculpt.rezerv.co/timetable
   booking_platform: rezerv
   schedule_source: https://sama-sculpt.rezerv.co/timetable
-  categories: []
+  categories: [hot_pilates]   # Mayna 2026-12-18: hot pilates
   amenities: []
   drop_in_price: null
   price_note: check Rezerv

@@ -29,7 +29,7 @@ OUT = ROOT / "docs"
 
 CITY_LABEL = {"banjarbaru": "Banjarbaru", "banjarmasin": "Banjarmasin"}
 PLATFORM_LABEL = {"instagram": "Instagram", "rezerv": "Rezerv", "whatsapp": "WhatsApp"}
-CAT_LABEL = {"yoga": "Yoga", "pilates": "Pilates", "mat_pilates": "Mat Pilates", "barre": "Barre", "sculpt": "Sculpt", "aerial": "Aerial", "other": "Lainnya"}
+CAT_LABEL = {"yoga": "Yoga", "pilates": "Pilates", "mat_pilates": "Mat Pilates", "hot_pilates": "Hot Pilates", "barre": "Barre", "sculpt": "Sculpt", "aerial": "Aerial", "other": "Lainnya"}
 MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 DAY_NAMES = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 LEVEL_LABEL = {"beginner": "Pemula", "all": "Semua level", "intermediate": "Menengah", "advanced": "Mahir"}

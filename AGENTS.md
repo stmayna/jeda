@@ -74,7 +74,7 @@ jeda/
 
 ## 5. Data model (implement in `jeda/models.py`)
 
-**Studio** (`data/studios.yaml`): `id` (slug), `name`, `city` (`banjarbaru|banjarmasin`), `maps_url`, `instagram`, `whatsapp` (E.164 digits, no `+`), `booking_url` (nullable), `booking_platform` (`rezerv|whatsapp|instagram|none`), `categories` (list: `yoga|pilates|mat_pilates|barre|sculpt|aerial|other`), `amenities` (list, e.g. `mat_rental`, `shower`, `parking`, `prayer_room`, `women_only`), `drop_in_price` (int IDR, nullable), `price_note`, `notes`.
+**Studio** (`data/studios.yaml`): `id` (slug), `name`, `city` (`banjarbaru|banjarmasin`), `maps_url`, `instagram`, `whatsapp` (E.164 digits, no `+`), `booking_url` (nullable), `booking_platform` (`rezerv|whatsapp|instagram|none`), `categories` (list: `yoga|pilates|mat_pilates|hot_pilates|barre|sculpt|aerial|other`), `amenities` (list, e.g. `mat_rental`, `shower`, `parking`, `prayer_room`, `women_only`), `drop_in_price` (int IDR, nullable), `price_note`, `notes`.
 
 **ClassTemplate** (`data/schedules/<studio>.yaml`, recurring):
 `studio_id`, `name`, `style` (`hatha|vinyasa|yin|restorative|power|aerial|prenatal|mat_pilates|reformer|barre|sculpt|other`), `level` (`beginner|all|intermediate|advanced|unknown`), `coach` (nullable), `weekday` (0=Mon…6=Sun), `start` / `end` (`HH:MM` WITA), `price` (IDR, nullable → falls back to studio), `capacity` (nullable), `women_only` (bool|null), `valid_from` / `valid_until` (dates, nullable), `source` (`manual|rezerv|image|whatsapp`), `source_ref` (URL or image filename), `last_verified` (date), `confidence` (`high|medium|low`).

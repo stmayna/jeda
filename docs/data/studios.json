@@ -53,7 +53,9 @@
     "booking_url": "https://agapemovement-id.rezerv.co/timetable",
     "booking_platform": "rezerv",
     "schedule_source": "https://agapemovement-id.rezerv.co/timetable",
-    "categories": [],
+    "categories": [
+      "pilates"
+    ],
     "amenities": [],
     "drop_in_price": null,
     "price_note": "check Rezerv",
@@ -71,7 +73,9 @@
     "booking_url": "https://samasculptbjb.rezerv.co/timetable",
     "booking_platform": "rezerv",
     "schedule_source": "https://samasculptbjb.rezerv.co/timetable",
-    "categories": [],
+    "categories": [
+      "hot_pilates"
+    ],
     "amenities": [],
     "drop_in_price": null,
     "price_note": "check Rezerv",
@@ -107,7 +111,9 @@
     "booking_url": "https://sama-sculpt.rezerv.co/timetable",
     "booking_platform": "rezerv",
     "schedule_source": "https://sama-sculpt.rezerv.co/timetable",
-    "categories": [],
+    "categories": [
+      "hot_pilates"
+    ],
     "amenities": [],
     "drop_in_price": null,
     "price_note": "check Rezerv",
