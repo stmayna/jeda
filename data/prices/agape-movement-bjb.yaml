@@ -1,0 +1,420 @@
+# data/prices/agape-movement-bjb.yaml — price list collected 2026-12-18 from the Rezerv package page (data only; not in the UI yet).
+# Source: https://agapemovement-id.rezerv.co/package — API GET https://customer-api.rezerv.co/v1/pricing/package (Origin/Referer = https://agapemovement-id.rezerv.co).
+# Prices are `packagePricing.price` as Rezerv returns them (some end in odd digits like …402 — that is what the site shows, not a typo by us).
+# Raw JSON cached in data/raw/rezerv/packages/<studio>.json (git-ignored).
+# per_session is derived (price ÷ sessions), not printed.
+
+studio_id: agape-movement-bjb
+currency: IDR
+source: rezerv
+source_ref: "https://agapemovement-id.rezerv.co/package"
+last_verified: 2026-12-18
+confidence: high
+location: "Agape Movement Citraland, Banjarmasin"
+drop_in_price: 413402
+notes:
+  - "categories are Rezerv's packageCategoryName; items are Rezerv packages (name as listed)."
+  - "terms = validatePlan + validatePlanType (from date of first booking)."
+  - "Agape also has trial packages (FIRST TIMER - TRIAL PACKAGE 3 SESSIONS ONLY 500K) and private 1-on-1 / group packages."
+lists:
+  - name: PROMO
+    title: "PROMO"
+    items:
+      - name: "FIRST TIMER - TRIAL PACKAGE 3 SESSIONS ONLY 500K"
+        price: 500000
+        sessions: 3
+        per_session: 166667
+        terms: "valid 1 months from date of first booking"
+      - name: "12.12 Holiday Season Private 1 on 1 with Senior Mentor Buy 8 Get 2 Free"
+        price: 3591511
+        sessions: 10
+        per_session: 359151
+        terms: "valid 1 months from date of first booking"
+      - name: "12.12 Holiday Season Private 1 on 1 with Junior Mentor Buy 8 Get 2 Free"
+        price: 2833600
+        sessions: 10
+        per_session: 283360
+        terms: "valid 1 months from date of first booking"
+      - name: "12.12 Holiday Season Private 1 on 1 with Trainee Mentor Buy 8 Get 2 Free"
+        price: 2488060
+        sessions: 10
+        per_session: 248806
+        terms: "valid 1 months from date of first booking"
+  - name: Group Reformer with Junior/Senior Mentors
+    title: "Group Reformer with Junior/Senior Mentors"
+    items:
+      - name: "Group Reformer - 1 Class"
+        price: 413402
+        sessions: 1
+        per_session: 413402
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer - 6 Classes (1 Month)"
+        price: 1540000
+        sessions: 6
+        per_session: 256667
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer - 6 Classes (2 Month)"
+        price: 1870000
+        sessions: 6
+        per_session: 311667
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer - 8 Classes (1 Month)"
+        price: 1760000
+        sessions: 8
+        per_session: 220000
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer - 8 Classes (2 Months)"
+        price: 2200000
+        sessions: 8
+        per_session: 275000
+        terms: "valid 2 months from date of first booking"
+      - name: "Group Reformer - 12 Classes (1 Month)"
+        price: 2508000
+        sessions: 12
+        per_session: 209000
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer - 12 Classes (2 Months)"
+        price: 3135000
+        sessions: 12
+        per_session: 261250
+        terms: "valid 2 months from date of first booking"
+      - name: "Group Reformer - 15 Classes (3 Month)"
+        price: 3299999
+        sessions: 15
+        per_session: 220000
+        terms: "valid 3 months from date of first booking"
+      - name: "First Timer 1 Session"
+        price: 352000
+        sessions: 1
+        per_session: 352000
+        terms: "valid 1 months from date of first booking"
+      - name: "First Timer 3 Session"
+        price: 825000
+        sessions: 3
+        per_session: 275000
+        terms: "valid 1 months from date of first booking"
+  - name: Private 1 on 1 with Senior Mentor
+    title: "Private 1 on 1 with Senior Mentor"
+    items:
+      - name: "Private 1 on 1 with Senior Mentor - 1 Session (1 Month)"
+        price: 629365
+        sessions: 1
+        per_session: 629365
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 6 Sessions (1 Month)"
+        price: 3179000
+        sessions: 6
+        per_session: 529833
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 6 Sessions (2 Months)"
+        price: 3278000
+        sessions: 6
+        per_session: 546333
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 8 Sessions (1 Month)"
+        price: 3872000
+        sessions: 8
+        per_session: 484000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 8 Sessions (2 Months)"
+        price: 4158000
+        sessions: 8
+        per_session: 519750
+        terms: "valid 2 months from date of first booking"
+  - name: Private 1 on 2 with Senior Mentor
+    title: "Private 1 on 2 with Senior Mentor"
+    items:
+      - name: "Private 1 on 2 with Senior Mentor - 1 Session (1 Month)"
+        price: 495000
+        sessions: 1
+        per_session: 495000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Senior Mentor - 6 Sessions (1 Month)"
+        price: 2640000
+        sessions: 6
+        per_session: 440000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Senior Mentor - 6 Sessions (2 Months)"
+        price: 2673000
+        sessions: 6
+        per_session: 445500
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 2 with Senior Mentor - 8 Sessions (1 Month)"
+        price: 3212000
+        sessions: 8
+        per_session: 401500
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Senior Mentor - 8 Sessions (2 Months)"
+        price: 3432000
+        sessions: 8
+        per_session: 429000
+        terms: "valid 2 months from date of first booking"
+  - name: Private Group with Senior Mentor
+    title: "Private Group with Senior Mentor"
+    items:
+      - name: "Private Group Reformer with Senior Mentor - 1 Session (1 Month)"
+        price: 1650000
+        sessions: 1
+        per_session: 1650000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private Group Reformer with Senior Mentor - 4 Session (1 Month)"
+        price: 5896000
+        sessions: 4
+        per_session: 1474000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private Group Reformer with Senior Mentor - 6 Sessions (1 Month)"
+        price: 8580000
+        sessions: 6
+        per_session: 1430000
+        terms: "valid 1 months from date of first booking"
+  - name: Private 1 on 1 with Junior Mentor
+    title: "Private 1 on 1 with Junior Mentor"
+    items:
+      - name: "Private 1 on 1 with Junior Mentor - 1 Session (1 Month)"
+        price: 495000
+        sessions: 1
+        per_session: 495000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 4 Sessions (1 Month)"
+        price: 1804000
+        sessions: 4
+        per_session: 451000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 6 Sessions (1 Month)"
+        price: 2530000
+        sessions: 6
+        per_session: 421667
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 6 Sessions (2 Months)"
+        price: 2585000
+        sessions: 6
+        per_session: 430833
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 8 Sessions (1 Month)"
+        price: 3058000
+        sessions: 8
+        per_session: 382250
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 8 Sessions (2 Months)"
+        price: 3264800
+        sessions: 8
+        per_session: 408100
+        terms: "valid 2 months from date of first booking"
+  - name: Private 1 on 2 with Junior Mentor
+    title: "Private 1 on 2 with Junior Mentor"
+    items:
+      - name: "Private 1 on 2 with Junior Mentor - 1 Session (1 Month)"
+        price: 462495
+        sessions: 1
+        per_session: 462495
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Junior Mentor - 6 Sessions (1 Month)"
+        price: 2398660
+        sessions: 6
+        per_session: 399777
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Junior Mentor - 6 Sessions (2 Months)"
+        price: 2475715
+        sessions: 6
+        per_session: 412619
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 2 with Junior Mentor - 8 Sessions (1 Month)"
+        price: 3077250
+        sessions: 8
+        per_session: 384656
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Junior Mentor - 8 Sessions (2 Months)"
+        price: 3173940
+        sessions: 8
+        per_session: 396742
+        terms: "valid 2 months from date of first booking"
+  - name: Private Group with Junior Mentor
+    title: "Private Group with Junior Mentor"
+    items:
+      - name: "Private Group Reformer with Junior Mentor - 1 Session (1 Month)"
+        price: 1430000
+        sessions: 1
+        per_session: 1430000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private Group Reformer with Junior Mentor - 4 Session (1 Month)"
+        price: 5412000
+        sessions: 4
+        per_session: 1353000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private Group Reformer with Junior Mentor - 6 Sessions (1 Month)"
+        price: 7920000
+        sessions: 6
+        per_session: 1320000
+        terms: "valid 1 months from date of first booking"
+  - name: Group Reformer with Trainee Mentor
+    title: "Group Reformer with Trainee Mentor"
+    items:
+      - name: "Group Reformer with Trainee 1 Sessions (1 Month)"
+        price: 299969
+        sessions: 1
+        per_session: 299969
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer with Trainee 3 Session 1 Month"
+        price: 877503
+        sessions: 3
+        per_session: 292501
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer with Trainee 6 Session 1 Month"
+        price: 1189901
+        sessions: 6
+        per_session: 198317
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer with Trainee 8 Session 1 Month"
+        price: 1429208
+        sessions: 8
+        per_session: 178651
+        terms: "valid 1 months from date of first booking"
+  - name: Private 1 on 1 with Trainee Mentor
+    title: "Private 1 on 1 with Trainee Mentor"
+    items:
+      - name: "Private 1 on 1 With Trainee 1 Session 1 Month"
+        price: 401975
+        sessions: 1
+        per_session: 401975
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 With Trainee 2 Session 1 Month"
+        price: 780329
+        sessions: 2
+        per_session: 390164
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 With Trainee 6 Session 1 Month"
+        price: 2175697
+        sessions: 6
+        per_session: 362616
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 With Trainee 8 Session 1 Month"
+        price: 2750422
+        sessions: 8
+        per_session: 343803
+        terms: "valid 1 months from date of first booking"
+  - name: Private Group with Trainee Mentor
+    title: "Private Group with Trainee Mentor"
+    items:
+      - name: "Private Group Reformer with Trainee Instructor - 1 Session"
+        price: 1099999
+        sessions: 1
+        per_session: 1099999
+        terms: "valid 1 months from date of first booking"
+      - name: "Private Group Reformer with Trainee Instructor - 3 Session (1 Month)"
+        price: 3052500
+        sessions: 3
+        per_session: 1017500
+        terms: "valid 1 months from date of first booking"
+      - name: "Private Group Reformer with Trainee Instructor - 6 Session (1 Month)"
+        price: 5975508
+        sessions: 6
+        per_session: 995918
+        terms: "valid 1 months from date of first booking"
+  - name: ALL PILATES STUDIO ACCESS
+    title: "ALL PILATES STUDIO ACCESS"
+    items:
+      - name: "Group Reformer / Chair  - 8 Classes (1 Month)"
+        price: 1936000
+        sessions: 8
+        per_session: 242000
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer / Chair - 12 Classes (1 Month)"
+        price: 2758000
+        sessions: 12
+        per_session: 229833
+        terms: "valid 1 months from date of first booking"
+      - name: "Group Reformer / Chair - 8 Classes (2 Months)"
+        price: 2376000
+        sessions: 8
+        per_session: 297000
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 6 Sessions (1 Month)"
+        price: 3333000
+        sessions: 6
+        per_session: 555500
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 6 Sessions (2 Months)"
+        price: 3432000
+        sessions: 6
+        per_session: 572000
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 8 Sessions (1 Month)"
+        price: 4092000
+        sessions: 8
+        per_session: 511500
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 8 Sessions (2 Months)"
+        price: 4356000
+        sessions: 8
+        per_session: 544500
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 2 with Senior Mentor - 6 Sessions (1 Month)"
+        price: 2750000
+        sessions: 6
+        per_session: 458333
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Senior Mentor - 6 Sessions (2 Months)"
+        price: 2838000
+        sessions: 6
+        per_session: 473000
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 2 with Senior Mentor - 8 Sessions (1 Month)"
+        price: 3388000
+        sessions: 8
+        per_session: 423500
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Senior Mentor - 8 Sessions (2 Months)"
+        price: 3608000
+        sessions: 8
+        per_session: 451000
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 6 Sessions (1 Month)"
+        price: 2794550
+        sessions: 6
+        per_session: 465758
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 6 Sessions (2 Months)"
+        price: 2920995
+        sessions: 6
+        per_session: 486832
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 8 Sessions (1 Month)"
+        price: 3680050
+        sessions: 8
+        per_session: 460006
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 with Junior Mentor - 8 Sessions (2 Months)"
+        price: 3812050
+        sessions: 8
+        per_session: 476506
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 2 with Junior Mentor - 6 Sessions (1 Month)"
+        price: 2508660
+        sessions: 6
+        per_session: 418110
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Junior Mentor - 6 Sessions (2 Months)"
+        price: 2585715
+        sessions: 6
+        per_session: 430952
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 2 with Junior Mentor - 8 Sessions (1 Month)"
+        price: 3187250
+        sessions: 8
+        per_session: 398406
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 2 with Junior Mentor - 8 Sessions (2 Months)"
+        price: 3283940
+        sessions: 8
+        per_session: 410492
+        terms: "valid 2 months from date of first booking"
+      - name: "Private 1 on 1 with Senior Mentor - 4 Sessions (1 Months)"
+        price: 2332000
+        sessions: 4
+        per_session: 583000
+        terms: "valid 1 months from date of first booking"
+      - name: "Private 1 on 1 With Junior 4 Session"
+        price: 1892000
+        sessions: 4
+        per_session: 473000
+        terms: "valid 1 months from date of first booking"

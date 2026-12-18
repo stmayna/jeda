@@ -70,6 +70,22 @@ Samap Yoga is EONNI Studio's programme (appended to `eonni-studio`). Shavasana's
 
 Rezerv's API: `POST https://customer-api.rezerv.co/v1/schedule/multi-select-filter` with `{"selectedDate": "YYYY-MM-DD"}` and `Origin`/`Referer` headers of the studio's `*.rezerv.co` site.
 
+## Prices (`data/prices/`)
+
+Collected 2026-12-18 — **data only, not rendered in the UI yet**. One YAML per studio: `studio_id`, `currency: IDR`, `source` (`image` | `rezerv`), `source_ref`, `last_verified`, `confidence`, `drop_in_price` (single-class price when one exists, else `null`), `location`, `notes`, and `lists[]` (`name`, optional `title`/`source_ref`, `items[]` = `name`, `price`, `sessions`, `per_session`, `terms`). `per_session` is derived (price ÷ sessions) unless the poster prints it.
+
+| File | Source | Items |
+|---|---|---|
+| `data/prices/rebatiq-club.yaml` | `data/inbox/rebatiq-club__pricelist.jpg` (from Mayna) | 3 — REGULER 75.000 / PREMIUM 325.000 / GOLD 490.000 |
+| `data/prices/shavasana-studio.yaml` | Shavasana IG carousel slides in `data/inbox/` | 25 — 17 classes price list · 4 reformer · 3 reformer private · 1 promo |
+| `data/prices/agape-movement-bjb.yaml` | `https://agapemovement-id.rezerv.co/package` (Rezerv) | 73 packages · 12 categories |
+| `data/prices/sama-sculpt-bjb.yaml` | `https://samasculptbjb.rezerv.co/package` (Rezerv) | 4 — Class Pass |
+| `data/prices/sama-sculpt-bjm.yaml` | `https://sama-sculpt.rezerv.co/package` (Rezerv) | 5 — Class Pass + promo 12.12 |
+
+Rezerv packages: `GET https://customer-api.rezerv.co/v1/pricing/package` with the studio's `Origin`/`Referer` headers; price = `packagePricing.price` (some end in odd digits — as shown on the site). Raw JSON cached in `data/raw/rezerv/packages/<studio>.json` (git-ignored).
+
+Still **no price data** (no public price list found yet): `eonni-studio`, `lotus-studio`, `sunshine-yoga`.
+
 ## Data rules
 
 - **Nothing is invented.** Unknown stays `null` (or `price_note: unknown`) and the app shows "tanya studio".

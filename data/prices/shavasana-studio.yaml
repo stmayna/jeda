@@ -1,0 +1,141 @@
+# data/prices/shavasana-studio.yaml — price list collected 2026-12-18 (data only; not in the UI yet).
+# Images (Shavasana IG carousel 26 Nov 2026, kept in data/inbox/): pricelist-kelas, pricelist-reformer, pricelist-reformer-privat, promo-reformer, aturan-paket-reformer.
+# Classes pricelist = flat per-class price (drop-in) 50.000–130.000 depending on class; reformer & private have their own tables.
+# Promo: new year promo periode December - Januari — single drop in Reformer 150K per session.
+
+studio_id: shavasana-studio
+currency: IDR
+source: image
+source_ref: "data/inbox/shavasana-studio__pricelist-kelas.jpg"
+last_verified: 2026-12-18
+confidence: medium
+drop_in_price: null
+notes:
+  - "drop_in_price varies by class (Rp 50.000–130.000) — see lists.classes; no single 'drop-in' price applies."
+  - "Aturan paket reformer (slide aturan-paket-reformer): paket 5x hanya berlaku dengan satu coach (5x Coach Asrina atau 5x Coach Detya); campur → minimal paket 6x (3x Asrina + 3x Detya); paket 10x boleh 5+5 atau 10x dengan satu coach."
+  - "Reformer private 5 Classes (Rp 2.000.000) includes assessment + physiotherapist-designed exercise program."
+  - "per_session is printed on the reformer/private tables; for classes it equals the class price."
+lists:
+  - name: classes
+    title: "CLASSES PRICELIST"
+    source_ref: "data/inbox/shavasana-studio__pricelist-kelas.jpg"
+    items:
+      - name: "Full Body Workout"
+        price: 50000
+        sessions: 1
+        per_session: 50000
+      - name: "Power Burn Workout"
+        price: 50000
+        sessions: 1
+        per_session: 50000
+      - name: "Intro to Vinyasa Yoga"
+        price: 60000
+        sessions: 1
+        per_session: 60000
+      - name: "Hot Body Sculpt"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "Asana Classic Yoga"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "TGIF Flow Yoga"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "After Hour Flow Yoga"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "Sunday Stretch Yoga"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "Arm & Inversion flow"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "Hot Mat Pilates"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "Vinyasa Flow Yoga"
+        price: 75000
+        sessions: 1
+        per_session: 75000
+      - name: "Hatha Bedah Asana Yoga"
+        price: 75000
+        sessions: 1
+        per_session: 75000
+      - name: "Prenatal Yoga (Yoga Hamil)"
+        price: 80000
+        sessions: 1
+        per_session: 80000
+      - name: "Therapy Yoga"
+        price: 85000
+        sessions: 1
+        per_session: 85000
+      - name: "Bedah Asana (SO)"
+        price: 85000
+        sessions: 1
+        per_session: 85000
+      - name: "Aerial Hammock"
+        price: 85000
+        sessions: 1
+        per_session: 85000
+      - name: "Aerial Hoop"
+        price: 130000
+        sessions: 1
+        per_session: 130000
+  - name: reformer
+    title: "REFORMER PILATES PRICELIST"
+    source_ref: "data/inbox/shavasana-studio__pricelist-reformer.jpg"
+    items:
+      - name: "Single Drop-In"
+        price: 200000
+        sessions: 1
+        per_session: 200000
+        terms: "Normal Price"
+      - name: "5 Classes"
+        price: 925000
+        sessions: 5
+        per_session: 185000
+        terms: "expires 30 days"
+      - name: "6 Classes"
+        price: 1110000
+        sessions: 6
+        per_session: 185000
+        terms: "expires 30 days"
+      - name: "10 Classes"
+        price: 1750000
+        sessions: 10
+        per_session: 175000
+        terms: "expires 45 days"
+  - name: reformer_private
+    title: "REFORMER PILATES — PRIVATE PRICELIST"
+    source_ref: "data/inbox/shavasana-studio__pricelist-reformer-privat.jpg"
+    items:
+      - name: "Single Drop-In"
+        price: 350000
+        sessions: 1
+        per_session: 350000
+      - name: "5 Classes"
+        price: 1625000
+        sessions: 5
+        per_session: 325000
+        terms: "30 days"
+      - name: "5 Classes + Assessment + physiotherapist-designed exercise program"
+        price: 2000000
+        sessions: 5
+        per_session: 400000
+        terms: "Assessment + physiotherapist-designed exercise program included"
+  - name: promo
+    title: "REFORMER PILATES PROMO"
+    source_ref: "data/inbox/shavasana-studio__promo-reformer.jpg"
+    items:
+      - name: "Single Drop In"
+        price: 150000
+        sessions: 1
+        per_session: 150000
+        terms: "new year promo periode December - Januari"

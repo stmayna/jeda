@@ -1,0 +1,32 @@
+# data/prices/rebatiq-club.yaml — price list collected 2026-12-18 (data only; not in the UI yet).
+# Image: data/inbox/rebatiq-club__pricelist.jpg (shared by Mayna 2026-12-18)
+# Poster: "DAFTAR HARGA KELAS" — "PAKET DIGUNAKAN & BERAKHIR BULAN BERJALAN"; includes: 1 kali pertemuan olahraga (Yoga / Mat Pilates / Kegel / Fatloss) + Free Recovery 1 LT infused water.
+# per_session is derived (price ÷ sessions), not printed.
+
+studio_id: rebatiq-club
+currency: IDR
+source: image
+source_ref: "data/inbox/rebatiq-club__pricelist.jpg"
+last_verified: 2026-12-18
+confidence: medium
+drop_in_price: 75000
+notes:
+  - "PAKET DIGUNAKAN & BERAKHIR BULAN BERJALAN (paket hangus di akhir bulan berjalan)."
+  - "Semua paket: 1 kali pertemuan olahraga per kredit — Yoga / Mat Pilates / Kegel / Fatloss + Free Recovery 1 LT infused water."
+  - "REGULER = 1 sesi, PREMIUM = 5 sesi, GOLD = 8 sesi."
+lists:
+  - name: packages
+    title: "DAFTAR HARGA KELAS"
+    items:
+      - name: "REGULER"
+        price: 75000
+        sessions: 1
+        per_session: 75000
+      - name: "PREMIUM"
+        price: 325000
+        sessions: 5
+        per_session: 65000
+      - name: "GOLD"
+        price: 490000
+        sessions: 8
+        per_session: 61250

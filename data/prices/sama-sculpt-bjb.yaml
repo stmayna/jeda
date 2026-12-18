@@ -1,0 +1,42 @@
+# data/prices/sama-sculpt-bjb.yaml — price list collected 2026-12-18 from the Rezerv package page (data only; not in the UI yet).
+# Source: https://samasculptbjb.rezerv.co/package — API GET https://customer-api.rezerv.co/v1/pricing/package (Origin/Referer = https://samasculptbjb.rezerv.co).
+# Prices are `packagePricing.price` as Rezerv returns them (some end in odd digits like …402 — that is what the site shows, not a typo by us).
+# Raw JSON cached in data/raw/rezerv/packages/<studio>.json (git-ignored).
+# per_session is derived (price ÷ sessions), not printed.
+
+studio_id: sama-sculpt-bjb
+currency: IDR
+source: rezerv
+source_ref: "https://samasculptbjb.rezerv.co/package"
+last_verified: 2026-12-18
+confidence: high
+location: "Sama Sculpt Banjarbaru"
+drop_in_price: 182301
+notes:
+  - "categories are Rezerv's packageCategoryName; items are Rezerv packages (name as listed)."
+  - "terms = validatePlan + validatePlanType (from date of first booking)."
+  - "Agape also has trial packages (FIRST TIMER - TRIAL PACKAGE 3 SESSIONS ONLY 500K) and private 1-on-1 / group packages."
+lists:
+  - name: Class Pass
+    title: "Class Pass"
+    items:
+      - name: "Drop In"
+        price: 182301
+        sessions: 1
+        per_session: 182301
+        terms: "valid 1 months from date of first booking"
+      - name: "3 Sessions"
+        price: 511720
+        sessions: 3
+        per_session: 170573
+        terms: "valid 1 months from date of first booking"
+      - name: "6 Sessions"
+        price: 989406
+        sessions: 6
+        per_session: 164901
+        terms: "valid 1 months from date of first booking"
+      - name: "12 Sessions"
+        price: 1748978
+        sessions: 12
+        per_session: 145748
+        terms: "valid 1 months from date of first booking"
