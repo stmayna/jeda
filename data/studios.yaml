@@ -29,7 +29,7 @@
   amenities: []
   drop_in_price: null
   price_note: unknown
-  notes: ""
+  notes: "Nomor WhatsApp hanya 12 digit — kalau link-nya tidak jalan, cek Instagram."
 
 - id: agape-movement-bjb
   name: Agape Movement Banjarbaru
@@ -59,7 +59,7 @@
   amenities: []
   drop_in_price: null
   price_note: check Rezerv
-  notes: ""
+  notes: "Instagram dipakai bersama dengan cabang Banjarmasin."
 
 - id: rebatiq-club
   name: REBATIQ Club

@@ -2,7 +2,25 @@
 
 **Jeda** ("pause") is a drop-in yoga class finder for Banjarbaru and Banjarmasin, South Kalimantan. Open it, see where you can do yoga today, tap through to ask the studio on WhatsApp, and put the class in your calendar.
 
-Status: seed stage. This repo holds the studio data while the app is being built.
+Status: MVP — the studio directory is live on GitHub Pages. Class schedules are the next step.
+
+## Live app
+
+**https://stmayna.github.io/jeda/** — static, Bahasa Indonesia, no accounts, no analytics, no cookies.
+
+- City filter (Semua / Banjarbaru / Banjarmasin), shareable via `?kota=banjarbaru`
+- Each studio card: "Tanya jadwal via WhatsApp" button with a prefilled message, schedule/booking link, Instagram, map
+- Nothing is invented: unknown values show as "tanya studio"
+
+### Rebuild
+
+After editing `data/studios.yaml`:
+
+```sh
+uv run --with pyyaml python scripts/build_site.py
+```
+
+Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages serves `docs/`.
 
 ## Repo contents
 
@@ -10,6 +28,9 @@ Status: seed stage. This repo holds the studio data while the app is being built
 |---|---|
 | `data/studios.yaml` | 8 studios — contacts, booking links, schedule source |
 | `data/inbox/` | Raw schedule pictures (e.g. WhatsApp catalogue) waiting to be transcribed |
+| `site/` | Page template, `style.css`, `app.js` (source) |
+| `scripts/build_site.py` | Builds `docs/` from `site/` + `data/studios.yaml` |
+| `docs/` | Generated static site — served by GitHub Pages |
 
 ## Data rules
 
@@ -36,6 +57,6 @@ Status: seed stage. This repo holds the studio data while the app is being built
 
 ## Notes from the seed sheet
 
-- Shavasana's WhatsApp number (`628134016669`) is only 12 digits — double-check before making it a tap-to-chat link.
-- Sama Sculpt's Instagram is shared by both branches.
+- Shavasana's WhatsApp number (`628134016669`) is only 12 digits — flagged in the app (`notes`), double-check before trusting it.
+- Sama Sculpt's Instagram is shared by both branches — noted in the app.
 - Categories for Agape, Sama Sculpt, REBATIQ and EONNI are not confirmed yet.

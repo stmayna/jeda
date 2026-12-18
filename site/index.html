@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeda — yoga drop-in di Banjarbaru &amp; Banjarmasin</title>
+<meta name="description" content="Jeda: cari studio yoga drop-in di Banjarbaru dan Banjarmasin. Kontak WhatsApp, link jadwal, dan peta tiap studio.">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#studios">Langsung ke daftar studio</a>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Banjarbaru · Banjarmasin</p>
+    <h1 class="logo">jeda<span class="dot">.</span></h1>
+    <p class="tagline">Cari kelas yoga yang bisa kamu datangi hari ini.</p>
+    <p class="sub">Drop-in, tanpa langganan, tanpa akun. Pilih kota, pilih studio, lalu tanya jadwal lewat WhatsApp.</p>
+  </header>
+
+  <aside class="notice" aria-label="Catatan data">
+    <strong>Catatan:</strong> jadwal kelas belum semuanya ada online. Yang belum terkonfirmasi ditandai <em>tanya studio</em> — selalu konfirmasi ke studio sebelum berangkat.
+  </aside>
+
+  <section class="controls" aria-label="Filter kota">
+    <div class="filters" role="group" aria-label="Pilih kota">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">Semua <span class="n">{{N_ALL}}</span></button>
+      <button type="button" class="filter" data-filter="banjarbaru" aria-pressed="false">Banjarbaru <span class="n">{{N_BJB}}</span></button>
+      <button type="button" class="filter" data-filter="banjarmasin" aria-pressed="false">Banjarmasin <span class="n">{{N_BJM}}</span></button>
+    </div>
+    <p class="count" id="count" role="status" aria-live="polite">{{N_ALL}} studio</p>
+  </section>
+
+  <main id="studios" class="grid">
+{{STUDIO_CARDS}}
+  </main>
+
+  <footer>
+    <p>Jeda — ambil jeda sebentar untuk dirimu.</p>
+    <p>Data: <a href="https://github.com/stmayna/jeda/blob/main/data/studios.yaml">data/studios.yaml</a> · diperbarui {{UPDATED}}</p>
+    <p>Semua data bisa berubah — konfirmasi jadwal &amp; harga ke studio dulu ya. <a href="https://github.com/stmayna/jeda">Repo GitHub</a></p>
+  </footer>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
