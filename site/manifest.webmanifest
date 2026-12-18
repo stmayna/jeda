@@ -1,0 +1,15 @@
+{
+  "name": "Jeda — yoga drop-in di Banjarbaru & Banjarmasin",
+  "short_name": "Jeda",
+  "description": "Cari kelas yoga drop-in di Banjarbaru dan Banjarmasin.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF6F7",
+  "theme_color": "#F4B6C2",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

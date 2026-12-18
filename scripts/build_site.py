@@ -176,10 +176,18 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
-    assets_out = OUT / "assets"
-    assets_out.mkdir(parents=True, exist_ok=True)
-    for src in sorted((SRC / "assets").iterdir()):
-        shutil.copy2(src, assets_out / src.name)
+    # copy everything under site/ except the template itself (assets/, manifest…)
+    for src in sorted(SRC.iterdir()):
+        if src.name == "index.html":
+            continue
+        dst = OUT / src.name
+        if src.is_dir():
+            dst.mkdir(parents=True, exist_ok=True)
+            for f in sorted(src.iterdir()):
+                if f.is_file():
+                    shutil.copy2(f, dst / f.name)
+        elif src.is_file():
+            shutil.copy2(src, dst)
 
     data_out = OUT / "data"
     data_out.mkdir(exist_ok=True)

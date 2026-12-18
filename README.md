@@ -26,6 +26,7 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 
 | Path | What it is |
 |---|---|
+| `AGENTS.md` | Project context + rules for coding agents (incl. §7a colour palette) |
 | `data/studios.yaml` | 8 studios — contacts, booking links, schedule source |
 | `data/inbox/` | Raw schedule pictures (e.g. WhatsApp catalogue) waiting to be transcribed |
 | `site/` | Page template, `style.css`, `app.js` (source) |
@@ -57,6 +58,6 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 
 ## Notes from the seed sheet
 
-- Shavasana's WhatsApp number (`628134016669`) is only 12 digits — flagged in the app (`notes`), double-check before trusting it.
+- Shavasana's WhatsApp number (`628134016669`, 12 digits) is ready — confirmed by Mayna, 18 Dec 2026; no warning shown.
 - Sama Sculpt's Instagram is shared by both branches — noted in the app.
 - Categories for Agape, Sama Sculpt, REBATIQ and EONNI are not confirmed yet.

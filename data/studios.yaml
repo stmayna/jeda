@@ -21,7 +21,7 @@
   city: banjarbaru
   maps_url: https://share.google/n27GtTc4FWtoZ9cEN
   instagram: https://www.instagram.com/shavasana.wellness
-  whatsapp: "628134016669"   # only 12 digits; double-check this number
+  whatsapp: "628134016669"
   booking_url: null
   booking_platform: instagram
   schedule_source: https://www.instagram.com/share/Iohsb_lwy
@@ -29,7 +29,7 @@
   amenities: []
   drop_in_price: null
   price_note: unknown
-  notes: "Nomor WhatsApp hanya 12 digit — kalau link-nya tidak jalan, cek Instagram."
+  notes: ""
 
 - id: agape-movement-bjb
   name: Agape Movement Banjarbaru
