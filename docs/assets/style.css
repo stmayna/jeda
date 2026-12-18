@@ -231,6 +231,8 @@ a { color: inherit; }
 }
 
 .sched__sub { margin: 4px 0 0; color: var(--text-muted); font-size: .92rem; }
+.sched__sub a { color: var(--rose); text-underline-offset: 2px; }
+.sched__sub a:hover { color: var(--rose-deep); }
 
 .sched__view {
   display: inline-flex; gap: 2px; padding: 3px;
@@ -275,6 +277,7 @@ a { color: inherit; }
 .sday.is-today .sday__today { display: inline-block; }
 
 .sday__empty { margin: 2px 0 6px; color: var(--text-muted); font-size: .88rem; }
+.sday__empty a { color: var(--rose); text-underline-offset: 2px; }
 
 .sday__list { list-style: none; margin: 0; padding: 0; }
 

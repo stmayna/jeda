@@ -240,7 +240,7 @@ def render_day_block(day: int, items: list[dict], studios_by_id: dict) -> str:
         rows = "\n".join(render_list_item(c, studios_by_id[c["studio_id"]]) for c in items)
         body = f'      <ul class="sday__list">\n{rows}\n      </ul>'
     else:
-        body = '      <p class="sday__empty">Belum ada kelas.</p>'
+        body = '      <p class="sday__empty">Belum ada kelas. <a href="#studios">Lihat daftar studio →</a></p>'
     return f"""    <section class="sday" data-day="{day}" aria-label="{name}">
       <div class="sday__head">
         <h3 class="sday__name">{name}</h3>
@@ -314,7 +314,9 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
         return ""
     have = [s for s in studios if any(c["studio_id"] == s["id"] for c in classes)]
     names = " &amp; ".join(esc(s["name"]) for s in have)
-    sub = f"{len(classes)} kelas dari {len(have)} studio: {names}"
+    others = len(studios) - len(have)
+    other_line = f' · <a href="#studios">{others} studio lain belum ada jadwal →</a>' if others else ""
+    sub = f"{len(classes)} kelas dari {len(have)} studio: {names}{other_line}"
     last = max(c["last_verified"] for c in classes)
 
     days = []
