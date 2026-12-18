@@ -56,7 +56,7 @@
   function setView(view, remember) {
     if (!viewBtns.some((b) => b.dataset.view === view)) view = "list";
     if (listPane) listPane.hidden = view !== "list";
-    if (calPane) calPane.hidden = view !== "cal";
+    if (calPane) calPane.hidden = view !== "kalender";
     for (const btn of viewBtns) {
       btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
     }

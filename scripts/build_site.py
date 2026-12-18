@@ -339,7 +339,7 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
       </div>
       <div class="sched__view" role="group" aria-label="Tampilan jadwal">
         <button type="button" class="viewbtn" data-view="list" aria-pressed="true">Daftar</button>
-        <button type="button" class="viewbtn" data-view="cal" aria-pressed="false">Kalender</button>
+        <button type="button" class="viewbtn" data-view="kalender" aria-pressed="false">Kalender</button>
       </div>
     </div>
     <p class="sched__legend">{legend}</p>
