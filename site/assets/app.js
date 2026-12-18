@@ -23,7 +23,9 @@
   let activeDay = null;
   let currentCity = "all";
   let map = null;
-  let mapCluster = null;
+  const cityGroups = {};
+  const cityBounds = {};
+  let shownCity = null;
   const mapMarkers = [];
 
   function dayTabNum(day) {
@@ -168,12 +170,18 @@
   }
 
   function showMapCity(city) {
-    if (!map || !mapCluster) return;
-    mapCluster.clearLayers();
-    const vis = mapMarkers.filter((m) => city === "all" || m.jedaCity === city);
-    mapCluster.addLayers(vis);
-    if (vis.length === 1) map.setView(vis[0].getLatLng(), 15);
-    else if (vis.length) map.fitBounds(L.featureGroup(vis).getBounds().pad(0.12), { maxZoom: 15 });
+    if (!map) return;
+    if (city !== "all" && !cityGroups[city]) city = "all";
+    if (shownCity === city) return;
+    shownCity = city;
+    for (const c of Object.keys(cityGroups)) {
+      const g = cityGroups[c];
+      const want = city === "all" || c === city;
+      if (want && !map.hasLayer(g)) map.addLayer(g);
+      if (!want && map.hasLayer(g)) map.removeLayer(g);
+    }
+    const b = cityBounds[city] || cityBounds.all;
+    if (b) map.fitBounds(b, { animate: false, maxZoom: 15 });
   }
 
   const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
@@ -206,7 +214,7 @@
       .then(() => {
         if (!map || !window.maplibregl || !L.maplibreGL) return;
         let vec;
-        try { vec = L.maplibreGL({ style: VEC_STYLE, attributionControl: false, interactive: false }); } catch (e) { return; }
+        try { vec = L.maplibreGL({ style: VEC_STYLE, attributionControl: false, interactive: false, fadeDuration: 0 }); } catch (e) { return; }
         vec.addTo(map);
         map.attributionControl.addAttribution(VEC_ATTR);
         const gl = vec.getMaplibreMap();
@@ -236,7 +244,7 @@
     try { pts = JSON.parse(mapDataEl.textContent || "[]"); } catch (e) { return; }
     if (!pts.length) return;
 
-    map = L.map(mapEl, { scrollWheelZoom: false });
+    map = L.map(mapEl, { scrollWheelZoom: false, maxZoom: 19 });
     baseRaster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       detectRetina: true,
@@ -244,21 +252,29 @@
       className: "jeda-tiles",
     }).addTo(map);
 
-    mapCluster = L.markerClusterGroup({
-      showCoverageOnHover: false,
-      maxClusterRadius: 60,
-      iconCreateFunction: clusterIcon,
-    });
-    mapCluster.on("clusterclick", (e) => e.layer.zoomToBounds({ padding: [24, 24] }));
+    for (const city of ["banjarbaru", "banjarmasin"]) {
+      const g = L.markerClusterGroup({
+        showCoverageOnHover: false,
+        maxClusterRadius: 60,
+        animate: false,
+        iconCreateFunction: clusterIcon,
+      });
+      g.on("clusterclick", (e) => e.layer.zoomToBounds({ padding: [24, 24] }));
+      cityGroups[city] = g;
+    }
 
     for (const p of pts) {
       const m = L.marker([p.lat, p.lng], { icon: mapPinIcon(p.city), title: p.name, alt: p.name });
       m.jedaCity = p.city;
       m.on("click", () => openStudio(p.id));
       mapMarkers.push(m);
+      if (cityGroups[p.city]) cityGroups[p.city].addLayer(m);
     }
-    map.addLayer(mapCluster);
-    showMapCity(currentCity);
+    for (const city of Object.keys(cityGroups)) {
+      const pc = pts.filter((p) => p.city === city);
+      if (pc.length) cityBounds[city] = L.latLngBounds(pc.map((p) => [p.lat, p.lng])).pad(0.12);
+    }
+    cityBounds.all = L.latLngBounds(pts.map((p) => [p.lat, p.lng])).pad(0.12);
     setTimeout(() => map.invalidateSize(), 250);
     useVectorBase();
   }
