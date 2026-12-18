@@ -93,7 +93,9 @@
     "booking_url": null,
     "booking_platform": "whatsapp",
     "schedule_source": "image",
-    "categories": [],
+    "categories": [
+      "yoga"
+    ],
     "amenities": [],
     "drop_in_price": null,
     "price_note": "unknown",
@@ -151,7 +153,9 @@
     "booking_url": null,
     "booking_platform": "whatsapp",
     "schedule_source": "image",
-    "categories": [],
+    "categories": [
+      "pilates"
+    ],
     "amenities": [],
     "drop_in_price": null,
     "price_note": "unknown",

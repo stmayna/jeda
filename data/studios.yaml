@@ -81,7 +81,7 @@
   booking_url: null
   booking_platform: whatsapp
   schedule_source: image   # schedule picture from WhatsApp catalogue → data/inbox/
-  categories: []
+  categories: [yoga]   # Mayna 2026-12-18: lebih ke yoga
   amenities: []
   drop_in_price: null
   price_note: unknown
@@ -132,7 +132,7 @@
   booking_url: null
   booking_platform: whatsapp
   schedule_source: image   # schedule picture from WhatsApp catalogue → data/inbox/
-  categories: []
+  categories: [pilates]   # Mayna 2026-12-18: pilates
   amenities: []
   drop_in_price: null
   price_note: unknown
