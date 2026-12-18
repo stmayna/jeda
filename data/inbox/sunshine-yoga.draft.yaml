@@ -1,0 +1,155 @@
+# DRAFT — vision-extracted from the Sunshine Studio Instagram weekly schedule; not yet approved, not shown in the app.
+# Image: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+# Source post: https://www.instagram.com/p/DfjrDkXTlPI/ (sunshine_yoga23, 10 Nov 2026) — caption "Ini untuk jadwal kelas di Sunshine Studio ya…"
+# Poster: "SUNSHINE STUDIO — Weekly Schedule" · LOCATION: Wetland Square
+# Review, then approve by moving this file to data/schedules/sunshine-yoga.yaml (drop ".draft").
+#
+# Reading notes:
+# - Time ranges printed ("16.30 - 17.30") → start/end normalised to "16:30"/"17:30" WITA.
+# - No level printed → level: unknown for all. No price printed.
+# - Coach printed as "- Coach Nadya" etc → "Coach " prefix dropped; spelling kept (Checil, Berthy, Yuli, Nadya).
+
+- studio_id: sunshine-yoga
+  name: "Poundfit x Mat Pilates"
+  style: other
+  level: unknown
+  coach: "Nadya"
+  weekday: 0                 # Senin
+  start: "16:30"
+  end: "17:30"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: sunshine-yoga
+  name: "Morning Flow Progression"
+  style: vinyasa
+  level: unknown
+  coach: "Berthy"
+  weekday: 1                 # Selasa
+  start: "08:15"
+  end: "09:30"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: sunshine-yoga
+  name: "Gentle Yoga"
+  style: hatha
+  level: unknown
+  coach: "Berthy"
+  weekday: 2                 # Rabu
+  start: "16:15"
+  end: "17:30"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: sunshine-yoga
+  name: "Vinyasa Yoga"
+  style: vinyasa
+  level: unknown
+  coach: "Checil"
+  weekday: 3                 # Kamis
+  start: "18:00"
+  end: "19:15"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: sunshine-yoga
+  name: "Basic Yoga"
+  style: hatha
+  level: unknown
+  coach: "Berthy"
+  weekday: 4                 # Jumat
+  start: "16:15"
+  end: "17:30"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: sunshine-yoga
+  name: "Hatha Yoga"
+  style: hatha
+  level: unknown
+  coach: "Yuli"
+  weekday: 5                 # Sabtu
+  start: "08:30"
+  end: "09:45"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: sunshine-yoga
+  name: "Hatha Yoga"
+  style: hatha
+  level: unknown
+  coach: "Yuli"
+  weekday: 5                 # Sabtu
+  start: "16:00"
+  end: "17:15"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: sunshine-yoga
+  name: "Morning Glow Yoga"
+  style: other
+  level: unknown
+  coach: "Yuli"
+  weekday: 6                 # Minggu
+  start: "08:00"
+  end: "09:15"
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/sunshine-yoga__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+

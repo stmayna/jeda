@@ -1,0 +1,664 @@
+# DRAFT — vision-extracted from the Shavasana Studio Instagram carousel (8 slides); not yet approved, not shown in the app.
+# Image 1: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg — "DECEMBER MONTHLY CLASSES SCHEDULE" (22 classes)
+# Image 2: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg — "DECEMBER MONTHLY REFORMER PILATES SCHEDULE" (14 classes)
+# Source post: https://www.instagram.com/p/DgOdazkkvbz/ (shavasana.wellness, 26 Nov 2026; cover slide: "SCHEDULE & PRICELIST")
+# Other carousel slides kept in data/inbox/: cover-schedule-pricelist · pricelist-kelas · pricelist-reformer ·
+#   pricelist-reformer-privat · aturan-paket-reformer · promo-reformer (not used for these rows).
+# LEVEL column is coloured dots — legend: charcoal = BEGINNER · pink = ALL LEVEL · rust = INTERMEDIATE.
+# "(SO)" printed after some class names (YOGA ASANA CLASSIC, THERAPY YOGA, BEDAH ASANA) and not explained on the poster — kept in the name as printed.
+# Review, then approve by moving this file to data/schedules/shavasana-studio.yaml (drop ".draft").
+#
+# Reading notes:
+# - Only start times printed → end: null. Times "09.00" → "09:00" (WITA).
+# - Class names, instructors and coaches stay UPPERCASE as printed (poster prints everything uppercase).
+# - Class level from the dot colour matched against the legend.
+# - Dec calendar only (no year/month dates printed beyond "DECEMBER"); pricelist/privat slides not used.
+
+- studio_id: shavasana-studio
+  name: "PRENATAL YOGA (IBU HAMIL)"
+  style: prenatal
+  level: beginner
+  coach: "BIDAN SYIFA"
+  weekday: 0                 # Senin
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM SCULPT"
+  style: reformer
+  level: all
+  coach: "DETYA"
+  weekday: 0                 # Senin
+  start: "10:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM STRETCH"
+  style: reformer
+  level: all
+  coach: "DETYA"
+  weekday: 0                 # Senin
+  start: "11:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM FLOW"
+  style: reformer
+  level: all
+  coach: "ASRINA"
+  weekday: 0                 # Senin
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM STRENGTH"
+  style: reformer
+  level: intermediate
+  coach: "ASRINA"
+  weekday: 0                 # Senin
+  start: "18:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "VINYASA YOGA"
+  style: vinyasa
+  level: all
+  coach: "LYB"
+  weekday: 0                 # Senin
+  start: "19:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "YOGA ASANA CLASSIC (SO)"
+  style: other
+  level: all
+  coach: "DIAZ ADITYA"
+  weekday: 0                 # Senin
+  start: "19:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM FLOW"
+  style: reformer
+  level: beginner
+  coach: "ASRINA"
+  weekday: 1                 # Selasa
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM STRENGTH"
+  style: reformer
+  level: all
+  coach: "ASRINA"
+  weekday: 1                 # Selasa
+  start: "10:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM STRENGTH"
+  style: reformer
+  level: intermediate
+  coach: "ASRINA"
+  weekday: 1                 # Selasa
+  start: "11:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "HOT MAT PILATES"
+  style: mat_pilates
+  level: all
+  coach: "ASRINA"
+  weekday: 1                 # Selasa
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "FULLBODY WORKOUT"
+  style: other
+  level: all
+  coach: "TUTY A"
+  weekday: 1                 # Selasa
+  start: "19:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "THERAPY YOGA (SO)"
+  style: other
+  level: all
+  coach: "LYB"
+  weekday: 1                 # Selasa
+  start: "19:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "INTRO TO VINYASA YOGA"
+  style: vinyasa
+  level: beginner
+  coach: "PUTRI"
+  weekday: 2                 # Rabu
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "AERIAL HAMMOCK"
+  style: aerial
+  level: intermediate
+  coach: "LYB"
+  weekday: 2                 # Rabu
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM FLOW"
+  style: reformer
+  level: all
+  coach: "ASRINA"
+  weekday: 2                 # Rabu
+  start: "18:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "AFTER HOUR FLOW YOGA"
+  style: vinyasa
+  level: all
+  coach: "SISILYA"
+  weekday: 2                 # Rabu
+  start: "19:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "BEDAH ASANA (SO)"
+  style: other
+  level: intermediate
+  coach: "LYB"
+  weekday: 2                 # Rabu
+  start: "19:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM STRENGTH"
+  style: reformer
+  level: all
+  coach: "ASRINA"
+  weekday: 2                 # Rabu
+  start: "19:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "HOT BODY SCULPT"
+  style: sculpt
+  level: all
+  coach: "TUTY A"
+  weekday: 3                 # Kamis
+  start: "08:30"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM SCULPT"
+  style: reformer
+  level: all
+  coach: "DETYA"
+  weekday: 3                 # Kamis
+  start: "16:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "HOT MAT PILATES"
+  style: mat_pilates
+  level: all
+  coach: "DETYA"
+  weekday: 3                 # Kamis
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "AERIAL HAMMOCK"
+  style: aerial
+  level: beginner
+  coach: "LYB"
+  weekday: 3                 # Kamis
+  start: "19:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "ARM & INVERSION FLOW"
+  style: vinyasa
+  level: intermediate
+  coach: "FATMA"
+  weekday: 3                 # Kamis
+  start: "19:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "THERAPY YOGA"
+  style: other
+  level: all
+  coach: "LYB"
+  weekday: 4                 # Jumat
+  start: "08:30"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM STRETCH"
+  style: reformer
+  level: all
+  coach: "DETYA"
+  weekday: 4                 # Jumat
+  start: "16:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "TGIF FLOW YOGA"
+  style: vinyasa
+  level: all
+  coach: "SISILYA"
+  weekday: 4                 # Jumat
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "HATHA BEDAH ASANA"
+  style: hatha
+  level: all
+  coach: "LYB"
+  weekday: 4                 # Jumat
+  start: "19:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "POWER BURN WORKOUT"
+  style: other
+  level: all
+  coach: "AYYAS"
+  weekday: 4                 # Jumat
+  start: "19:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM FLOW"
+  style: reformer
+  level: all
+  coach: "ASRINA"
+  weekday: 5                 # Sabtu
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "VINYASA YOGA"
+  style: vinyasa
+  level: intermediate
+  coach: "LYB"
+  weekday: 5                 # Sabtu
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM STRENGTH"
+  style: reformer
+  level: all
+  coach: "ASRINA"
+  weekday: 5                 # Sabtu
+  start: "10:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "AERIAL HAMMOCK"
+  style: aerial
+  level: all
+  coach: "LYB"
+  weekday: 5                 # Sabtu
+  start: "11:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "REFORM STRENGTH"
+  style: reformer
+  level: intermediate
+  coach: "ASRINA"
+  weekday: 5                 # Sabtu
+  start: "11:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "MORNING STRETCH YOGA"
+  style: other
+  level: all
+  coach: "FATMA"
+  weekday: 6                 # Minggu
+  start: "08:30"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: shavasana-studio
+  name: "AERIAL HOOP"
+  style: aerial
+  level: all
+  coach: "DINI"
+  weekday: 6                 # Minggu
+  start: "11:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+

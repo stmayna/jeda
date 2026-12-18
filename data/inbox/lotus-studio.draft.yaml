@@ -1,0 +1,321 @@
+# DRAFT — vision-extracted from the Instagram schedule poster; not yet approved, not shown in the app.
+# Image: data/inbox/lotus-studio__jadwal-instagram.jpg
+# Source post: https://www.instagram.com/p/DgAUmMCj2pS/ (lotus.studio.id, 21 Nov 2026) — caption "Cek Jadwal terbaru Lotus Studio !!!"
+# Poster: "LOTUS — HEALTH & FUN STUDIO — REGULER CLASS Schedule"; footer WhatsApp 0821-5464-0008 (= studios.yaml whatsapp) · IG lotus.studio.id.
+# Poster prints the coach column header twice as "LEVEL" (col 4 = coach/guru names, col 5 = class level).
+# Review, then approve by moving this file to data/schedules/lotus-studio.yaml (drop ".draft").
+#
+# Reading notes:
+# - Only start times printed → end: null. 24h WITA; poster wrote "17:00" once (Rabu Mat Pilates), others with dots.
+# - Level text → level: "All Level" → all · "Foundation/Beginner" → beginner · "Intermediate" → intermediate
+#   · "-" (Prenatal Yoga) → unknown · "For Beginner / All Level" (Senin 17:00) → all
+#   · "All Level / Adv" (Rabu 19:15 Pound Fit) → all · "All Level / Begg" (Sabtu 17:00) → all  ← mixed wording mapped to `all`, confirm
+# - Coach: "Coach "/"Teacher " prefixes dropped ("Coach Ka Zee & Coach Dita" → "Ka Zee & Dita"); "Bidan Matahari", "Zin Yoan", "Pro Nadya" kept; "Pro & Coach Nadya" → "Pro & Nadya".
+# - No prices printed. Classes 17.
+
+- studio_id: lotus-studio
+  name: "Hatha Yoga After Hours"
+  style: hatha
+  level: all
+  coach: "Herfa"
+  weekday: 0                 # Senin
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Step Workout"
+  style: other
+  level: all
+  coach: "Ka Zee & Dita"
+  weekday: 0                 # Senin
+  start: "20:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Step Workout"
+  style: other
+  level: all
+  coach: "Ka Zee & Dita"
+  weekday: 1                 # Selasa
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Vinyasa Yoga"
+  style: vinyasa
+  level: all
+  coach: "Putri"
+  weekday: 1                 # Selasa
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Mat Pilates"
+  style: mat_pilates
+  level: all
+  coach: "Nadya"
+  weekday: 1                 # Selasa
+  start: "19:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Hatha"
+  style: hatha
+  level: beginner
+  coach: "Cicilya"
+  weekday: 2                 # Rabu
+  start: "09:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Mat Pilates"
+  style: mat_pilates
+  level: all
+  coach: "Tuty"
+  weekday: 2                 # Rabu
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Pound Fit"
+  style: other
+  level: all
+  coach: "Pro Nadya"
+  weekday: 2                 # Rabu
+  start: "19:15"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Prenatal Yoga"
+  style: prenatal
+  level: unknown
+  coach: "Bidan Matahari"
+  weekday: 3                 # Kamis
+  start: "10:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Vinyasa"
+  style: vinyasa
+  level: intermediate
+  coach: "Cicilya"
+  weekday: 3                 # Kamis
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Step Workout"
+  style: other
+  level: all
+  coach: "Ka Zee & Dita"
+  weekday: 4                 # Jumat
+  start: "16:30"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Vinyasa"
+  style: vinyasa
+  level: intermediate
+  coach: "Cicilya"
+  weekday: 4                 # Jumat
+  start: "19:30"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Aero Kegel"
+  style: other
+  level: all
+  coach: "Atty"
+  weekday: 5                 # Sabtu
+  start: "09:30"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Pound x Mat Pilates"
+  style: other
+  level: all
+  coach: "Pro & Nadya"
+  weekday: 5                 # Sabtu
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Vinyasa"
+  style: vinyasa
+  level: all
+  coach: "Cicilya"
+  weekday: 5                 # Sabtu
+  start: "19:30"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Prenatal Yoga"
+  style: prenatal
+  level: unknown
+  coach: "Bidan Matahari"
+  weekday: 6                 # Minggu
+  start: "10:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+
+- studio_id: lotus-studio
+  name: "Zumba"
+  style: other
+  level: all
+  coach: "Zin Yoan"
+  weekday: 6                 # Minggu
+  start: "17:00"
+  end: null
+  price: null
+  capacity: null
+  women_only: null
+  valid_from: null
+  valid_until: null
+  source: image
+  source_ref: data/inbox/lotus-studio__jadwal-instagram.jpg
+  last_verified: 2026-12-18
+  confidence: medium
+

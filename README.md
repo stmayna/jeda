@@ -67,6 +67,18 @@ Samap Yoga is EONNI Studio's programme (appended to `eonni-studio`).
 
 Rezerv's API: `POST https://customer-api.rezerv.co/v1/schedule/multi-select-filter` with `{"selectedDate": "YYYY-MM-DD"}` and `Origin`/`Referer` headers of the studio's `*.rezerv.co` site.
 
+### Drafts awaiting approval (`data/inbox/`)
+
+Vision drafts from Instagram schedule posts — **not shown in the app** until Mayna approves (approve = `git mv` to `data/schedules/`):
+
+| Draft | Source images | Classes |
+|---|---|---|
+| `data/inbox/lotus-studio.draft.yaml` | `data/inbox/lotus-studio__jadwal-instagram.jpg` (IG post `DgAUmMCj2pS`, 21 Nov 2026) | 17 |
+| `data/inbox/shavasana-studio.draft.yaml` | `data/inbox/shavasana-studio__jadwal-kelas-desember.jpg` + `data/inbox/shavasana-studio__jadwal-reformer-desember.jpg` (IG carousel `DgOdazkkvbz`, 26 Nov 2026) | 36 (22 classes + 14 reformer) |
+| `data/inbox/sunshine-yoga.draft.yaml` | `data/inbox/sunshine-yoga__jadwal-instagram.jpg` (IG post `DfjrDkXTlPI`, 10 Nov 2026) | 8 |
+
+The rest of the Shavasana carousel is kept in `data/inbox/` too (`shavasana-studio__cover-schedule-pricelist.jpg`, `__pricelist-kelas.jpg`, `__pricelist-reformer.jpg`, `__pricelist-reformer-privat.jpg`, `__aturan-paket-reformer.jpg`, `__promo-reformer.jpg`) — reference only, not used for the schedule.
+
 ## Data rules
 
 - **Nothing is invented.** Unknown stays `null` (or `price_note: unknown`) and the app shows "tanya studio".
