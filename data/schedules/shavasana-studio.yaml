@@ -1,4 +1,4 @@
-# DRAFT — vision-extracted from the Shavasana Studio Instagram carousel (8 slides); not yet approved, not shown in the app.
+# data/schedules/shavasana-studio.yaml — weekly classes from the Shavasana Studio Instagram carousel (vision).
 # Image 1: data/inbox/shavasana-studio__jadwal-kelas-desember.jpg — "DECEMBER MONTHLY CLASSES SCHEDULE" (22 classes)
 # Image 2: data/inbox/shavasana-studio__jadwal-reformer-desember.jpg — "DECEMBER MONTHLY REFORMER PILATES SCHEDULE" (14 classes)
 # Source post: https://www.instagram.com/p/DgOdazkkvbz/ (shavasana.wellness, 26 Nov 2026; cover slide: "SCHEDULE & PRICELIST")
@@ -6,7 +6,7 @@
 #   pricelist-reformer-privat · aturan-paket-reformer · promo-reformer (not used for these rows).
 # LEVEL column is coloured dots — legend: charcoal = BEGINNER · pink = ALL LEVEL · rust = INTERMEDIATE.
 # "(SO)" printed after some class names (YOGA ASANA CLASSIC, THERAPY YOGA, BEDAH ASANA) and not explained on the poster — kept in the name as printed.
-# Review, then approve by moving this file to data/schedules/shavasana-studio.yaml (drop ".draft").
+# Approved by Mayna 2026-12-18: dot-colour levels, class names and coaches kept as printed; style mapping accepted.
 #
 # Reading notes:
 # - Only start times printed → end: null. Times "09.00" → "09:00" (WITA).

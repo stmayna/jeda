@@ -1,9 +1,9 @@
-# DRAFT — vision-extracted from the Instagram schedule poster; not yet approved, not shown in the app.
+# data/schedules/lotus-studio.yaml — weekly classes from the Lotus Studio Instagram schedule poster (vision).
 # Image: data/inbox/lotus-studio__jadwal-instagram.jpg
 # Source post: https://www.instagram.com/p/DgAUmMCj2pS/ (lotus.studio.id, 21 Nov 2026) — caption "Cek Jadwal terbaru Lotus Studio !!!"
 # Poster: "LOTUS — HEALTH & FUN STUDIO — REGULER CLASS Schedule"; footer WhatsApp 0821-5464-0008 (= studios.yaml whatsapp) · IG lotus.studio.id.
 # Poster prints the coach column header twice as "LEVEL" (col 4 = coach/guru names, col 5 = class level).
-# Review, then approve by moving this file to data/schedules/lotus-studio.yaml (drop ".draft").
+# Approved by Mayna 2026-12-18: mixed level wording mapped as in the notes below ("All Level" → all); coach prefixes dropped; non-standard class names → style: other.
 #
 # Reading notes:
 # - Only start times printed → end: null. 24h WITA; poster wrote "17:00" once (Rabu Mat Pilates), others with dots.

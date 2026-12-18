@@ -1,8 +1,8 @@
-# DRAFT — vision-extracted from the Sunshine Studio Instagram weekly schedule; not yet approved, not shown in the app.
+# data/schedules/sunshine-yoga.yaml — weekly classes from the Sunshine Studio Instagram weekly schedule (vision).
 # Image: data/inbox/sunshine-yoga__jadwal-instagram.jpg
 # Source post: https://www.instagram.com/p/DfjrDkXTlPI/ (sunshine_yoga23, 10 Nov 2026) — caption "Ini untuk jadwal kelas di Sunshine Studio ya…"
 # Poster: "SUNSHINE STUDIO — Weekly Schedule" · LOCATION: Wetland Square
-# Review, then approve by moving this file to data/schedules/sunshine-yoga.yaml (drop ".draft").
+# Approved by Mayna 2026-12-18: time ranges and coaches as printed; level unknown; style mapping accepted.
 #
 # Reading notes:
 # - Time ranges printed ("16.30 - 17.30") → start/end normalised to "16:30"/"17:30" WITA.

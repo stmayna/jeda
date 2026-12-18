@@ -415,11 +415,15 @@ def main() -> None:
     n_bjm = sum(1 for s in studios if s["city"] == "banjarmasin")
 
     n_sched = sum(1 for s in studios if counts.get(s["id"], 0))
-    sched_notice = (
-        f"jadwal mingguan sudah ada untuk {n_sched} dari {len(studios)} studio "
-        f"(sumber: {source_label(classes)}, {date_label(max(c['last_verified'] for c in classes))}) — "
-        f"{len(studios) - n_sched} studio lain belum, ditandai <em>tanya studio</em>."
-    ) if classes else "jadwal kelas belum ada — semua studio ditandai <em>tanya studio</em>."
+    missing = len(studios) - n_sched
+    if classes:
+        tail = f" — {missing} studio lain belum, ditandai <em>tanya studio</em>." if missing else "."
+        sched_notice = (
+            f"jadwal mingguan sudah ada untuk {n_sched} dari {len(studios)} studio "
+            f"(sumber: {source_label(classes)}, {date_label(max(c['last_verified'] for c in classes))})" + tail
+        )
+    else:
+        sched_notice = "jadwal kelas belum ada — semua studio ditandai <em>tanya studio</em>."
 
     page = (
         template.replace("{{STUDIO_CARDS}}", cards)
