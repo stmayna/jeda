@@ -378,36 +378,31 @@ a { color: inherit; }
 @media (min-width: 960px) { .cal__hint { display: none; } }
 
 
-/* ---------- map view ---------- */
+/* ---------- peta (Leaflet, vendored) ---------- */
 
-.map__hint { margin: 0 0 10px; color: var(--text-muted); font-size: .78rem; }
-.mapblock + .mapblock { margin-top: 16px; }
-.mapblock__title { margin: 0 0 6px; font-size: 1rem; }
-.mapblock__n { margin-left: 4px; color: var(--text-muted); font-size: .78rem; font-weight: 500; }
-.mapframe { position: relative; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--pink-light); }
-.mapimg { display: block; width: 100%; height: auto; }
-.mapmark { position: absolute; transform: translate(-50%, -50%); text-decoration: none; z-index: 1; }
-.mapmark:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 999px; }
-.mapmark__num {
+.mapsection { margin: 18px 0 4px; }
+.leafmap {
+  height: 320px; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; background: var(--pink-light); z-index: 0;
+}
+@media (min-width: 720px) { .leafmap { height: 400px; } }
+.leaflet-container { font-family: inherit; background: #F1ECE8; }
+.jeda-tiles { filter: saturate(.45) sepia(.05); }
+.jeda-pin-wrap, .jeda-cluster-wrap { background: none; border: 0; }
+.jeda-pin-wrap svg { display: block; filter: drop-shadow(0 1px 2px rgba(74, 59, 62, .28)); }
+.jeda-cluster {
   display: flex; align-items: center; justify-content: center;
-  width: 22px; height: 22px; border-radius: 50%;
-  background: var(--pink); color: var(--text);
-  border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--rose);
-  font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--card); border: 2.5px solid var(--rose); color: var(--rose-deep);
+  font-weight: 700; font-size: .82rem; box-shadow: 0 1px 4px rgba(74, 59, 62, .25);
 }
-.mapmark[data-city="banjarbaru"] .mapmark__num { background: var(--lavender); box-shadow: 0 0 0 1px var(--lvl-all-text); }
-.mapattr {
-  position: absolute; right: 3px; bottom: 3px; font-size: .58rem; color: var(--text-muted);
-  background: rgba(255, 255, 255, .85); padding: 0 3px; border-radius: 3px;
+.jeda-cluster[data-city="banjarbaru"] { border-color: var(--lvl-all-text); color: var(--lvl-all-text); }
+.leaflet-control-attribution {
+  font-size: .58rem; background: rgba(253, 246, 247, .86) !important; color: var(--text-muted);
 }
-.maplist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; }
-.maplist a { display: inline-flex; align-items: center; gap: 5px; color: var(--rose); text-decoration: none; }
-.maplist a:hover { color: var(--rose-deep); text-decoration: underline; }
-.maplist__n {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 17px; height: 17px; border-radius: 50%; background: var(--pink);
-  color: var(--text); font-size: .66rem; font-weight: 700;
-}
+.leaflet-control-attribution a { color: var(--text-muted); }
+.leaflet-bar a { color: var(--text); }
+.studio.is-target { border-color: var(--rose); box-shadow: 0 0 0 3px var(--pink-light); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

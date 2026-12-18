@@ -10,7 +10,7 @@ Status: MVP — live on GitHub Pages. Weekly schedule covers all 8 studios: 3 sc
 
 - City filter (Semua / Banjarbaru / Banjarmasin), shareable via `?kota=banjarbaru` — applies to the schedule and the cards
 - **Weekly schedule** (`#jadwal`, from `data/schedules/`): **Daftar** (day tabs Senin–Minggu, defaults to today with a "Hari ini" badge; `?hari=0..6`) and **Kalender** (rows = start time, columns = Senin–Minggu; `?tampilan=kalender`)
-- **Peta** view in the same toggle (`?tampilan=peta`): static OpenStreetMap images per city with numbered pins + a numbered studio list below; the city filter narrows it to one map (the schedule legend hides in this view)
+- **Peta studio** (`#peta`, right under the city filter, above the schedule): interactive Leaflet map (vendored Leaflet 1.9.4 + leaflet.markercluster in `site/vendor/`) on OpenStreetMap tiles, markers clustered per city (Banjarbaru purple, Banjarmasin rose — same colours as the legend). Tap a cluster to zoom, tap a pin to jump to that studio card (`#studio-id`, highlighted). The city filter narrows the markers and refits bounds.
 - Every class row shows the drop-in price when known (`Rp 75.000` etc.)
 - Each class row / calendar block links to a wa.me chat prefilled with that class (day, time, studio)
 - Each studio card: "Tanya jadwal via WhatsApp" button with a prefilled message, schedule/booking link, Instagram, map
@@ -23,8 +23,6 @@ After editing `data/studios.yaml`:
 ```sh
 uv run --with pyyaml python scripts/build_site.py
 ```
-
-After changing studio coordinates (needs network): `uv run --with pyyaml --with pillow python scripts/make_map.py` → `site/assets/map-*.png` + `map-meta.json`.
 
 After refreshing the Rezerv schedules (public API, ~30 s, 0.4 s between calls):
 
@@ -48,7 +46,7 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 | `site/` | Page template, `style.css`, `app.js` (source) |
 | `scripts/build_site.py` | Builds `docs/` from `site/` + `data/studios.yaml` + `data/schedules/*.yaml` |
 | `scripts/rezerv_scrape.py` | Scrapes Rezerv timetables (3 studios) into `data/schedules/<studio>.yaml` |
-| `scripts/make_map.py` | Fetches OSM tiles → `site/assets/map-<city>.png` + `map-meta.json` (run when lat/lng change; needs pillow) |
+| `site/vendor/` | Leaflet 1.9.4 + leaflet.markercluster (vendored from the Teduh fork; no CDN at runtime) |
 | `docs/` | Generated static site — served by GitHub Pages |
 
 ## Schedules (`data/schedules/`)
@@ -102,7 +100,7 @@ Still **no price data**: `eonni-studio` — price list requested via WhatsApp, w
 - **Nothing is invented.** Unknown stays `null` (or `price_note: unknown`) and the app shows "tanya studio".
 - `id` — stable kebab-case, `<name>-<city>`.
 - `whatsapp` — international format, digits only (`628…`).
-- `lat` / `lng` — studio coordinates (matched from Google Maps search, 2026-12-18); used by the Peta view.
+- `lat` / `lng` — studio coordinates (matched from Google Maps search, 2026-12-18); used by the Peta map markers.
 - `categories` — `yoga`, `pilates`, …; `[]` means not confirmed yet.
 - `schedule_source` — a URL, or `image` when the schedule is a picture in `data/inbox/`.
 - `price_note` — `unknown`, `check Rezerv`, or a short free-text note.

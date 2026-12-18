@@ -333,53 +333,26 @@ def render_timetable(classes: list[dict], studios_by_id: dict) -> str:
     )
 
 
-def _merc_y(lat: float) -> float:
-    return math.asinh(math.tan(math.radians(lat)))
-
-
-def map_fraction(lat: float, lng: float, meta: dict) -> tuple[float, float]:
-    """Return (x%, y%) of a lat/lng inside the stitched map image (Web Mercator)."""
-    x = (lng - meta["west"]) / (meta["east"] - meta["west"]) * 100
-    n, s = _merc_y(meta["north"]), _merc_y(meta["south"])
-    y = (n - _merc_y(lat)) / (n - s) * 100
-    return x, y
-
-
 def render_map_section(studios: list[dict]) -> str:
-    meta_path = SRC / "assets" / "map-meta.json"
-    if not meta_path.is_file():
+    pts = [s for s in studios if s.get("lat") is not None and s.get("lng") is not None]
+    if not pts:
         return ""
-    meta_all = json.loads(meta_path.read_text(encoding="utf-8"))
-    blocks = []
-    for city in ("banjarbaru", "banjarmasin"):
-        meta = meta_all.get(city)
-        if not meta:
-            continue
-        pts = [s for s in studios if s.get("city") == city and s.get("lat") is not None]
-        marks, items = [], []
-        for i, st in enumerate(pts, 1):
-            x, y = map_fraction(st["lat"], st["lng"], meta)
-            marks.append(
-                f'        <a class="mapmark" data-city="{esc(city)}" style="left:{x:.1f}%;top:{y:.1f}%" '
-                f'href="#{esc(st["id"])}" aria-label="{i} — {esc(st["name"])} — lihat detail studio">'
-                f'<span class="mapmark__num">{i}</span></a>'
-            )
-            items.append(
-                f'          <li><a href="#{esc(st["id"])}"><span class="maplist__n">{i}</span>{esc(st["name"])}</a></li>'
-            )
-        blocks.append(
-            f'      <div class="mapblock" data-city="{city}">\n'
-            f'        <h3 class="mapblock__title">{CITY_LABEL[city]} <span class="mapblock__n">{len(pts)} studio</span></h3>\n'
-            f'        <div class="mapframe">\n'
-            f'          <img class="mapimg" src="assets/map-{city}.png" width="{meta["width"]}" height="{meta["height"]}" '
-            f'loading="lazy" alt="Peta lokasi {len(pts)} studio di {CITY_LABEL[city]}">\n'
-            + "\n".join(marks)
-            + '\n          <span class="mapattr">© OpenStreetMap contributors</span>\n'
-            "        </div>\n"
-            '        <ul class="maplist">\n' + "\n".join(items) + "\n        </ul>\n"
-            "      </div>"
-        )
-    return "\n".join(blocks)
+    n_bjb = sum(1 for s in pts if s["city"] == "banjarbaru")
+    n_bjm = sum(1 for s in pts if s["city"] == "banjarmasin")
+    data = json.dumps(
+        [{"id": s["id"], "name": s["name"], "city": s["city"], "lat": s["lat"], "lng": s["lng"]} for s in pts],
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+    return f'''  <section class="mapsection" id="peta" aria-labelledby="peta-title">
+    <div class="sched__head">
+      <div>
+        <h2 class="sched__title" id="peta-title">Peta studio</h2>
+        <p class="sched__sub">{len(pts)} studio · Banjarbaru {n_bjb} · Banjarmasin {n_bjm} · ketuk pin untuk buka studio</p>
+      </div>
+    </div>
+    <div id="map" class="leafmap" role="region" aria-label="Peta lokasi studio yoga"></div>
+    <script type="application/json" id="mapdata">{data}</script>
+  </section>'''
 
 
 def render_schedule_section(classes: list[dict], studios: list[dict], studios_by_id: dict) -> str:
@@ -405,7 +378,6 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
         for s in have
     )
     cal = render_timetable(classes, studios_by_id)
-    map_html = render_map_section(studios)
     day_counts = {d: sum(1 for c in classes if c["weekday"] == d) for d in range(7)}
     tabs = "\n".join(
         f'      <button type="button" class="daytab" data-day="{d}" aria-pressed="false">{DAY_NAMES[d]} '
@@ -422,7 +394,6 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
       <div class="sched__view" role="group" aria-label="Tampilan jadwal">
         <button type="button" class="viewbtn" data-view="list" aria-pressed="true">Daftar</button>
         <button type="button" class="viewbtn" data-view="kalender" aria-pressed="false">Kalender</button>
-        <button type="button" class="viewbtn" data-view="peta" aria-pressed="false">Peta</button>
       </div>
     </div>
     <p class="sched__legend">{legend}</p>
@@ -438,11 +409,6 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
     <div id="sched-cal" class="sched-cal" hidden>
       <p class="cal__hint">Geser ke kanan untuk hari lainnya · ketuk kelas untuk tanya via WhatsApp.</p>
 {cal}
-    </div>
-
-    <div id="sched-map" class="sched-map" hidden>
-      <p class="map__hint">Ketuk nomor di peta untuk lihat detail studio · peta © OpenStreetMap contributors.</p>
-{map_html}
     </div>
 
     <p class="sched__note">Sumber: {esc(source_label(classes))} · {esc(date_label(last))} — jadwal bisa berubah; konfirmasi dulu sebelum berangkat.</p>
@@ -493,6 +459,7 @@ def main() -> None:
 
     page = (
         template.replace("{{STUDIO_CARDS}}", cards)
+        .replace("{{MAP_SECTION}}", render_map_section(studios))
         .replace("{{SCHEDULE_SECTION}}", render_schedule_section(classes, studios, studios_by_id))
         .replace("{{SCHED_NOTICE}}", sched_notice)
         .replace("{{N_ALL}}", str(n_all))
@@ -512,10 +479,7 @@ def main() -> None:
             continue
         dst = OUT / src.name
         if src.is_dir():
-            dst.mkdir(parents=True, exist_ok=True)
-            for f in sorted(src.iterdir()):
-                if f.is_file():
-                    shutil.copy2(f, dst / f.name)
+            shutil.copytree(src, dst, dirs_exist_ok=True)
         elif src.is_file():
             shutil.copy2(src, dst)
 

@@ -10,6 +10,9 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
 </head>
 <body>
 <a class="skip" href="#studios">Langsung ke daftar studio</a>
@@ -35,6 +38,17 @@
     <p class="count" id="count" role="status" aria-live="polite">8 studio</p>
   </section>
 
+  <section class="mapsection" id="peta" aria-labelledby="peta-title">
+    <div class="sched__head">
+      <div>
+        <h2 class="sched__title" id="peta-title">Peta studio</h2>
+        <p class="sched__sub">8 studio · Banjarbaru 5 · Banjarmasin 3 · ketuk pin untuk buka studio</p>
+      </div>
+    </div>
+    <div id="map" class="leafmap" role="region" aria-label="Peta lokasi studio yoga"></div>
+    <script type="application/json" id="mapdata">[{"id": "lotus-studio", "name": "Lotus Studio", "city": "banjarbaru", "lat": -3.4384456, "lng": 114.8065492}, {"id": "shavasana-studio", "name": "Shavasana Studio", "city": "banjarbaru", "lat": -3.4507167, "lng": 114.8182799}, {"id": "agape-movement-bjb", "name": "Agape Movement Banjarbaru", "city": "banjarbaru", "lat": -3.4465905, "lng": 114.8090299}, {"id": "sama-sculpt-bjb", "name": "Sama Sculpt Banjarbaru", "city": "banjarbaru", "lat": -3.4408411, "lng": 114.8410271}, {"id": "rebatiq-club", "name": "REBATIQ Club", "city": "banjarbaru", "lat": -3.4414462, "lng": 114.8330389}, {"id": "sama-sculpt-bjm", "name": "Sama Sculpt Banjarmasin", "city": "banjarmasin", "lat": -3.3278553, "lng": 114.6165949}, {"id": "sunshine-yoga", "name": "Sunshine Yoga Studio", "city": "banjarmasin", "lat": -3.3013438, "lng": 114.6095184}, {"id": "eonni-studio", "name": "EONNI Studio", "city": "banjarmasin", "lat": -3.3205286, "lng": 114.5976688}]</script>
+  </section>
+
   <section class="sched" id="jadwal" aria-labelledby="sched-title">
     <div class="sched__head">
       <div>
@@ -44,7 +58,6 @@
       <div class="sched__view" role="group" aria-label="Tampilan jadwal">
         <button type="button" class="viewbtn" data-view="list" aria-pressed="true">Daftar</button>
         <button type="button" class="viewbtn" data-view="kalender" aria-pressed="false">Kalender</button>
-        <button type="button" class="viewbtn" data-view="peta" aria-pressed="false">Peta</button>
       </div>
     </div>
     <p class="sched__legend"><span class="legend"><span class="legend__dot" data-city="banjarbaru"></span>Lotus Studio</span> <span class="legend"><span class="legend__dot" data-city="banjarbaru"></span>Shavasana Studio</span> <span class="legend"><span class="legend__dot" data-city="banjarbaru"></span>Agape Movement Banjarbaru</span> <span class="legend"><span class="legend__dot" data-city="banjarbaru"></span>Sama Sculpt Banjarbaru</span> <span class="legend"><span class="legend__dot" data-city="banjarbaru"></span>REBATIQ Club</span> <span class="legend"><span class="legend__dot" data-city="banjarmasin"></span>Sama Sculpt Banjarmasin</span> <span class="legend"><span class="legend__dot" data-city="banjarmasin"></span>Sunshine Yoga Studio</span> <span class="legend"><span class="legend__dot" data-city="banjarmasin"></span>EONNI Studio</span></p>
@@ -2198,44 +2211,6 @@
     </div>
     </div>
 
-    <div id="sched-map" class="sched-map" hidden>
-      <p class="map__hint">Ketuk nomor di peta untuk lihat detail studio · peta © OpenStreetMap contributors.</p>
-      <div class="mapblock" data-city="banjarbaru">
-        <h3 class="mapblock__title">Banjarbaru <span class="mapblock__n">5 studio</span></h3>
-        <div class="mapframe">
-          <img class="mapimg" src="assets/map-banjarbaru.png" width="768" height="512" loading="lazy" alt="Peta lokasi 5 studio di Banjarbaru">
-        <a class="mapmark" data-city="banjarbaru" style="left:32.5%;top:29.1%" href="#lotus-studio" aria-label="1 — Lotus Studio — lihat detail studio"><span class="mapmark__num">1</span></a>
-        <a class="mapmark" data-city="banjarbaru" style="left:50.2%;top:57.0%" href="#shavasana-studio" aria-label="2 — Shavasana Studio — lihat detail studio"><span class="mapmark__num">2</span></a>
-        <a class="mapmark" data-city="banjarbaru" style="left:36.2%;top:47.6%" href="#agape-movement-bjb" aria-label="3 — Agape Movement Banjarbaru — lihat detail studio"><span class="mapmark__num">3</span></a>
-        <a class="mapmark" data-city="banjarbaru" style="left:84.8%;top:34.5%" href="#sama-sculpt-bjb" aria-label="4 — Sama Sculpt Banjarbaru — lihat detail studio"><span class="mapmark__num">4</span></a>
-        <a class="mapmark" data-city="banjarbaru" style="left:72.6%;top:35.9%" href="#rebatiq-club" aria-label="5 — REBATIQ Club — lihat detail studio"><span class="mapmark__num">5</span></a>
-          <span class="mapattr">© OpenStreetMap contributors</span>
-        </div>
-        <ul class="maplist">
-          <li><a href="#lotus-studio"><span class="maplist__n">1</span>Lotus Studio</a></li>
-          <li><a href="#shavasana-studio"><span class="maplist__n">2</span>Shavasana Studio</a></li>
-          <li><a href="#agape-movement-bjb"><span class="maplist__n">3</span>Agape Movement Banjarbaru</a></li>
-          <li><a href="#sama-sculpt-bjb"><span class="maplist__n">4</span>Sama Sculpt Banjarbaru</a></li>
-          <li><a href="#rebatiq-club"><span class="maplist__n">5</span>REBATIQ Club</a></li>
-        </ul>
-      </div>
-      <div class="mapblock" data-city="banjarmasin">
-        <h3 class="mapblock__title">Banjarmasin <span class="mapblock__n">3 studio</span></h3>
-        <div class="mapframe">
-          <img class="mapimg" src="assets/map-banjarmasin.png" width="512" height="512" loading="lazy" alt="Peta lokasi 3 studio di Banjarmasin">
-        <a class="mapmark" data-city="banjarmasin" style="left:66.4%;top:77.0%" href="#sama-sculpt-bjm" aria-label="1 — Sama Sculpt Banjarmasin — lihat detail studio"><span class="mapmark__num">1</span></a>
-        <a class="mapmark" data-city="banjarmasin" style="left:50.3%;top:16.6%" href="#sunshine-yoga" aria-label="2 — Sunshine Yoga Studio — lihat detail studio"><span class="mapmark__num">2</span></a>
-        <a class="mapmark" data-city="banjarmasin" style="left:23.4%;top:60.3%" href="#eonni-studio" aria-label="3 — EONNI Studio — lihat detail studio"><span class="mapmark__num">3</span></a>
-          <span class="mapattr">© OpenStreetMap contributors</span>
-        </div>
-        <ul class="maplist">
-          <li><a href="#sama-sculpt-bjm"><span class="maplist__n">1</span>Sama Sculpt Banjarmasin</a></li>
-          <li><a href="#sunshine-yoga"><span class="maplist__n">2</span>Sunshine Yoga Studio</a></li>
-          <li><a href="#eonni-studio"><span class="maplist__n">3</span>EONNI Studio</a></li>
-        </ul>
-      </div>
-    </div>
-
     <p class="sched__note">Sumber: Rezerv &amp; foto poster studio · 18 Des 2026 — jadwal bisa berubah; konfirmasi dulu sebelum berangkat.</p>
   </section>
 
@@ -2409,6 +2384,8 @@
   </footer>
 </div>
 
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/markercluster/leaflet.markercluster.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
