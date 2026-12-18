@@ -1,0 +1,66 @@
+# data/prices/lotus-studio.yaml — price list collected 2026-12-18 (data only; not in the UI yet).
+# Image: data/inbox/lotus-studio__pricelist.jpg (from Mayna 2026-12-18; screenshot labelled "2/2")
+# Poster: "LOTUS — HEALTH & FUN STUDIO — CLASSES Price List"
+# PRICE column has merged cells: 60.000 spans MAT PILATES BY NADYA / BY TUTY / HATHA BY HERFA; 65.000 spans VINYASA YOGA / HATHA YOGA.
+# Class names follow the price list (slightly different from the schedule poster names). Prices are flat per class (drop-in).
+
+studio_id: lotus-studio
+currency: IDR
+source: image
+source_ref: "data/inbox/lotus-studio__pricelist.jpg"
+last_verified: 2026-12-18
+confidence: medium
+drop_in_price: null
+notes:
+  - "drop_in_price varies by class (Rp 25.000–100.000) — see lists.classes; no single drop-in price applies."
+  - "Poster prints flat per-class prices; no packages/memberships on this slide (screenshot is “2/2” — slide 1 not supplied)."
+  - "Price-list class names differ slightly from the schedule names (e.g. POUND FIT X MAT PILATES, MAT PILATES BY NADYA/BY TUTY, HATHA BY HERFA)."
+lists:
+  - name: classes
+    title: "CLASSES Price List"
+    source_ref: "data/inbox/lotus-studio__pricelist.jpg"
+    items:
+      - name: "AERO KEGEL"
+        price: 25000
+        sessions: 1
+        per_session: 25000
+      - name: "ZUMBA"
+        price: 25000
+        sessions: 1
+        per_session: 25000
+      - name: "POUND FIT"
+        price: 35000
+        sessions: 1
+        per_session: 35000
+      - name: "STEP WORKOUT"
+        price: 50000
+        sessions: 1
+        per_session: 50000
+      - name: "POUND FIT X MAT PILATES"
+        price: 50000
+        sessions: 1
+        per_session: 50000
+      - name: "MAT PILATES BY NADYA"
+        price: 60000
+        sessions: 1
+        per_session: 60000
+      - name: "MAT PILATES BY TUTY"
+        price: 60000
+        sessions: 1
+        per_session: 60000
+      - name: "HATHA BY HERFA"
+        price: 60000
+        sessions: 1
+        per_session: 60000
+      - name: "VINYASA YOGA"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "HATHA YOGA"
+        price: 65000
+        sessions: 1
+        per_session: 65000
+      - name: "PRENATAL YOGA"
+        price: 100000
+        sessions: 1
+        per_session: 100000

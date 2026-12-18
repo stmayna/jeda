@@ -77,6 +77,7 @@ Collected 2026-12-18 — **data only, not rendered in the UI yet**. One YAML per
 | File | Source | Items |
 |---|---|---|
 | `data/prices/rebatiq-club.yaml` | `data/inbox/rebatiq-club__pricelist.jpg` (from Mayna) | 3 — REGULER 75.000 / PREMIUM 325.000 / GOLD 490.000 |
+| `data/prices/lotus-studio.yaml` | `data/inbox/lotus-studio__pricelist.jpg` (from Mayna, screenshot 2/2) | 11 — AERO KEGEL 25.000 … PRENATAL YOGA 100.000 |
 | `data/prices/shavasana-studio.yaml` | Shavasana IG carousel slides in `data/inbox/` | 25 — 17 classes price list · 4 reformer · 3 reformer private · 1 promo |
 | `data/prices/agape-movement-bjb.yaml` | `https://agapemovement-id.rezerv.co/package` (Rezerv) | 73 packages · 12 categories |
 | `data/prices/sama-sculpt-bjb.yaml` | `https://samasculptbjb.rezerv.co/package` (Rezerv) | 4 — Class Pass |
@@ -84,7 +85,7 @@ Collected 2026-12-18 — **data only, not rendered in the UI yet**. One YAML per
 
 Rezerv packages: `GET https://customer-api.rezerv.co/v1/pricing/package` with the studio's `Origin`/`Referer` headers; price = `packagePricing.price` (some end in odd digits — as shown on the site). Raw JSON cached in `data/raw/rezerv/packages/<studio>.json` (git-ignored).
 
-Still **no price data** (no public price list found yet): `eonni-studio`, `lotus-studio`, `sunshine-yoga`.
+Still **no price data** (no public price list found yet): `eonni-studio`, `sunshine-yoga`.
 
 ## Data rules
 
