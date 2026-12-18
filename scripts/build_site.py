@@ -166,12 +166,12 @@ def render_card(s: dict, sched_count: int = 0) -> str:
     if booking_url:
         ghost = (
             f'        <a class="btn btn--ghost" href="{esc(booking_url)}" target="_blank" rel="noopener">'
-            f"Lihat jadwal di {esc(platform)}</a>"
+            f"Jadwal di {esc(platform)}</a>"
         )
     elif schedule_url and schedule_url != "image":
         ghost = (
             f'        <a class="btn btn--ghost" href="{esc(schedule_url)}" target="_blank" rel="noopener">'
-            "Lihat jadwal di Instagram</a>"
+            "Jadwal di Instagram</a>"
         )
     else:
         ghost = ""
@@ -210,7 +210,7 @@ def render_card(s: dict, sched_count: int = 0) -> str:
       </dl>{schedline}
 {note_html}
       <div class="actions">
-        <a class="btn btn--primary" href="{esc(wa)}" target="_blank" rel="noopener">Tanya jadwal via WhatsApp</a>
+        <a class="btn btn--primary" href="{esc(wa)}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
 {ghost}
 {link_html}
       </div>
