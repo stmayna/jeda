@@ -10,7 +10,7 @@ Status: MVP — live on GitHub Pages. Weekly schedule covers all 8 studios: 3 sc
 
 - City filter (Semua / Banjarbaru / Banjarmasin), shareable via `?kota=banjarbaru` — applies to the schedule and the cards
 - **Weekly schedule** (`#jadwal`, from `data/schedules/`): **Daftar** (day tabs Senin–Minggu, defaults to today with a "Hari ini" badge; `?hari=0..6`) and **Kalender** (rows = start time, columns = Senin–Minggu; `?tampilan=kalender`)
-- **Peta studio** (`#peta`, right under the city filter, above the schedule): interactive Leaflet map (vendored Leaflet 1.9.4 + leaflet.markercluster in `site/vendor/`) on OpenStreetMap tiles, markers clustered per city (Banjarbaru purple, Banjarmasin rose — same colours as the legend). Tap a cluster to zoom, tap a pin to jump to that studio card (`#studio-id`, highlighted). The city filter narrows the markers and refits bounds.
+- **Peta studio** (`#peta`, right under the city filter, above the schedule): interactive Leaflet map (vendored Leaflet 1.9.4 + leaflet.markercluster in `site/vendor/`). Base map: **MapLibre GL vector (OpenFreeMap "Positron")** loaded lazily from `site/vendor/maplibre/` and drawn inside Leaflet (`L.maplibreGL`) — crisp on any DPR; if WebGL is missing or the vector style fails, it falls back to OSM raster tiles with `detectRetina` (tiles one zoom deeper). Markers clustered per city (Banjarbaru purple, Banjarmasin rose — same colours as the legend). Tap a cluster to zoom, tap a pin to jump to that studio card (`#studio-id`, highlighted). The city filter narrows the markers and refits bounds.
 - Every class row shows the drop-in price when known (`Rp 75.000` etc.)
 - Each class row / calendar block links to a wa.me chat prefilled with that class (day, time, studio)
 - Each studio card: "Tanya jadwal via WhatsApp" button with a prefilled message, schedule/booking link, Instagram, map
@@ -46,7 +46,7 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 | `site/` | Page template, `style.css`, `app.js` (source) |
 | `scripts/build_site.py` | Builds `docs/` from `site/` + `data/studios.yaml` + `data/schedules/*.yaml` |
 | `scripts/rezerv_scrape.py` | Scrapes Rezerv timetables (3 studios) into `data/schedules/<studio>.yaml` |
-| `site/vendor/` | Leaflet 1.9.4 + leaflet.markercluster (vendored from the Teduh fork; no CDN at runtime) |
+| `site/vendor/` | Leaflet 1.9.4 + leaflet.markercluster + MapLibre GL 4/5 + leaflet-maplibre-gl (vendored from the Teduh fork; no CDN at runtime). MapLibre scripts are injected lazily by `app.js` after first paint. |
 | `docs/` | Generated static site — served by GitHub Pages |
 
 ## Schedules (`data/schedules/`)

@@ -176,6 +176,60 @@
     else if (vis.length) map.fitBounds(L.featureGroup(vis).getBounds().pad(0.12), { maxZoom: 15 });
   }
 
+  const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  const VEC_ATTR = '&copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+  const VEC_STYLE = "https://tiles.openfreemap.org/styles/positron";
+  let baseRaster = null;
+
+  function webglOk() {
+    try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
+  }
+
+  function loadOnce(src, isCss) {
+    const sel = isCss ? 'link[href="' + src + '"]' : 'script[src="' + src + '"]';
+    const found = document.querySelector(sel);
+    if (found && found._p) return found._p;
+    const el = document.createElement(isCss ? "link" : "script");
+    const p = new Promise((res, rej) => { el.onload = res; el.onerror = rej; });
+    if (isCss) { el.rel = "stylesheet"; el.href = src; } else { el.src = src; el.async = false; }
+    el._p = p;
+    document.head.appendChild(el);
+    return p;
+  }
+
+  // Base map: vector (OpenFreeMap Positron, MapLibre GL) first; raster OSM stays as the fallback.
+  function useVectorBase() {
+    if (!map || !webglOk()) return;
+    loadOnce("vendor/maplibre/maplibre-gl.css", true).catch(() => {});
+    loadOnce("vendor/maplibre/maplibre-gl.js", false)
+      .then(() => loadOnce("vendor/maplibre/leaflet-maplibre-gl.js", false))
+      .then(() => {
+        if (!map || !window.maplibregl || !L.maplibreGL) return;
+        let vec;
+        try { vec = L.maplibreGL({ style: VEC_STYLE, attributionControl: false, interactive: false }); } catch (e) { return; }
+        vec.addTo(map);
+        map.attributionControl.addAttribution(VEC_ATTR);
+        const gl = vec.getMaplibreMap();
+        let got = false, errs = 0;
+        const drop = () => {
+          if (got) return;
+          clearTimeout(timer);
+          try { map.removeLayer(vec); } catch (e) {}
+          map.attributionControl.removeAttribution(VEC_ATTR);
+        };
+        const timer = setTimeout(drop, 8000);
+        gl.on("error", () => { errs += 1; if (errs >= 3 || !gl.isStyleLoaded()) drop(); });
+        gl.on("data", (e) => {
+          if (got || e.dataType !== "source" || !e.tile) return;
+          got = true;
+          clearTimeout(timer);
+          map.attributionControl.removeAttribution(OSM_ATTR);
+          if (baseRaster) { map.removeLayer(baseRaster); baseRaster = null; }
+        });
+      })
+      .catch(() => {});
+  }
+
   function initMap() {
     if (!mapEl || !mapDataEl || !window.L || !window.L.markerClusterGroup) return;
     let pts = [];
@@ -183,9 +237,10 @@
     if (!pts.length) return;
 
     map = L.map(mapEl, { scrollWheelZoom: false });
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    baseRaster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+      detectRetina: true,
+      attribution: OSM_ATTR,
       className: "jeda-tiles",
     }).addTo(map);
 
@@ -205,6 +260,7 @@
     map.addLayer(mapCluster);
     showMapCity(currentCity);
     setTimeout(() => map.invalidateSize(), 250);
+    useVectorBase();
   }
 
   initMap();
