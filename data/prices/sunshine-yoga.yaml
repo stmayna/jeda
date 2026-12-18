@@ -1,0 +1,32 @@
+# data/prices/sunshine-yoga.yaml — price list collected 2026-12-18 from the studio's WhatsApp reply (data only; not in the UI yet).
+# No printed price list — Mayna asked Sunshine Studio directly on WhatsApp (6281932033786). Reply:
+#   "Untuk yoga 55 rb ka, untuk Aerial Hammock 80 rb"
+# "Yoga" 55.000 — studio named one yoga price for its yoga classes (schedule: Morning Flow Progression, Gentle Yoga, Vinyasa Yoga, Basic Yoga, Hatha Yoga x2, Morning Glow Yoga).
+# "Aerial Hammock" 80.000 — not on the weekly schedule poster we have (extra class).
+# Not quoted: Poundfit x Mat Pilates.
+
+studio_id: sunshine-yoga
+currency: IDR
+source: whatsapp
+source_ref: "whatsapp:6281932033786"
+last_verified: 2026-12-18
+confidence: medium
+drop_in_price: 55000
+notes:
+  - "Harga dari chat WhatsApp langsung Sunshine Studio (ditanya Mayna 2026-12-18): \"Untuk yoga 55 rb ka, untuk Aerial Hammock 80 rb\" — tidak ada poster pricelist."
+  - "\"Yoga\" 55.000: studio tidak merinci per jenis kelas; dipakai untuk kelas yoga di jadwal mingguan."
+  - "Aerial Hammock 80.000: belum tercantum di poster jadwal mingguan yang kita punya."
+  - "Poundfit x Mat Pilates: belum disebut harganya."
+lists:
+  - name: classes
+    title: "WhatsApp reply (Sunshine Studio)"
+    source_ref: "whatsapp:6281932033786"
+    items:
+      - name: "Yoga"
+        price: 55000
+        sessions: 1
+        per_session: 55000
+      - name: "Aerial Hammock"
+        price: 80000
+        sessions: 1
+        per_session: 80000
