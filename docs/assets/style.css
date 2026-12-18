@@ -377,6 +377,38 @@ a { color: inherit; }
 .cal__hint { display: block; margin: 0 0 8px; color: var(--text-muted); font-size: .78rem; }
 @media (min-width: 960px) { .cal__hint { display: none; } }
 
+
+/* ---------- map view ---------- */
+
+.map__hint { margin: 0 0 10px; color: var(--text-muted); font-size: .78rem; }
+.mapblock + .mapblock { margin-top: 16px; }
+.mapblock__title { margin: 0 0 6px; font-size: 1rem; }
+.mapblock__n { margin-left: 4px; color: var(--text-muted); font-size: .78rem; font-weight: 500; }
+.mapframe { position: relative; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--pink-light); }
+.mapimg { display: block; width: 100%; height: auto; }
+.mapmark { position: absolute; transform: translate(-50%, -50%); text-decoration: none; z-index: 1; }
+.mapmark:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 999px; }
+.mapmark__num {
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--pink); color: var(--text);
+  border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--rose);
+  font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.mapmark[data-city="banjarbaru"] .mapmark__num { background: var(--lavender); box-shadow: 0 0 0 1px var(--lvl-all-text); }
+.mapattr {
+  position: absolute; right: 3px; bottom: 3px; font-size: .58rem; color: var(--text-muted);
+  background: rgba(255, 255, 255, .85); padding: 0 3px; border-radius: 3px;
+}
+.maplist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; }
+.maplist a { display: inline-flex; align-items: center; gap: 5px; color: var(--rose); text-decoration: none; }
+.maplist a:hover { color: var(--rose-deep); text-decoration: underline; }
+.maplist__n {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px; border-radius: 50%; background: var(--pink);
+  color: var(--text); font-size: .66rem; font-weight: 700;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }

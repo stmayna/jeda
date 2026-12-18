@@ -10,6 +10,9 @@
   const countEl = document.getElementById("count");
   const listPane = document.getElementById("sched-list");
   const calPane = document.getElementById("sched-cal");
+  const mapPane = document.getElementById("sched-map");
+  const mapBlocks = Array.from(document.querySelectorAll(".mapblock"));
+  const legendEl = document.querySelector(".sched__legend");
   const dayTabs = document.querySelector(".daytabs");
   const cityNames = { banjarbaru: "Banjarbaru", banjarmasin: "Banjarmasin" };
   const params = new URLSearchParams(window.location.search);
@@ -76,6 +79,9 @@
     for (const item of schedItems) {
       item.hidden = !(city === "all" || item.dataset.city === city);
     }
+    for (const block of mapBlocks) {
+      block.hidden = !(city === "all" || block.dataset.city === city);
+    }
     updateDayCounts();
     renderDay();
     for (const btn of buttons) {
@@ -107,7 +113,9 @@
     if (!viewBtns.some((b) => b.dataset.view === view)) view = "list";
     if (listPane) listPane.hidden = view !== "list";
     if (calPane) calPane.hidden = view !== "kalender";
+    if (mapPane) mapPane.hidden = view !== "peta";
     if (dayTabs) dayTabs.hidden = view !== "list";
+    if (legendEl) legendEl.hidden = view === "peta";
     for (const btn of viewBtns) {
       btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
     }
