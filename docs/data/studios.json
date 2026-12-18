@@ -154,7 +154,8 @@
     "booking_platform": "whatsapp",
     "schedule_source": "image",
     "categories": [
-      "pilates"
+      "pilates",
+      "yoga"
     ],
     "amenities": [],
     "drop_in_price": null,

@@ -132,7 +132,7 @@
   booking_url: null
   booking_platform: whatsapp
   schedule_source: image   # schedule picture from WhatsApp catalogue → data/inbox/
-  categories: [pilates]   # Mayna 2026-12-18: pilates
+  categories: [pilates, yoga]   # Mayna 2026-12-18: pilates, ada yoga juga
   amenities: []
   drop_in_price: null
   price_note: unknown
