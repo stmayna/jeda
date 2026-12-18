@@ -101,7 +101,7 @@ Still **no price data**: `eonni-studio` — price list requested via WhatsApp, w
 - `id` — stable kebab-case, `<name>-<city>`.
 - `whatsapp` — international format, digits only (`628…`).
 - `lat` / `lng` — studio coordinates (matched from Google Maps search, 2026-12-18); used by the Peta map markers.
-- `categories` — `yoga`, `pilates`, …; `[]` means not confirmed yet.
+- `categories` — `yoga`, `pilates`, `mat_pilates`, … (rendered as chips on the studio card); set by Mayna 2026-12-18 for `lotus-studio` = yoga + mat pilates and `shavasana-studio` = yoga + pilates; `[]` means not confirmed yet.
 - `schedule_source` — a URL, or `image` when the schedule is a picture in `data/inbox/`.
 - `price_note` — `unknown`, `check Rezerv`, or a short free-text note.
 - One YAML list item per studio; keep the field order.

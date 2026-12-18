@@ -13,7 +13,7 @@
   booking_url: null
   booking_platform: instagram
   schedule_source: https://www.instagram.com/share/FWb_FWbgX
-  categories: [yoga]
+  categories: [yoga, mat_pilates]   # Mayna 2026-12-18: yoga, mat pilates
   amenities: []
   drop_in_price: null
   price_note: unknown
@@ -30,7 +30,7 @@
   booking_url: null
   booking_platform: instagram
   schedule_source: https://www.instagram.com/share/Iohsb_lwy
-  categories: [yoga]
+  categories: [yoga, pilates]   # Mayna 2026-12-18: yoga, pilates
   amenities: []
   drop_in_price: null
   price_note: unknown

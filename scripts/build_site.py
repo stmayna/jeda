@@ -29,6 +29,7 @@ OUT = ROOT / "docs"
 
 CITY_LABEL = {"banjarbaru": "Banjarbaru", "banjarmasin": "Banjarmasin"}
 PLATFORM_LABEL = {"instagram": "Instagram", "rezerv": "Rezerv", "whatsapp": "WhatsApp"}
+CAT_LABEL = {"yoga": "Yoga", "pilates": "Pilates", "mat_pilates": "Mat Pilates", "barre": "Barre", "sculpt": "Sculpt", "aerial": "Aerial", "other": "Lainnya"}
 MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 DAY_NAMES = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 LEVEL_LABEL = {"beginner": "Pemula", "all": "Semua level", "intermediate": "Menengah", "advanced": "Mahir"}
@@ -166,7 +167,8 @@ def render_card(s: dict, sched_count: int = 0) -> str:
     cats = s.get("categories") or []
     if cats:
         chips = "\n".join(
-            f'        <li class="chip chip--known">{esc(str(c).title())}</li>' for c in cats
+            f'        <li class="chip chip--known">{esc(CAT_LABEL.get(str(c), str(c).replace("_", " ").title()))}</li>'
+            for c in cats
         )
     else:
         chips = '        <li class="chip chip--unknown">jenis kelas belum dikonfirmasi</li>'
