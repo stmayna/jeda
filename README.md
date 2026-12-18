@@ -77,7 +77,7 @@ Collected 2026-12-18 — **data only, not rendered in the UI yet**. One YAML per
 | File | Source | Items |
 |---|---|---|
 | `data/prices/rebatiq-club.yaml` | `data/inbox/rebatiq-club__pricelist.jpg` (from Mayna) | 3 — REGULER 75.000 / PREMIUM 325.000 / GOLD 490.000 |
-| `data/prices/lotus-studio.yaml` | `data/inbox/lotus-studio__pricelist.jpg` (from Mayna, screenshot 2/2) | 11 — AERO KEGEL 25.000 … PRENATAL YOGA 100.000 |
+| `data/prices/lotus-studio.yaml` | `data/inbox/lotus-studio__pricelist-instagram.jpg` (IG post `DgAUmMCj2pS`, slide 2) | 11 — AERO KEGEL 25.000 … PRENATAL YOGA 100.000 |
 | `data/prices/sunshine-yoga.yaml` | WhatsApp reply from Sunshine Studio (Mayna, 18 Dec; no printed price list) | 2 — Yoga 55.000 · Aerial Hammock 80.000 |
 | `data/prices/shavasana-studio.yaml` | Shavasana IG carousel slides in `data/inbox/` | 25 — 17 classes price list · 4 reformer · 3 reformer private · 1 promo |
 | `data/prices/agape-movement-bjb.yaml` | `https://agapemovement-id.rezerv.co/package` (Rezerv) | 73 packages · 12 categories |
@@ -85,6 +85,8 @@ Collected 2026-12-18 — **data only, not rendered in the UI yet**. One YAML per
 | `data/prices/sama-sculpt-bjm.yaml` | `https://sama-sculpt.rezerv.co/package` (Rezerv) | 5 — Class Pass + promo 12.12 |
 
 Rezerv packages: `GET https://customer-api.rezerv.co/v1/pricing/package` with the studio's `Origin`/`Referer` headers; price = `packagePricing.price` (some end in odd digits — as shown on the site). Raw JSON cached in `data/raw/rezerv/packages/<studio>.json` (git-ignored).
+
+The drop-in price is copied into each class row's `price` (IDR) in `data/schedules/<studio>.yaml` and shown in the schedule — **Daftar**: under the time; **Kalender**: last line of the block. 138 of 160 rows have a price; still `null` (no price shown): all EONNI Studio rows (price pending WA) and Sunshine's `Poundfit x Mat Pilates`. Matching used: Agape group class 413.402, `… with Trainee` 299.969; Sama Sculpt 182.301; REBATIQ 75.000; Lotus per class price list (HATHA BY HERFA 60k, HATHA / VINYASA 65k, …); Shavasana per class list + reformer 200.000 (single drop-in, promo 150k not used); Sunshine yoga 55.000.
 
 Still **no price data**: `eonni-studio` — price list requested via WhatsApp, waiting for the studio's reply (skipped for now, Mayna 2026-12-18).
 

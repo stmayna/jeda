@@ -8,6 +8,7 @@
 # - Time ranges printed ("16.30 - 17.30") → start/end normalised to "16:30"/"17:30" WITA.
 # - No level printed → level: unknown for all. No price printed.
 # - Coach printed as "- Coach Nadya" etc → "Coach " prefix dropped; spelling kept (Checil, Berthy, Yuli, Nadya).
+# price: drop-in per class (IDR) from data/prices/sunshine-yoga.yaml — Yoga 55000; Poundfit x Mat Pilates = null (no price yet).
 
 - studio_id: sunshine-yoga
   name: "Poundfit x Mat Pilates"
@@ -35,7 +36,7 @@
   weekday: 1                 # Selasa
   start: "08:15"
   end: "09:30"
-  price: null
+  price: 55000
   capacity: null
   women_only: null
   valid_from: null
@@ -53,7 +54,7 @@
   weekday: 2                 # Rabu
   start: "16:15"
   end: "17:30"
-  price: null
+  price: 55000
   capacity: null
   women_only: null
   valid_from: null
@@ -71,7 +72,7 @@
   weekday: 3                 # Kamis
   start: "18:00"
   end: "19:15"
-  price: null
+  price: 55000
   capacity: null
   women_only: null
   valid_from: null
@@ -89,7 +90,7 @@
   weekday: 4                 # Jumat
   start: "16:15"
   end: "17:30"
-  price: null
+  price: 55000
   capacity: null
   women_only: null
   valid_from: null
@@ -107,7 +108,7 @@
   weekday: 5                 # Sabtu
   start: "08:30"
   end: "09:45"
-  price: null
+  price: 55000
   capacity: null
   women_only: null
   valid_from: null
@@ -125,7 +126,7 @@
   weekday: 5                 # Sabtu
   start: "16:00"
   end: "17:15"
-  price: null
+  price: 55000
   capacity: null
   women_only: null
   valid_from: null
@@ -143,7 +144,7 @@
   weekday: 6                 # Minggu
   start: "08:00"
   end: "09:15"
-  price: null
+  price: 55000
   capacity: null
   women_only: null
   valid_from: null

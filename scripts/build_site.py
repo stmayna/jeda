@@ -121,6 +121,10 @@ def source_label(classes: list[dict]) -> str:
     return " & ".join(parts) or "data studio"
 
 
+def rupiah(amount) -> str:
+    return "Rp " + f"{int(amount):,}".replace(",", ".")
+
+
 def time_label(c: dict) -> str:
     return f'{c["start"]}–{c["end"]}' if c.get("end") else str(c["start"])
 
@@ -236,8 +240,12 @@ def render_list_item(c: dict, studio: dict) -> str:
     chip = f' <span class="chip chip--lvl">{esc(lvl)}</span>' if lvl else ""
     coach = f' · <span class="sclass__coach">{esc(c["coach"]).replace(" ", "&nbsp;")}</span>' if c.get("coach") else ""
     aria = f'Tanya {c["name"]} hari {DAY_NAMES[c["weekday"]]} jam {c["start"]} ke {studio["name"]} via WhatsApp'
+    price = f'<span class="sclass__price">{rupiah(c["price"])}</span>' if c.get("price") else ""
     return f"""      <li class="sclass" data-city="{esc(studio['city'])}">
-        <span class="sclass__time">{esc(time_label(c))}</span>
+        <div class="sclass__when">
+          <span class="sclass__time">{esc(time_label(c))}</span>
+          {price}
+        </div>
         <div class="sclass__body">
           <p class="sclass__name">{esc(pretty_name(c['name']))}{chip}</p>
           <p class="sclass__meta">{esc(studio['name'])}{coach}</p>
@@ -268,6 +276,7 @@ def render_day_block(day: int, items: list[dict], studios_by_id: dict) -> str:
 def render_tt_block(c: dict, studio: dict) -> str:
     short = studio_short(studio["name"])
     coach = f'<span class="ttblk__coach">{esc(c["coach"])}</span>' if c.get("coach") else ""
+    price = f'<span class="ttblk__price">{rupiah(c["price"])}</span>' if c.get("price") else ""
     aria = (
         f'{c["name"]} — {DAY_NAMES[c["weekday"]]} {c["start"]}, {studio["name"]}. '
         "Buka WhatsApp untuk tanya."
@@ -276,7 +285,7 @@ def render_tt_block(c: dict, studio: dict) -> str:
         f'<a class="ttblk" data-city="{esc(studio["city"])}" '
         f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">'
         f'<span class="ttblk__name">{esc(pretty_name(c["name"]))}</span>'
-        f'<span class="ttblk__studio">{esc(short)}</span>{coach}</a>'
+        f'<span class="ttblk__studio">{esc(short)}</span>{coach}{price}</a>'
     )
 
 

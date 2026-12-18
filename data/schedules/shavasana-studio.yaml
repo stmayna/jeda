@@ -13,6 +13,7 @@
 # - Class names, instructors and coaches stay UPPERCASE as printed (poster prints everything uppercase).
 # - Class level from the dot colour matched against the legend.
 # - Dec calendar only (no year/month dates printed beyond "DECEMBER"); pricelist/privat slides not used.
+# price: drop-in per class (IDR) from data/prices/shavasana-studio.yaml — classes list per class; reformer 200000 (single drop-in).
 
 - studio_id: shavasana-studio
   name: "PRENATAL YOGA (IBU HAMIL)"
@@ -22,7 +23,7 @@
   weekday: 0                 # Senin
   start: "09:00"
   end: null
-  price: null
+  price: 80000
   capacity: null
   women_only: null
   valid_from: null
@@ -40,7 +41,7 @@
   weekday: 0                 # Senin
   start: "10:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -58,7 +59,7 @@
   weekday: 0                 # Senin
   start: "11:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -76,7 +77,7 @@
   weekday: 0                 # Senin
   start: "17:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -94,7 +95,7 @@
   weekday: 0                 # Senin
   start: "18:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -112,7 +113,7 @@
   weekday: 0                 # Senin
   start: "19:00"
   end: null
-  price: null
+  price: 75000
   capacity: null
   women_only: null
   valid_from: null
@@ -130,7 +131,7 @@
   weekday: 0                 # Senin
   start: "19:15"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -148,7 +149,7 @@
   weekday: 1                 # Selasa
   start: "09:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -166,7 +167,7 @@
   weekday: 1                 # Selasa
   start: "10:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -184,7 +185,7 @@
   weekday: 1                 # Selasa
   start: "11:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -202,7 +203,7 @@
   weekday: 1                 # Selasa
   start: "17:00"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -220,7 +221,7 @@
   weekday: 1                 # Selasa
   start: "19:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -238,7 +239,7 @@
   weekday: 1                 # Selasa
   start: "19:15"
   end: null
-  price: null
+  price: 85000
   capacity: null
   women_only: null
   valid_from: null
@@ -256,7 +257,7 @@
   weekday: 2                 # Rabu
   start: "09:00"
   end: null
-  price: null
+  price: 60000
   capacity: null
   women_only: null
   valid_from: null
@@ -274,7 +275,7 @@
   weekday: 2                 # Rabu
   start: "17:00"
   end: null
-  price: null
+  price: 85000
   capacity: null
   women_only: null
   valid_from: null
@@ -292,7 +293,7 @@
   weekday: 2                 # Rabu
   start: "18:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -310,7 +311,7 @@
   weekday: 2                 # Rabu
   start: "19:00"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -328,7 +329,7 @@
   weekday: 2                 # Rabu
   start: "19:15"
   end: null
-  price: null
+  price: 85000
   capacity: null
   women_only: null
   valid_from: null
@@ -346,7 +347,7 @@
   weekday: 2                 # Rabu
   start: "19:15"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -364,7 +365,7 @@
   weekday: 3                 # Kamis
   start: "08:30"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -382,7 +383,7 @@
   weekday: 3                 # Kamis
   start: "16:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -400,7 +401,7 @@
   weekday: 3                 # Kamis
   start: "17:00"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -418,7 +419,7 @@
   weekday: 3                 # Kamis
   start: "19:00"
   end: null
-  price: null
+  price: 85000
   capacity: null
   women_only: null
   valid_from: null
@@ -436,7 +437,7 @@
   weekday: 3                 # Kamis
   start: "19:15"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -454,7 +455,7 @@
   weekday: 4                 # Jumat
   start: "08:30"
   end: null
-  price: null
+  price: 85000
   capacity: null
   women_only: null
   valid_from: null
@@ -472,7 +473,7 @@
   weekday: 4                 # Jumat
   start: "16:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -490,7 +491,7 @@
   weekday: 4                 # Jumat
   start: "17:00"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -508,7 +509,7 @@
   weekday: 4                 # Jumat
   start: "19:00"
   end: null
-  price: null
+  price: 75000
   capacity: null
   women_only: null
   valid_from: null
@@ -526,7 +527,7 @@
   weekday: 4                 # Jumat
   start: "19:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -544,7 +545,7 @@
   weekday: 5                 # Sabtu
   start: "09:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -562,7 +563,7 @@
   weekday: 5                 # Sabtu
   start: "09:00"
   end: null
-  price: null
+  price: 75000
   capacity: null
   women_only: null
   valid_from: null
@@ -580,7 +581,7 @@
   weekday: 5                 # Sabtu
   start: "10:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -598,7 +599,7 @@
   weekday: 5                 # Sabtu
   start: "11:00"
   end: null
-  price: null
+  price: 85000
   capacity: null
   women_only: null
   valid_from: null
@@ -616,7 +617,7 @@
   weekday: 5                 # Sabtu
   start: "11:00"
   end: null
-  price: null
+  price: 200000
   capacity: null
   women_only: null
   valid_from: null
@@ -634,7 +635,7 @@
   weekday: 6                 # Minggu
   start: "08:30"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -652,7 +653,7 @@
   weekday: 6                 # Minggu
   start: "11:00"
   end: null
-  price: null
+  price: 130000
   capacity: null
   women_only: null
   valid_from: null

@@ -8,6 +8,7 @@
 # end: not printed on either poster → null.
 
 # ---- eonni-studio__jadwal-mingguan.jpg — weekly grid (Senin–Sabtu) ----
+# price: no price data yet (requested via WhatsApp 2026-12-18; null = tanya studio).
 - studio_id: eonni-studio
   name: "Trampoline"
   style: other

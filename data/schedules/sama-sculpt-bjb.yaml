@@ -3,6 +3,7 @@
 # Scraped 2026-12-18 (WITA) for 2026-12-18 … 2026-12-24; Rezerv schedules can change week to week.
 # weekday: 0 = Senin … 6 = Minggu. start/end: WITA. coach: Rezerv trainer name ("With " trimmed).
 # style: derived from class name/category (Rezerv has no style field). level: Rezerv class level.
+# price: drop-in per class (IDR) from data/prices/sama-sculpt-bjb.yaml — Class Pass Drop In 182301.
 
 - studio_id: sama-sculpt-bjb
   name: "Sculpt & Glow"
@@ -12,7 +13,7 @@
   weekday: 0                 # Senin
   start: "08:00"
   end: "08:55"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -30,7 +31,7 @@
   weekday: 1                 # Selasa
   start: "15:00"
   end: "15:55"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -48,7 +49,7 @@
   weekday: 1                 # Selasa
   start: "16:15"
   end: "17:10"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -66,7 +67,7 @@
   weekday: 1                 # Selasa
   start: "19:30"
   end: "20:15"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -84,7 +85,7 @@
   weekday: 2                 # Rabu
   start: "10:30"
   end: "11:25"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -102,7 +103,7 @@
   weekday: 2                 # Rabu
   start: "11:30"
   end: "12:15"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -120,7 +121,7 @@
   weekday: 2                 # Rabu
   start: "16:00"
   end: "16:55"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -138,7 +139,7 @@
   weekday: 2                 # Rabu
   start: "17:30"
   end: "18:25"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -156,7 +157,7 @@
   weekday: 3                 # Kamis
   start: "08:00"
   end: "08:55"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -174,7 +175,7 @@
   weekday: 3                 # Kamis
   start: "19:00"
   end: "19:55"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -192,7 +193,7 @@
   weekday: 4                 # Jumat
   start: "17:00"
   end: "17:55"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -210,7 +211,7 @@
   weekday: 5                 # Sabtu
   start: "08:00"
   end: "08:55"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -228,7 +229,7 @@
   weekday: 5                 # Sabtu
   start: "09:30"
   end: "10:25"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -246,7 +247,7 @@
   weekday: 6                 # Minggu
   start: "08:00"
   end: "08:55"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18
@@ -264,7 +265,7 @@
   weekday: 6                 # Minggu
   start: "19:00"
   end: "19:45"
-  price: null
+  price: 182301
   capacity: 16
   women_only: null
   valid_from: 2026-12-18

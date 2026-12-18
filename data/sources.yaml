@@ -1,0 +1,155 @@
+# data/sources.yaml — registry of where every schedule & price record came from (collected 2026-12-18).
+# Documentation only for now: no automation runs on this file yet.
+#
+# Methods
+#   rezerv     Rezerv customer API (public, no login). Send Origin + Referer = https://<studio-host>.
+#                schedule: POST https://customer-api.rezerv.co/v1/schedule/multi-select-filter  {"selectedDate":"YYYY-MM-DD"}
+#                price:    GET  https://customer-api.rezerv.co/v1/pricing/package
+#   instagram  Public Instagram post (the /share/<code> link opens the post page in a browser; curl alone gets an app shell).
+#                Image URL from the post's <img> -> downloaded to data/inbox/ -> read with vision -> approved.
+#   image      Picture sent by Mayna (WhatsApp catalogue / screenshot) -> data/inbox/
+#   whatsapp   Studio's reply to Mayna on WhatsApp -> typed into the price file by hand
+#
+# Refresh ideas (NOT executed yet):
+#   - Rezerv schedule is a 7-day window (valid_from..valid_until) -> re-run scripts/rezerv_scrape.py weekly
+#   - Rezerv packages: live page -> re-read when prices change (e.g. monthly)
+#   - Instagram / image schedules: re-check when the studio posts a new one (~monthly), manual review
+#   - eonni-studio price: asked on WhatsApp 2026-12-18, awaiting reply
+
+updated: 2026-12-18
+
+studios:
+- id: agape-movement-bjb
+  schedule:
+    method: rezerv
+    url: https://agapemovement-id.rezerv.co/timetable
+    api: POST https://customer-api.rezerv.co/v1/schedule/multi-select-filter
+    last_verified: '2026-12-18'
+    valid_until: '2026-12-24'
+    refresh: scripts/rezerv_scrape.py
+    ref: data/schedules/agape-movement-bjb.yaml
+  price:
+    method: rezerv
+    url: https://agapemovement-id.rezerv.co/package
+    api: GET https://customer-api.rezerv.co/v1/pricing/package
+    last_verified: '2026-12-18'
+    ref: data/prices/agape-movement-bjb.yaml
+- id: sama-sculpt-bjb
+  schedule:
+    method: rezerv
+    url: https://samasculptbjb.rezerv.co/timetable
+    api: POST https://customer-api.rezerv.co/v1/schedule/multi-select-filter
+    last_verified: '2026-12-18'
+    valid_until: '2026-12-24'
+    refresh: scripts/rezerv_scrape.py
+    ref: data/schedules/sama-sculpt-bjb.yaml
+  price:
+    method: rezerv
+    url: https://samasculptbjb.rezerv.co/package
+    api: GET https://customer-api.rezerv.co/v1/pricing/package
+    last_verified: '2026-12-18'
+    ref: data/prices/sama-sculpt-bjb.yaml
+- id: sama-sculpt-bjm
+  schedule:
+    method: rezerv
+    url: https://sama-sculpt.rezerv.co/timetable
+    api: POST https://customer-api.rezerv.co/v1/schedule/multi-select-filter
+    last_verified: '2026-12-18'
+    valid_until: '2026-12-24'
+    refresh: scripts/rezerv_scrape.py
+    ref: data/schedules/sama-sculpt-bjm.yaml
+  price:
+    method: rezerv
+    url: https://sama-sculpt.rezerv.co/package
+    api: GET https://customer-api.rezerv.co/v1/pricing/package
+    last_verified: '2026-12-18'
+    ref: data/prices/sama-sculpt-bjm.yaml
+- id: lotus-studio
+  schedule:
+    method: instagram
+    url: https://www.instagram.com/p/DgAUmMCj2pS/
+    share_url: https://www.instagram.com/share/FWb_FWbgX
+    post_date: '2026-11-21'
+    slide: 1
+    files:
+    - data/inbox/lotus-studio__jadwal-instagram.jpg
+    last_verified: '2026-12-18'
+    ref: data/schedules/lotus-studio.yaml
+  price:
+    method: instagram
+    url: https://www.instagram.com/p/DgAUmMCj2pS/
+    slide: 2
+    files:
+    - data/inbox/lotus-studio__pricelist-instagram.jpg
+    last_verified: '2026-12-18'
+    ref: data/prices/lotus-studio.yaml
+  notes: '2-slide carousel: slide 1 = schedule, slide 2 = CLASSES price list. Share link ES7X2LoBa resolves to the same post.'
+- id: shavasana-studio
+  schedule:
+    method: instagram
+    url: https://www.instagram.com/p/DgOdazkkvbz/
+    share_url: https://www.instagram.com/share/Iohsb_lwy
+    post_date: '2026-11-26'
+    files:
+    - data/inbox/shavasana-studio__jadwal-kelas-desember.jpg
+    - data/inbox/shavasana-studio__jadwal-reformer-desember.jpg
+    last_verified: '2026-12-18'
+    ref: data/schedules/shavasana-studio.yaml
+  price:
+    method: instagram
+    url: https://www.instagram.com/p/DgOdazkkvbz/
+    files:
+    - data/inbox/shavasana-studio__pricelist-kelas.jpg
+    - data/inbox/shavasana-studio__pricelist-reformer.jpg
+    - data/inbox/shavasana-studio__pricelist-reformer-privat.jpg
+    - data/inbox/shavasana-studio__aturan-paket-reformer.jpg
+    - data/inbox/shavasana-studio__promo-reformer.jpg
+    last_verified: '2026-12-18'
+    ref: data/prices/shavasana-studio.yaml
+  notes: '8-slide carousel: 2 schedules, 4 price slides, 1 package-rules, 1 promo; cover: data/inbox/shavasana-studio__cover-schedule-pricelist.jpg.'
+- id: sunshine-yoga
+  schedule:
+    method: instagram
+    url: https://www.instagram.com/p/DfjrDkXTlPI/
+    share_url: https://www.instagram.com/share/BBW9Mq51yN
+    post_date: '2026-11-10'
+    files:
+    - data/inbox/sunshine-yoga__jadwal-instagram.jpg
+    last_verified: '2026-12-18'
+    ref: data/schedules/sunshine-yoga.yaml
+  price:
+    method: whatsapp
+    number: '6281932033786'
+    last_verified: '2026-12-18'
+    ref: data/prices/sunshine-yoga.yaml
+    notes: '"Untuk yoga 55 rb ka, untuk Aerial Hammock 80 rb" - no printed price list.'
+- id: rebatiq-club
+  schedule:
+    method: image
+    files:
+    - data/inbox/rebatiq-club__jadwal-olahraga.jpg
+    last_verified: '2026-12-18'
+    ref: data/schedules/rebatiq-club.yaml
+    notes: 'WhatsApp catalogue picture (studios.yaml schedule_source: image).'
+  price:
+    method: image
+    files:
+    - data/inbox/rebatiq-club__pricelist.jpg
+    last_verified: '2026-12-18'
+    ref: data/prices/rebatiq-club.yaml
+    notes: Price list picture sent by Mayna 2026-12-18.
+- id: eonni-studio
+  schedule:
+    method: image
+    files:
+    - data/inbox/eonni-studio__jadwal-mingguan.jpg
+    - data/inbox/eonni-studio__samap-yoga.jpg
+    last_verified: '2026-12-18'
+    ref: data/schedules/eonni-studio.yaml
+    notes: Pictures sent by Mayna; Samap Yoga = EONNI programme.
+  price:
+    method: whatsapp
+    number: '6281255996773'
+    status: pending
+    asked: '2026-12-18'
+    notes: Price list requested via WhatsApp - awaiting studio reply (skipped for now).

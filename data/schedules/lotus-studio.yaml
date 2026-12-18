@@ -12,6 +12,7 @@
 #   · "All Level / Adv" (Rabu 19:15 Pound Fit) → all · "All Level / Begg" (Sabtu 17:00) → all  ← mixed wording mapped to `all`, confirm
 # - Coach: "Coach "/"Teacher " prefixes dropped ("Coach Ka Zee & Coach Dita" → "Ka Zee & Dita"); "Bidan Matahari", "Zin Yoan", "Pro Nadya" kept; "Pro & Coach Nadya" → "Pro & Nadya".
 # - No prices printed. Classes 17.
+# price: drop-in per class (IDR) from data/prices/lotus-studio.yaml (class price list; matched by class name/coach).
 
 - studio_id: lotus-studio
   name: "Hatha Yoga After Hours"
@@ -21,7 +22,7 @@
   weekday: 0                 # Senin
   start: "17:00"
   end: null
-  price: null
+  price: 60000
   capacity: null
   women_only: null
   valid_from: null
@@ -39,7 +40,7 @@
   weekday: 0                 # Senin
   start: "20:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -57,7 +58,7 @@
   weekday: 1                 # Selasa
   start: "09:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -75,7 +76,7 @@
   weekday: 1                 # Selasa
   start: "17:00"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -93,7 +94,7 @@
   weekday: 1                 # Selasa
   start: "19:15"
   end: null
-  price: null
+  price: 60000
   capacity: null
   women_only: null
   valid_from: null
@@ -111,7 +112,7 @@
   weekday: 2                 # Rabu
   start: "09:00"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -129,7 +130,7 @@
   weekday: 2                 # Rabu
   start: "17:00"
   end: null
-  price: null
+  price: 60000
   capacity: null
   women_only: null
   valid_from: null
@@ -147,7 +148,7 @@
   weekday: 2                 # Rabu
   start: "19:15"
   end: null
-  price: null
+  price: 35000
   capacity: null
   women_only: null
   valid_from: null
@@ -165,7 +166,7 @@
   weekday: 3                 # Kamis
   start: "10:00"
   end: null
-  price: null
+  price: 100000
   capacity: null
   women_only: null
   valid_from: null
@@ -183,7 +184,7 @@
   weekday: 3                 # Kamis
   start: "17:00"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -201,7 +202,7 @@
   weekday: 4                 # Jumat
   start: "16:30"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -219,7 +220,7 @@
   weekday: 4                 # Jumat
   start: "19:30"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -237,7 +238,7 @@
   weekday: 5                 # Sabtu
   start: "09:30"
   end: null
-  price: null
+  price: 25000
   capacity: null
   women_only: null
   valid_from: null
@@ -255,7 +256,7 @@
   weekday: 5                 # Sabtu
   start: "17:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -273,7 +274,7 @@
   weekday: 5                 # Sabtu
   start: "19:30"
   end: null
-  price: null
+  price: 65000
   capacity: null
   women_only: null
   valid_from: null
@@ -291,7 +292,7 @@
   weekday: 6                 # Minggu
   start: "10:00"
   end: null
-  price: null
+  price: 100000
   capacity: null
   women_only: null
   valid_from: null
@@ -309,7 +310,7 @@
   weekday: 6                 # Minggu
   start: "17:00"
   end: null
-  price: null
+  price: 25000
   capacity: null
   women_only: null
   valid_from: null

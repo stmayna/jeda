@@ -1,5 +1,5 @@
 # data/prices/lotus-studio.yaml — price list collected 2026-12-18 (data only; not in the UI yet).
-# Image: data/inbox/lotus-studio__pricelist.jpg (from Mayna 2026-12-18; screenshot labelled "2/2")
+# Image: data/inbox/lotus-studio__pricelist-instagram.jpg — slide 2 of the IG carousel https://www.instagram.com/p/DgAUmMCj2pS/ (lotus.studio.id, 21 Nov 2026)
 # Poster: "LOTUS — HEALTH & FUN STUDIO — CLASSES Price List"
 # PRICE column has merged cells: 60.000 spans MAT PILATES BY NADYA / BY TUTY / HATHA BY HERFA; 65.000 spans VINYASA YOGA / HATHA YOGA.
 # Class names follow the price list (slightly different from the schedule poster names). Prices are flat per class (drop-in).
@@ -7,18 +7,18 @@
 studio_id: lotus-studio
 currency: IDR
 source: image
-source_ref: "data/inbox/lotus-studio__pricelist.jpg"
+source_ref: "data/inbox/lotus-studio__pricelist-instagram.jpg"
 last_verified: 2026-12-18
 confidence: medium
 drop_in_price: null
 notes:
   - "drop_in_price varies by class (Rp 25.000–100.000) — see lists.classes; no single drop-in price applies."
-  - "Poster prints flat per-class prices; no packages/memberships on this slide (screenshot is “2/2” — slide 1 not supplied)."
+  - "IG post DgAUmMCj2pS is a 2-slide carousel: slide 1 = schedule poster (data/inbox/lotus-studio__jadwal-instagram.jpg), slide 2 = this price list."
   - "Price-list class names differ slightly from the schedule names (e.g. POUND FIT X MAT PILATES, MAT PILATES BY NADYA/BY TUTY, HATHA BY HERFA)."
 lists:
   - name: classes
     title: "CLASSES Price List"
-    source_ref: "data/inbox/lotus-studio__pricelist.jpg"
+    source_ref: "data/inbox/lotus-studio__pricelist-instagram.jpg"
     items:
       - name: "AERO KEGEL"
         price: 25000

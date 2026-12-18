@@ -5,6 +5,7 @@
 # Approved by Mayna 2026-12-18: poster spelling kept; style: other for non-standard class names.
 # weekday: 0 = Senin … 6 = Minggu. start/end: WITA, normalised from "16.40 - 18.00 WITA".
 # coach: not printed on this poster → null. level: from the poster's "(beginner friendly)".
+# price: drop-in per class (IDR) from data/prices/rebatiq-club.yaml — REGULER 75000 applies to all classes.
 
 - studio_id: rebatiq-club
   name: PROPS YOGA
@@ -14,7 +15,7 @@
   weekday: 1                 # Selasa
   start: "16:40"
   end: "18:00"
-  price: null
+  price: 75000
   capacity: null
   women_only: null
   valid_from: null
@@ -32,7 +33,7 @@
   weekday: 2                 # Rabu
   start: "19:30"
   end: "20:45"
-  price: null
+  price: 75000
   capacity: null
   women_only: null
   valid_from: null
@@ -50,7 +51,7 @@
   weekday: 4                 # Jumat
   start: "19:30"
   end: "20:45"
-  price: null
+  price: 75000
   capacity: null
   women_only: null
   valid_from: null
@@ -68,7 +69,7 @@
   weekday: 5                 # Sabtu
   start: "09:00"
   end: "10:15"
-  price: null
+  price: 75000
   capacity: null
   women_only: null
   valid_from: null
