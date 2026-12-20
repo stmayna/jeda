@@ -107,9 +107,10 @@ def load_schedules(studios_by_id: dict) -> list[dict]:
 
 
 def class_ask_link(studio: dict, c: dict) -> str:
+    # Neutral wording: no brand name, no app link (Mayna 2026-12-20) — reads like a normal customer.
     text = (
         f"Halo {studio['name']}, saya lihat jadwal {c['name']} hari {DAY_NAMES[c['weekday']]} "
-        f"jam {c['start']} di Jeda. Masih ada slot drop-in? Terima kasih."
+        f"jam {c['start']}. Masih ada slot drop-in? Terima kasih."
     )
     return wa_link(str(studio["whatsapp"]), text)
 
