@@ -11,6 +11,8 @@
   const countEl = document.getElementById("count");
   const petaSub = document.getElementById("peta-sub");
   const schedSub = document.getElementById("sched-sub");
+  const searchEl = document.getElementById("cari");
+  const emptyEl = document.getElementById("studios-empty");
   const listPane = document.getElementById("sched-list");
   const calPane = document.getElementById("sched-cal");
   const mapEl = document.getElementById("map");
@@ -26,6 +28,7 @@
   let activeDay = null;
   let currentCity = "all";
   let currentCat = "all";
+  let currentQuery = "";
   let map = null;
   const cityGroups = {};
   let shownMapKey = null;
@@ -77,15 +80,16 @@
 
   for (const b of dayBtns) b.addEventListener("click", () => setDay(b.dataset.day, true));
 
-  function matchesFilter(el, city, cat) {
+  function matchesFilter(el, city, cat, q) {
     if (city !== "all" && el.dataset.city !== city) return false;
     if (cat !== "all" && !(el.dataset.cats || "").split(" ").includes(cat)) return false;
+    if (q && !(el.dataset.name || el.dataset.studio || "").includes(q)) return false;
     return true;
   }
 
   function countCards(city, cat) {
     let n = 0;
-    for (const card of cards) if (matchesFilter(card, city, cat)) n += 1;
+    for (const card of cards) if (matchesFilter(card, city, cat, currentQuery)) n += 1;
     return n;
   }
 
@@ -97,13 +101,14 @@
   function applyFilters() {
     let shown = 0;
     for (const card of cards) {
-      const visible = matchesFilter(card, currentCity, currentCat);
+      const visible = matchesFilter(card, currentCity, currentCat, currentQuery);
       card.hidden = !visible;
       if (visible) shown += 1;
     }
+    if (emptyEl) emptyEl.hidden = shown > 0;
     let nClass = 0;
     for (const item of schedItems) {
-      const visible = matchesFilter(item, currentCity, currentCat);
+      const visible = matchesFilter(item, currentCity, currentCat, currentQuery);
       item.hidden = !visible;
       if (visible && item.classList.contains("sclass")) nClass += 1;
     }
@@ -113,7 +118,7 @@
         : `${shown} studio · ketuk pin untuk buka studio`;
     }
     if (schedSub) schedSub.textContent = `${nClass} kelas dari ${shown} studio`;
-    showMapFilter(currentCity, currentCat);
+    showMapFilter(currentCity, currentCat, currentQuery);
     updateDayCounts();
     renderDay();
     for (const btn of buttons) {
@@ -128,9 +133,9 @@
     }
     if (countEl) {
       const where = currentCity === "all" ? "di dua kota" : `di ${cityNames[currentCity] || currentCity}`;
-      countEl.textContent = currentCat === "all"
-        ? `${shown} studio ${where}`
-        : `${shown} studio ${where} · ${catLabel(currentCat)}`;
+      let txt = currentCat === "all" ? `${shown} studio ${where}` : `${shown} studio ${where} · ${catLabel(currentCat)}`;
+      if (currentQuery) txt += ` · cari “${currentQuery}”`;
+      countEl.textContent = txt;
     }
   }
 
@@ -163,6 +168,31 @@
   }
   for (const btn of catButtons) {
     btn.addEventListener("click", () => setCat(btn.dataset.cat, true));
+  }
+
+  function setQuery(value, remember) {
+    currentQuery = String(value || "").trim().toLowerCase();
+    applyFilters();
+    if (remember) {
+      const url = new URL(window.location.href);
+      const raw = String(value || "").trim();
+      if (!currentQuery) url.searchParams.delete("cari");
+      else url.searchParams.set("cari", raw);
+      history.replaceState(null, "", url);
+    }
+  }
+
+  if (searchEl) {
+    let qt = 0;
+    const runQuery = () => { clearTimeout(qt); setQuery(searchEl.value, true); };
+    searchEl.addEventListener("input", () => {
+      clearTimeout(qt);
+      qt = setTimeout(() => setQuery(searchEl.value, true), 120);
+    });
+    searchEl.addEventListener("search", runQuery);
+    searchEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); runQuery(); }
+    });
   }
 
   function setView(view, remember) {
@@ -221,16 +251,17 @@
     try { history.replaceState(null, "", "#" + id); } catch (e) {}
   }
 
-  function showMapFilter(city, cat) {
+  function showMapFilter(city, cat, q) {
     if (!map) return;
     if (city !== "all" && !cityGroups[city]) city = "all";
-    const key = city + "|" + cat;
+    const key = city + "|" + cat + "|" + (q || "");
     if (shownMapKey === key) return;
     shownMapKey = key;
     const vis = [];
     for (const m of mapMarkers) {
       const on = (city === "all" || m.jedaCity === city) &&
-        (cat === "all" || (m.jedaCats || "").split(" ").includes(cat));
+        (cat === "all" || (m.jedaCats || "").split(" ").includes(cat)) &&
+        (!q || (m.jedaName || "").includes(q));
       const g = cityGroups[m.jedaCity];
       if (!g) continue;
       if (on) {
@@ -333,6 +364,7 @@
       const m = L.marker([p.lat, p.lng], { icon: mapPinIcon(p.city), title: p.name, alt: p.name });
       m.jedaCity = p.city;
       m.jedaCats = p.cats || "";
+      m.jedaName = (p.name || "").toLowerCase();
       m.on("click", () => openStudio(p.id));
       mapMarkers.push(m);
       if (cityGroups[p.city]) cityGroups[p.city].addLayer(m);
@@ -351,6 +383,12 @@
 
   setCity(params.get("kota") || "all", false);
   setCat(params.get("jenis") || "all", false);
+  const initQuery = (params.get("cari") || "").trim();
+  if (initQuery) {
+    if (searchEl) searchEl.value = initQuery;
+    currentQuery = initQuery.toLowerCase();
+    applyFilters();
+  }
   setView(params.get("tampilan") || "list", false);
   if (dayBtns.length) {
     setDay(params.get("hari") !== null ? params.get("hari") : today >= 0 ? today : 0, false);
