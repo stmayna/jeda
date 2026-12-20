@@ -8,7 +8,8 @@
 # end: not printed on either poster → null.
 
 # ---- eonni-studio__jadwal-mingguan.jpg — weekly grid (Senin–Sabtu) ----
-# price: no price data yet (requested via WhatsApp 2026-12-18; null = tanya studio).
+# price: Samap Yoga rows (below) = 80000 per datang (data/prices/eonni-studio.yaml, 2026-12-20);
+#        weekly-grid rows in this section = null, no price yet (tanya studio).
 - studio_id: eonni-studio
   name: "Trampoline"
   style: other
@@ -262,6 +263,7 @@
   confidence: medium
 
 # ---- eonni-studio__samap-yoga.jpg — "SAMAP YOGA SCHEDULE" poster (Selasa, Rabu, Jumat, Sabtu) ----
+# price: 80000 = Samap Yoga Kelas Reguler "per datang" (2026-12-20). Private: 200.000 (1 org) / 500.000 (maks 3) — not on the weekly schedule.
 - studio_id: eonni-studio
   name: "Alignment Yoga Lv. 1"
   style: other
@@ -270,7 +272,7 @@
   weekday: 1                 # Selasa
   start: "09:00"
   end: null
-  price: null
+  price: 80000
   capacity: null
   women_only: null
   valid_from: null
@@ -288,7 +290,7 @@
   weekday: 1                 # Selasa
   start: "17:00"
   end: null
-  price: null
+  price: 80000
   capacity: null
   women_only: null
   valid_from: null
@@ -306,7 +308,7 @@
   weekday: 2                 # Rabu
   start: "17:00"
   end: null
-  price: null
+  price: 80000
   capacity: null
   women_only: null
   valid_from: null
@@ -324,7 +326,7 @@
   weekday: 2                 # Rabu
   start: "19:00"
   end: null
-  price: null
+  price: 80000
   capacity: null
   women_only: null
   valid_from: null
@@ -342,7 +344,7 @@
   weekday: 4                 # Jumat
   start: "08:00"
   end: null
-  price: null
+  price: 80000
   capacity: null
   women_only: null
   valid_from: null
@@ -360,7 +362,7 @@
   weekday: 4                 # Jumat
   start: "17:00"
   end: null
-  price: null
+  price: 80000
   capacity: null
   women_only: null
   valid_from: null
@@ -378,7 +380,7 @@
   weekday: 5                 # Sabtu
   start: "09:00"
   end: null
-  price: null
+  price: 80000
   capacity: null
   women_only: null
   valid_from: null

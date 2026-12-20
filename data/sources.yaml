@@ -14,9 +14,9 @@
 #   - Rezerv schedule is a 7-day window (valid_from..valid_until) -> re-run scripts/rezerv_scrape.py weekly
 #   - Rezerv packages: live page -> re-read when prices change (e.g. monthly)
 #   - Instagram / image schedules: re-check when the studio posts a new one (~monthly), manual review
-#   - eonni-studio price: asked on WhatsApp 2026-12-18, awaiting reply
+#   - eonni-studio price: Samap Yoga price list received via Mayna 2026-12-20 (data/prices/eonni-studio.yaml); other EONNI classes still pending
 
-updated: 2026-12-18
+updated: 2026-12-20
 
 studios:
 - id: agape-movement-bjb
@@ -150,6 +150,8 @@ studios:
   price:
     method: whatsapp
     number: '6281255996773'
-    status: pending
+    status: received
     asked: '2026-12-18'
-    notes: Price list requested via WhatsApp - awaiting studio reply (skipped for now).
+    received: '2026-12-20'
+    ref: data/prices/eonni-studio.yaml
+    notes: 'PRICE LIST SAMAP YOGA (text via Mayna 2026-12-20): Reguler per datang 80.000; member 10x 700.000 (2 bulan); Private 1 org 200.000; Private maks 3 org 500.000. Applies to the 7 Alignment Yoga Lv.1 rows; other EONNI classes still no price. WA stays 0812-5599-6773 (0821 on new poster is wrong — Mayna).' 

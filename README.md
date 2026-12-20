@@ -79,7 +79,7 @@ Rezerv's API: `POST https://customer-api.rezerv.co/v1/schedule/multi-select-filt
 
 ## Prices (`data/prices/`)
 
-Collected 2026-12-18 — **data only, not rendered in the UI yet**. One YAML per studio: `studio_id`, `currency: IDR`, `source` (`image` | `rezerv`), `source_ref`, `last_verified`, `confidence`, `drop_in_price` (single-class price when one exists, else `null`), `location`, `notes`, and `lists[]` (`name`, optional `title`/`source_ref`, `items[]` = `name`, `price`, `sessions`, `per_session`, `terms`). `per_session` is derived (price ÷ sessions) unless the poster prints it.
+Collected 2026-12-18 → 2026-12-20 — price rows are copied into the schedule `price` field (see below). One YAML per studio: `studio_id`, `currency: IDR`, `source` (`image` | `rezerv` | `whatsapp`), `source_ref`, `last_verified`, `confidence`, `drop_in_price` (single-class price when one exists, else `null`), `location`, `notes`, and `lists[]` (`name`, optional `title`/`source_ref`, `items[]` = `name`, `price`, `sessions`, `per_session`, `terms`). `per_session` is derived (price ÷ sessions) unless the poster prints it.
 
 | File | Source | Items |
 |---|---|---|
@@ -90,12 +90,13 @@ Collected 2026-12-18 — **data only, not rendered in the UI yet**. One YAML per
 | `data/prices/agape-movement-bjb.yaml` | `https://agapemovement-id.rezerv.co/package` (Rezerv) | 73 packages · 12 categories |
 | `data/prices/sama-sculpt-bjb.yaml` | `https://samasculptbjb.rezerv.co/package` (Rezerv) | 4 — Class Pass |
 | `data/prices/sama-sculpt-bjm.yaml` | `https://sama-sculpt.rezerv.co/package` (Rezerv) | 5 — Class Pass + promo 12.12 |
+| `data/prices/eonni-studio.yaml` | PRICE LIST SAMAP YOGA — text from Mayna, chat 20 Dec 2026 | 4 — Reguler per datang 80.000 · member 10x 700.000 (2 bulan) · Private 200.000 · Private maks 3 500.000 |
 
 Rezerv packages: `GET https://customer-api.rezerv.co/v1/pricing/package` with the studio's `Origin`/`Referer` headers; price = `packagePricing.price` (some end in odd digits — as shown on the site). Raw JSON cached in `data/raw/rezerv/packages/<studio>.json` (git-ignored).
 
-The drop-in price is copied into each class row's `price` (IDR) in `data/schedules/<studio>.yaml` and shown in the schedule — **Daftar**: under the time; **Kalender**: last line of the block. 138 of 160 rows have a price; still `null` (no price shown): all EONNI Studio rows (price pending WA) and Sunshine's `Poundfit x Mat Pilates`. Matching used: Agape group class 413.402, `… with Trainee` 299.969; Sama Sculpt 182.301; REBATIQ 75.000; Lotus per class price list (HATHA BY HERFA 60k, HATHA / VINYASA 65k, …); Shavasana per class list + reformer 200.000 (single drop-in, promo 150k not used); Sunshine yoga 55.000.
+The drop-in price is copied into each class row's `price` (IDR) in `data/schedules/<studio>.yaml` and shown in the schedule — **Daftar**: under the time; **Kalender**: last line of the block. 145 of 160 rows have a price; still `null` (no price shown): the 14 EONNI weekly-grid rows (Samap Yoga's 7 rows are priced) and Sunshine's `Poundfit x Mat Pilates`. Matching used: Agape group class 413.402, `… with Trainee` 299.969; Sama Sculpt 182.301; REBATIQ 75.000; Lotus per class price list (HATHA BY HERFA 60k, HATHA / VINYASA 65k, …); Shavasana per class list + reformer 200.000 (single drop-in, promo 150k not used); Sunshine yoga 55.000; EONNI Samap Yoga 80.000 (per datang).
 
-Still **no price data**: `eonni-studio` — price list requested via WhatsApp, waiting for the studio's reply (skipped for now, Mayna 2026-12-18).
+EONNI Studio: **Samap Yoga** is priced (4 items, applied to the 7 `Alignment Yoga Lv. 1` rows at 80.000 per datang); the other 14 EONNI weekly-grid rows still have no price. The 15 EONNI price-list uploads saved as `data/inbox/eonni-studio__pricelist-01..15.jpg` (chat upload 2026-12-20 15:13 that never reached the chat) are archived for reference only — not transcribed (Mayna: the new poster is not used; WA stays 0812-5599-6773).
 
 ## Data rules
 
@@ -125,4 +126,4 @@ Still **no price data**: `eonni-studio` — price list requested via WhatsApp, w
 
 - Shavasana's WhatsApp number (`628134016669`, 12 digits) is ready — confirmed by Mayna, 18 Dec 2026; no warning shown.
 - Sama Sculpt's Instagram is shared by both branches — noted in the app.
-- Categories for Agape, Sama Sculpt, REBATIQ and EONNI are not confirmed yet.
+- Categories: all 8 studios tagged 2026-12-18 (Agape = pilates, Sama Sculpt = hot_pilates, REBATIQ = yoga, EONNI = pilates + yoga, …).

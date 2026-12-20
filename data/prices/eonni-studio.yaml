@@ -1,0 +1,46 @@
+# data/prices/eonni-studio.yaml — PRICE LIST SAMAP YOGA (EONNI Studio programme, teachers Chendra & Maureen).
+# Source: text from Mayna, chat 2026-12-20 (no poster image):
+#   Kelas Private : Private 1 orang = 200.000 · Private (max 3 orang) = 500.000
+#   Kelas Reguler : Per datang = 80.000 · Paket member 10x pertemuan = 700.000 (dalam 2 bulan)
+# Applies to the 7 "Alignment Yoga Lv. 1" rows in data/schedules/eonni-studio.yaml (source_ref eonni-studio__samap-yoga.jpg).
+# Other EONNI weekly-grid classes (Trampoline, Mat Pilates, Hatha Yoga, Barre Intensity, Pound Fit, Yoga, Yoga Prenatal) have NO price yet.
+# NOTE: WA EONNI stays 0812-5599-6773 (Mayna 2026-12-20: the 0821 poster number is wrong; the new poster uploads are not used).
+# per_session is derived (price ÷ sessions) except where printed.
+
+studio_id: eonni-studio
+currency: IDR
+source: whatsapp
+source_ref: "chat Mayna 2026-12-20 — PRICE LIST SAMAP YOGA by Teacher Chendra & Maureen"
+last_verified: 2026-12-20
+confidence: high
+drop_in_price: 80000
+notes:
+  - "PRICE LIST SAMAP YOGA by Teacher Chendra & Maureen (program EONNI Studio) — teks dari Mayna 2026-12-20."
+  - "Kelas Reguler: per datang 80.000; paket member 10x pertemuan 700.000 (dalam 2 bulan) → 70.000 per sesi."
+  - "Kelas Private: 1 orang 200.000; maks 3 orang 500.000 (bukan kelas di jadwal mingguan publik)."
+  - "Dipakai untuk 7 kelas \"Alignment Yoga Lv. 1\" (Samap Yoga) di data/schedules/eonni-studio.yaml."
+  - "Kelas lain di jadwal EONNI (weekly grid) belum ada harga → tanya studio."
+lists:
+  - name: samap_yoga_reguler
+    title: "PRICE LIST SAMAP YOGA — Kelas Reguler"
+    items:
+      - name: "Per datang"
+        price: 80000
+        sessions: 1
+        per_session: 80000
+      - name: "Paket member 10x pertemuan"
+        price: 700000
+        sessions: 10
+        per_session: 70000
+        terms: "dalam 2 bulan"
+  - name: samap_yoga_private
+    title: "PRICE LIST SAMAP YOGA — Kelas Private"
+    items:
+      - name: "Private 1 orang"
+        price: 200000
+        sessions: 1
+        per_session: 200000
+      - name: "Private (maks 3 orang)"
+        price: 500000
+        sessions: 1
+        per_session: 500000
