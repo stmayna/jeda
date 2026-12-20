@@ -12,6 +12,8 @@
   const petaSub = document.getElementById("peta-sub");
   const schedSub = document.getElementById("sched-sub");
   const emptyEl = document.getElementById("studios-empty");
+  const legendEl = document.querySelector(".sched__legend");
+  const studioPick = document.getElementById("studio-pick");
   const listPane = document.getElementById("sched-list");
   const calPane = document.getElementById("sched-cal");
   const mapEl = document.getElementById("map");
@@ -27,6 +29,7 @@
   let activeDay = null;
   let currentCity = "all";
   let currentCat = "all";
+  let currentStudio = "all";
   let map = null;
   const cityGroups = {};
   let shownMapKey = null;
@@ -95,6 +98,12 @@
     return b ? b.dataset.label || b.textContent.trim() : cat;
   }
 
+  function studioLabel(id) {
+    if (!studioPick || id === "all") return "";
+    const opt = Array.from(studioPick.options).find((o) => o.value === id);
+    return opt ? opt.textContent.split(" · ")[0] : id;
+  }
+
   function applyFilters() {
     let shown = 0;
     for (const card of cards) {
@@ -105,7 +114,8 @@
     if (emptyEl) emptyEl.hidden = shown > 0;
     let nClass = 0;
     for (const item of schedItems) {
-      const visible = matchesFilter(item, currentCity, currentCat);
+      const visible = matchesFilter(item, currentCity, currentCat) &&
+        (currentStudio === "all" || item.dataset.studioId === currentStudio);
       item.hidden = !visible;
       if (visible && item.classList.contains("sclass")) nClass += 1;
     }
@@ -114,7 +124,12 @@
         ? `${shown} studio · Banjarbaru ${countCards("banjarbaru", currentCat)} · Banjarmasin ${countCards("banjarmasin", currentCat)} · ketuk pin untuk buka studio`
         : `${shown} studio · ketuk pin untuk buka studio`;
     }
-    if (schedSub) schedSub.textContent = `${nClass} kelas dari ${shown} studio`;
+    if (schedSub) {
+      schedSub.textContent = currentStudio === "all"
+        ? `${nClass} kelas dari ${shown} studio`
+        : `${nClass} kelas · ${studioLabel(currentStudio)}`;
+    }
+    if (legendEl) legendEl.hidden = currentStudio !== "all";
     showMapFilter(currentCity, currentCat);
     updateDayCounts();
     renderDay();
@@ -159,6 +174,26 @@
       history.replaceState(null, "", url);
     }
   }
+
+  function setStudio(id, remember) {
+    if (!studioPick || !Array.from(studioPick.options).some((o) => o.value === id)) id = "all";
+    currentStudio = id;
+    if (studioPick && studioPick.value !== id) studioPick.value = id;
+    applyFilters();
+    if (remember) {
+      const url = new URL(window.location.href);
+      if (id === "all") url.searchParams.delete("studio");
+      else url.searchParams.set("studio", id);
+      history.replaceState(null, "", url);
+    }
+  }
+
+  if (studioPick) studioPick.addEventListener("change", () => setStudio(studioPick.value, true));
+
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("[data-pick-studio]") : null;
+    if (a) setStudio(a.dataset.pickStudio, true);
+  });
 
   for (const btn of buttons) {
     btn.addEventListener("click", () => setCity(btn.dataset.filter, true));
@@ -353,6 +388,7 @@
 
   setCity(params.get("kota") || "all", false);
   setCat(params.get("jenis") || "all", false);
+  setStudio(params.get("studio") || "all", false);
   setView(params.get("tampilan") || "list", false);
   if (dayBtns.length) {
     setDay(params.get("hari") !== null ? params.get("hari") : today >= 0 ? today : 0, false);

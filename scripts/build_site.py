@@ -203,7 +203,7 @@ def render_card(s: dict, sched_count: int = 0) -> str:
     note_html = "\n".join(f'      <p class="note">{esc(n)}</p>' for n in notes)
 
     schedline = (
-        f'\n      <p class="schedlink"><a href="#jadwal">Lihat jadwal mingguan: {sched_count} kelas →</a></p>'
+        f'\n      <p class="schedlink"><a href="#jadwal" data-pick-studio="{esc(s["id"])}">Lihat jadwal mingguan: {sched_count} kelas →</a></p>'
         if sched_count
         else ""
     )
@@ -244,7 +244,7 @@ def render_list_item(c: dict, studio: dict) -> str:
     coach = f' · <span class="sclass__coach">{esc(c["coach"]).replace(" ", "&nbsp;")}</span>' if c.get("coach") else ""
     aria = f'Tanya {c["name"]} hari {DAY_NAMES[c["weekday"]]} jam {c["start"]} ke {studio["name"]} via WhatsApp'
     price = f'<span class="sclass__price">{rupiah(c["price"])}</span>' if c.get("price") else ""
-    return f"""      <li class="sclass" data-city="{esc(studio['city'])}" data-cats="{esc(' '.join(studio.get('categories') or []))}">
+    return f"""      <li class="sclass" data-city="{esc(studio['city'])}" data-cats="{esc(' '.join(studio.get('categories') or []))}" data-studio-id="{esc(studio['id'])}">
         <div class="sclass__when">
           <span class="sclass__time">{esc(time_label(c))}</span>
           {price}
@@ -285,7 +285,7 @@ def render_tt_block(c: dict, studio: dict) -> str:
         "Buka WhatsApp untuk tanya."
     )
     return (
-        f'<a class="ttblk" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" '
+        f'<a class="ttblk" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" data-studio-id="{esc(studio["id"])}" '
         f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">'
         f'<span class="ttblk__name">{esc(pretty_name(c["name"]))}</span>'
         f'<span class="ttblk__studio">{esc(short)}</span>{coach}{price}</a>'
@@ -380,6 +380,10 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
         f'<span class="legend"><span class="legend__dot" data-city="{esc(s["city"])}"></span>{esc(s["name"])}</span>'
         for s in have
     )
+    studio_opts = "\n".join(
+        f'        <option value="{esc(s["id"])}">{esc(s["name"])} · {esc(CITY_LABEL.get(s["city"], s["city"]))}</option>'
+        for s in have
+    )
     cal = render_timetable(classes, studios_by_id)
     day_counts = {d: sum(1 for c in classes if c["weekday"] == d) for d in range(7)}
     tabs = "\n".join(
@@ -398,6 +402,13 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
         <button type="button" class="viewbtn" data-view="list" aria-pressed="true">Daftar</button>
         <button type="button" class="viewbtn" data-view="kalender" aria-pressed="false">Kalender</button>
       </div>
+    </div>
+    <div class="schedpick">
+      <label class="schedpick__label" for="studio-pick">Studio</label>
+      <select id="studio-pick" class="schedpick__select" aria-label="Pilih studio untuk jadwal">
+        <option value="all">Semua studio</option>
+{studio_opts}
+      </select>
     </div>
     <p class="sched__legend">{legend}</p>
 

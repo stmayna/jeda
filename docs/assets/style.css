@@ -252,6 +252,18 @@ a { color: inherit; }
 .viewbtn[aria-pressed="true"] { background: var(--rose); color: var(--card); }
 .viewbtn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
 
+.schedpick { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.schedpick__label { flex: none; font-size: .82rem; color: var(--text-muted); }
+.schedpick__select {
+  flex: 1; min-width: 0; min-height: 44px;
+  padding: 8px 36px 8px 14px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2376636A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center / 14px 14px no-repeat;
+  color: var(--text); font: inherit; font-size: .92rem; font-weight: 600;
+  -webkit-appearance: none; appearance: none;
+}
+.schedpick__select:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; border-color: var(--pink); }
+
 .sched__legend {
   display: flex; flex-wrap: wrap; gap: 4px 16px;
   margin: 0 0 12px; font-size: .85rem; color: var(--text-muted);
