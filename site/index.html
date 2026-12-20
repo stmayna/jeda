@@ -29,13 +29,16 @@
     <strong>Catatan:</strong> {{SCHED_NOTICE}} Selalu konfirmasi ke studio sebelum berangkat.
   </aside>
 
-  <section class="controls" aria-label="Filter kota">
+  <section class="controls" aria-label="Filter">
     <div class="filters" role="group" aria-label="Pilih kota">
       <button type="button" class="filter" data-filter="all" aria-pressed="true">Semua <span class="n">{{N_ALL}}</span></button>
       <button type="button" class="filter" data-filter="banjarbaru" aria-pressed="false">Banjarbaru <span class="n">{{N_BJB}}</span></button>
       <button type="button" class="filter" data-filter="banjarmasin" aria-pressed="false">Banjarmasin <span class="n">{{N_BJM}}</span></button>
     </div>
     <p class="count" id="count" role="status" aria-live="polite">{{N_ALL}} studio</p>
+    <div class="filters filters--cats" role="group" aria-label="Pilih jenis kelas">
+{{CAT_FILTERS}}
+    </div>
   </section>
 
 {{MAP_SECTION}}

@@ -122,6 +122,8 @@ a { color: inherit; }
 }
 .filters::-webkit-scrollbar { display: none; }
 @media (min-width: 640px) { .filters { flex-wrap: wrap; overflow-x: visible; gap: 8px; } }
+.filters--cats { flex-basis: 100%; }
+@media (max-width: 639px) { .controls .count { order: 3; flex-basis: 100%; } }
 
 .filter {
   flex: none;

@@ -3,11 +3,14 @@
 
   const cards = Array.from(document.querySelectorAll(".studio"));
   const schedItems = Array.from(document.querySelectorAll(".sclass, .ttblk"));
-  const buttons = Array.from(document.querySelectorAll(".filter"));
+  const buttons = Array.from(document.querySelectorAll(".filter[data-filter]"));
+  const catButtons = Array.from(document.querySelectorAll(".filter[data-cat]"));
   const viewBtns = Array.from(document.querySelectorAll(".viewbtn"));
   const dayBtns = Array.from(document.querySelectorAll(".daytab"));
   const sdays = Array.from(document.querySelectorAll(".sday"));
   const countEl = document.getElementById("count");
+  const petaSub = document.getElementById("peta-sub");
+  const schedSub = document.getElementById("sched-sub");
   const listPane = document.getElementById("sched-list");
   const calPane = document.getElementById("sched-cal");
   const mapEl = document.getElementById("map");
@@ -22,10 +25,10 @@
 
   let activeDay = null;
   let currentCity = "all";
+  let currentCat = "all";
   let map = null;
   const cityGroups = {};
-  const cityBounds = {};
-  let shownCity = null;
+  let shownMapKey = null;
   const mapMarkers = [];
 
   function dayTabNum(day) {
@@ -74,33 +77,67 @@
 
   for (const b of dayBtns) b.addEventListener("click", () => setDay(b.dataset.day, true));
 
-  function applyCity(city) {
-    currentCity = city;
+  function matchesFilter(el, city, cat) {
+    if (city !== "all" && el.dataset.city !== city) return false;
+    if (cat !== "all" && !(el.dataset.cats || "").split(" ").includes(cat)) return false;
+    return true;
+  }
+
+  function countCards(city, cat) {
+    let n = 0;
+    for (const card of cards) if (matchesFilter(card, city, cat)) n += 1;
+    return n;
+  }
+
+  function catLabel(cat) {
+    const b = catButtons.find((x) => x.dataset.cat === cat);
+    return b ? b.dataset.label || b.textContent.trim() : cat;
+  }
+
+  function applyFilters() {
     let shown = 0;
     for (const card of cards) {
-      const visible = city === "all" || card.dataset.city === city;
+      const visible = matchesFilter(card, currentCity, currentCat);
       card.hidden = !visible;
       if (visible) shown += 1;
     }
+    let nClass = 0;
     for (const item of schedItems) {
-      item.hidden = !(city === "all" || item.dataset.city === city);
+      const visible = matchesFilter(item, currentCity, currentCat);
+      item.hidden = !visible;
+      if (visible && item.classList.contains("sclass")) nClass += 1;
     }
-    showMapCity(city);
+    if (petaSub) {
+      petaSub.textContent = currentCity === "all"
+        ? `${shown} studio · Banjarbaru ${countCards("banjarbaru", currentCat)} · Banjarmasin ${countCards("banjarmasin", currentCat)} · ketuk pin untuk buka studio`
+        : `${shown} studio · ketuk pin untuk buka studio`;
+    }
+    if (schedSub) schedSub.textContent = `${nClass} kelas dari ${shown} studio`;
+    showMapFilter(currentCity, currentCat);
     updateDayCounts();
     renderDay();
     for (const btn of buttons) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.filter === city));
+      btn.setAttribute("aria-pressed", String(btn.dataset.filter === currentCity));
+      const n = btn.querySelector(".n");
+      if (n) n.textContent = countCards(btn.dataset.filter, currentCat);
+    }
+    for (const btn of catButtons) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.cat === currentCat));
+      const n = btn.querySelector(".n");
+      if (n) n.textContent = countCards(currentCity, btn.dataset.cat);
     }
     if (countEl) {
-      countEl.textContent = city === "all"
-        ? `${shown} studio di dua kota`
-        : `${shown} studio di ${cityNames[city] || city}`;
+      const where = currentCity === "all" ? "di dua kota" : `di ${cityNames[currentCity] || currentCity}`;
+      countEl.textContent = currentCat === "all"
+        ? `${shown} studio ${where}`
+        : `${shown} studio ${where} · ${catLabel(currentCat)}`;
     }
   }
 
   function setCity(city, remember) {
     if (!buttons.some((btn) => btn.dataset.filter === city)) city = "all";
-    applyCity(city);
+    currentCity = city;
+    applyFilters();
     if (remember) {
       const url = new URL(window.location.href);
       if (city === "all") url.searchParams.delete("kota");
@@ -109,8 +146,23 @@
     }
   }
 
+  function setCat(cat, remember) {
+    if (!catButtons.some((btn) => btn.dataset.cat === cat)) cat = "all";
+    currentCat = cat;
+    applyFilters();
+    if (remember) {
+      const url = new URL(window.location.href);
+      if (cat === "all") url.searchParams.delete("jenis");
+      else url.searchParams.set("jenis", cat);
+      history.replaceState(null, "", url);
+    }
+  }
+
   for (const btn of buttons) {
     btn.addEventListener("click", () => setCity(btn.dataset.filter, true));
+  }
+  for (const btn of catButtons) {
+    btn.addEventListener("click", () => setCat(btn.dataset.cat, true));
   }
 
   function setView(view, remember) {
@@ -169,19 +221,33 @@
     try { history.replaceState(null, "", "#" + id); } catch (e) {}
   }
 
-  function showMapCity(city) {
+  function showMapFilter(city, cat) {
     if (!map) return;
     if (city !== "all" && !cityGroups[city]) city = "all";
-    if (shownCity === city) return;
-    shownCity = city;
+    const key = city + "|" + cat;
+    if (shownMapKey === key) return;
+    shownMapKey = key;
+    const vis = [];
+    for (const m of mapMarkers) {
+      const on = (city === "all" || m.jedaCity === city) &&
+        (cat === "all" || (m.jedaCats || "").split(" ").includes(cat));
+      const g = cityGroups[m.jedaCity];
+      if (!g) continue;
+      if (on) {
+        if (!g.hasLayer(m)) g.addLayer(m);
+        vis.push(m);
+      } else if (g.hasLayer(m)) {
+        g.removeLayer(m);
+      }
+    }
     for (const c of Object.keys(cityGroups)) {
       const g = cityGroups[c];
-      const want = city === "all" || c === city;
+      const want = vis.some((m) => m.jedaCity === c);
       if (want && !map.hasLayer(g)) map.addLayer(g);
       if (!want && map.hasLayer(g)) map.removeLayer(g);
     }
-    const b = cityBounds[city] || cityBounds.all;
-    if (b) map.fitBounds(b, { animate: false, maxZoom: 15 });
+    if (!vis.length) return;
+    map.fitBounds(L.latLngBounds(vis.map((m) => m.getLatLng())).pad(0.12), { animate: false, maxZoom: 15 });
   }
 
   const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
@@ -266,15 +332,11 @@
     for (const p of pts) {
       const m = L.marker([p.lat, p.lng], { icon: mapPinIcon(p.city), title: p.name, alt: p.name });
       m.jedaCity = p.city;
+      m.jedaCats = p.cats || "";
       m.on("click", () => openStudio(p.id));
       mapMarkers.push(m);
       if (cityGroups[p.city]) cityGroups[p.city].addLayer(m);
     }
-    for (const city of Object.keys(cityGroups)) {
-      const pc = pts.filter((p) => p.city === city);
-      if (pc.length) cityBounds[city] = L.latLngBounds(pc.map((p) => [p.lat, p.lng])).pad(0.12);
-    }
-    cityBounds.all = L.latLngBounds(pts.map((p) => [p.lat, p.lng])).pad(0.12);
     setTimeout(() => map.invalidateSize(), 250);
     useVectorBase();
   }
@@ -288,6 +350,7 @@
   }
 
   setCity(params.get("kota") || "all", false);
+  setCat(params.get("jenis") || "all", false);
   setView(params.get("tampilan") || "list", false);
   if (dayBtns.length) {
     setDay(params.get("hari") !== null ? params.get("hari") : today >= 0 ? today : 0, false);

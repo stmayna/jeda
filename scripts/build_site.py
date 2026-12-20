@@ -215,7 +215,7 @@ def render_card(s: dict, sched_count: int = 0) -> str:
         links.append(f'<a href="{esc(s["maps_url"])}" target="_blank" rel="noopener">Peta</a>')
     link_html = f'        <p class="links">{" ".join(links)}</p>'
 
-    return f"""    <article class="studio" id="{esc(s['id'])}" data-city="{esc(city)}">
+    return f"""    <article class="studio" id="{esc(s['id'])}" data-city="{esc(city)}" data-cats="{esc(' '.join(cats))}">
       <div class="studio__top">
         <h2>{esc(name)}</h2>
         <span class="city-badge">{esc(CITY_LABEL[city])}</span>
@@ -244,7 +244,7 @@ def render_list_item(c: dict, studio: dict) -> str:
     coach = f' · <span class="sclass__coach">{esc(c["coach"]).replace(" ", "&nbsp;")}</span>' if c.get("coach") else ""
     aria = f'Tanya {c["name"]} hari {DAY_NAMES[c["weekday"]]} jam {c["start"]} ke {studio["name"]} via WhatsApp'
     price = f'<span class="sclass__price">{rupiah(c["price"])}</span>' if c.get("price") else ""
-    return f"""      <li class="sclass" data-city="{esc(studio['city'])}">
+    return f"""      <li class="sclass" data-city="{esc(studio['city'])}" data-cats="{esc(' '.join(studio.get('categories') or []))}">
         <div class="sclass__when">
           <span class="sclass__time">{esc(time_label(c))}</span>
           {price}
@@ -285,7 +285,7 @@ def render_tt_block(c: dict, studio: dict) -> str:
         "Buka WhatsApp untuk tanya."
     )
     return (
-        f'<a class="ttblk" data-city="{esc(studio["city"])}" '
+        f'<a class="ttblk" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" '
         f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">'
         f'<span class="ttblk__name">{esc(pretty_name(c["name"]))}</span>'
         f'<span class="ttblk__studio">{esc(short)}</span>{coach}{price}</a>'
@@ -342,14 +342,15 @@ def render_map_section(studios: list[dict]) -> str:
     n_bjb = sum(1 for s in pts if s["city"] == "banjarbaru")
     n_bjm = sum(1 for s in pts if s["city"] == "banjarmasin")
     data = json.dumps(
-        [{"id": s["id"], "name": s["name"], "city": s["city"], "lat": s["lat"], "lng": s["lng"]} for s in pts],
+        [{"id": s["id"], "name": s["name"], "city": s["city"], "lat": s["lat"], "lng": s["lng"],
+          "cats": " ".join(s.get("categories") or [])} for s in pts],
         ensure_ascii=False,
     ).replace("</", "<\\/")
     return f'''  <section class="mapsection" id="peta" aria-labelledby="peta-title">
     <div class="sched__head">
       <div>
         <h2 class="sched__title" id="peta-title">Peta studio</h2>
-        <p class="sched__sub">{len(pts)} studio · Banjarbaru {n_bjb} · Banjarmasin {n_bjm} · ketuk pin untuk buka studio</p>
+        <p class="sched__sub" id="peta-sub">{len(pts)} studio · Banjarbaru {n_bjb} · Banjarmasin {n_bjm} · ketuk pin untuk buka studio</p>
       </div>
     </div>
     <div id="map" class="leafmap" role="region" aria-label="Peta lokasi studio yoga"></div>
@@ -391,7 +392,7 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
     <div class="sched__head">
       <div>
         <h2 class="sched__title" id="sched-title">Jadwal mingguan</h2>
-        <p class="sched__sub">{sub}</p>
+        <p class="sched__sub" id="sched-sub">{sub}</p>
       </div>
       <div class="sched__view" role="group" aria-label="Tampilan jadwal">
         <button type="button" class="viewbtn" data-view="list" aria-pressed="true">Daftar</button>
@@ -448,6 +449,21 @@ def main() -> None:
     n_bjb = sum(1 for s in studios if s["city"] == "banjarbaru")
     n_bjm = sum(1 for s in studios if s["city"] == "banjarmasin")
 
+    cat_counts: dict[str, int] = {}
+    for s in studios:
+        for c in (s.get("categories") or []):
+            cat_counts[str(c)] = cat_counts.get(str(c), 0) + 1
+    cat_order = [c for c in ("yoga", "pilates", "mat_pilates", "hot_pilates") if c in cat_counts]
+    cat_order += sorted(c for c in cat_counts if c not in cat_order)
+    cat_btns = ['      <button type="button" class="filter" data-cat="all" data-label="Semua jenis" aria-pressed="true">Semua jenis</button>']
+    for c in cat_order:
+        label = CAT_LABEL.get(c, str(c).replace("_", " ").title())
+        cat_btns.append(
+            f'      <button type="button" class="filter" data-cat="{esc(c)}" data-label="{esc(label)}" aria-pressed="false">'
+            f'{esc(label)} <span class="n">{cat_counts[c]}</span></button>'
+        )
+    cat_filters = "\n".join(cat_btns)
+
     n_sched = sum(1 for s in studios if counts.get(s["id"], 0))
     missing = len(studios) - n_sched
     if classes:
@@ -467,6 +483,7 @@ def main() -> None:
         .replace("{{N_ALL}}", str(n_all))
         .replace("{{N_BJB}}", str(n_bjb))
         .replace("{{N_BJM}}", str(n_bjm))
+        .replace("{{CAT_FILTERS}}", cat_filters)
         .replace("{{UPDATED}}", updated_label())
     )
     if "{{" in page:
