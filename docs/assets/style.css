@@ -63,6 +63,7 @@ a { color: inherit; }
 /* ---------- hero ---------- */
 
 .hero {
+  position: relative;
   margin-top: 20px;
   padding: 26px 24px 24px;
   background: var(--pink-light);
@@ -424,6 +425,60 @@ a { color: inherit; }
 .leaflet-bar a { color: var(--text); }
 .studio.is-target { border-color: var(--rose); box-shadow: 0 0 0 3px var(--pink-light); }
 
+/* ---------- pixel mascots (tiny PNG sprite sheets, CSS steps, no libs) ---------- */
+
+:root { --pxu: 3px; }                       /* 1 art pixel = 3 CSS px */
+@media (max-width: 359px) {
+  :root { --pxu: 2px; }
+  .hero__cat { top: 46px; right: 12px; }
+}
+@media (min-width: 640px) { :root { --pxu: 4px; } }
+
+.px {
+  display: inline-block; flex: none;
+  width: calc(var(--w) * var(--pxu));
+  height: calc(var(--h) * var(--pxu));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 400% 100%;
+  image-rendering: pixelated;
+  pointer-events: none; user-select: none;
+}
+.px--cat { --w: 20; --h: 18; background-image: url("px-cat.png"); animation: pxcat 4.2s steps(1, end) infinite; }
+.px--rabbit { --w: 16; --h: 16; background-image: url("px-rabbit.png"); animation: pxrab 3.1s steps(1, end) infinite; }
+.px--flower { --w: 12; --h: 14; background-size: 300% 100%; animation: pxflower 3.4s steps(3, jump-none) infinite alternate; }
+.px--flower-pink { background-image: url("px-flower-pink.png"); }
+.px--flower-lav { background-image: url("px-flower-lav.png"); animation-delay: -1.2s; }
+
+/* cat sits top-right beside the logo on phones, bottom-right on wider screens */
+.hero__cat { position: absolute; top: 12px; right: 14px; }
+@media (min-width: 640px) {
+  .hero { padding-right: 150px; }
+  .hero__cat { top: auto; bottom: 18px; right: 36px; }
+}
+
+/* rabbit + two flowers above the footer sign-off */
+.pxmeadow { position: relative; display: inline-flex; align-items: flex-end; gap: 4px; margin: 24px 0 2px; padding-bottom: var(--pxu); }
+.pxmeadow::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--pxu); background: var(--lvl-beginner); }
+
+@keyframes pxcat {
+  0%, 38%   { background-position-x: 0%; }
+  39%, 43%  { background-position-x: 33.3333%; }
+  44%, 48%  { background-position-x: 66.6667%; }  /* tail up + blink */
+  49%, 53%  { background-position-x: 100%; }
+  54%, 100% { background-position-x: 0%; }
+}
+@keyframes pxrab {
+  0%, 58%   { background-position-x: 0%; }
+  59%, 66%  { background-position-x: 100%; }      /* ear twitch */
+  67%, 100% { background-position-x: 0%; }
+}
+@keyframes pxflower {
+  from { background-position-x: 0%; }
+  to   { background-position-x: 100%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .px { animation: none !important; }
 }
