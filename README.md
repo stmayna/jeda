@@ -6,7 +6,7 @@ Status: MVP — live on GitHub Pages. Weekly schedule covers all 8 studios: 3 sc
 
 ## Live app
 
-**https://stmayna.github.io/jeda/** — static, Bahasa Indonesia, no accounts, no cookies; optional privacy-friendly click counts on the Tanya buttons (GoatCounter, off unless a site code is set — see below).
+**https://stmayna.github.io/jeda/** — static, Bahasa Indonesia, no accounts, no cookies; privacy-friendly click counts on the Tanya buttons via GoatCounter (site `jeda` → https://jeda.goatcounter.com).
 
 - City filter (Semua / Banjarbaru / Banjarmasin), shareable via `?kota=banjarbaru` — applies to the schedule and the cards
 - Category filter chips (Semua jenis / Yoga / Pilates / Mat Pilates / Hot Pilates) built from studio `categories`, shareable via `?jenis=yoga`; combines with the city filter (AND) and applies to cards, schedule rows (`data-cats`) and map markers. Chip counts are recalculated against the other active filter (e.g. Banjarbaru → Yoga 3 · Pilates 2 · Mat Pilates 1 · Hot Pilates 1); the map/schedule sub lines follow the filtered totals.
@@ -16,7 +16,7 @@ Status: MVP — live on GitHub Pages. Weekly schedule covers all 8 studios: 3 sc
 - **Peta studio** (`#peta`, right under the city filter, above the schedule): interactive Leaflet map (vendored Leaflet 1.9.4 + leaflet.markercluster in `site/vendor/`). Base map: **MapLibre GL vector (OpenFreeMap "Positron")** loaded lazily from `site/vendor/maplibre/` and drawn inside Leaflet (`L.maplibreGL`) — crisp on any DPR; if WebGL is missing or the vector style fails, it falls back to OSM raster tiles with `detectRetina` (tiles one zoom deeper). Markers clustered per city (Banjarbaru purple, Banjarmasin rose — same colours as the legend). Tap a cluster to zoom, tap a pin to jump to that studio card (`#studio-id`, highlighted). The city + category filters toggle markers inside two prebuilt cluster groups (one per city; `showMapFilter(city, cat)`) and refit bounds instantly (`fitBounds(..., { animate: false })`), so switching filters does not replay a zoom animation.
 - Every class row shows the drop-in price when known (`Rp 75.000` etc.)
 - Each class row / calendar block links to a wa.me chat prefilled with that class (day, time, studio)
-- **Tanya click tracker** (does the ask button actually get used — off by default): every Tanya link carries `data-tanya` — class rows use `/tanya/<studio>/<weekday>-<hhmm>-<class-slug>` (Daftar and Kalender share the same path, so both views count together) and the studio-card button uses `/tanya/<studio>/studio-wa`; a readable `data-tanya-title` rides along (e.g. `Tanya Booty Sculpt · Sama Sculpt Banjarmasin · Senin 06:30`). `site/assets/app.js` listens on click in capture phase and, only when `window.goatcounter` exists, calls `goatcounter.count({ path, title, event: true })` — no cookies, no personal data. **To turn on:** create a free account at goatcounter.com, copy the site code into `GOATCOUNTER_SITE` at the top of `scripts/build_site.py` (e.g. `"jeda"` → `https://jeda.goatcounter.com/count`), rebuild + push; counts show under `/tanya/…` in the GoatCounter dashboard (grouped by studio). With the setting empty, no third-party script is loaded and clicks are a no-op.
+- **Tanya click tracker** (does the ask button actually get used — live, GoatCounter site `jeda`): every Tanya link carries `data-tanya` — class rows use `/tanya/<studio>/<weekday>-<hhmm>-<class-slug>` (Daftar and Kalender share the same path, so both views count together) and the studio-card button uses `/tanya/<studio>/studio-wa`; a readable `data-tanya-title` rides along (e.g. `Tanya Booty Sculpt · Sama Sculpt Banjarmasin · Senin 06:30`). `site/assets/app.js` listens on click in capture phase and, only when `window.goatcounter` exists, calls `goatcounter.count({ path, title, event: true })` — no cookies, no personal data. **How it works:** `GOATCOUNTER_SITE` at the top of `scripts/build_site.py` is `"jeda"` → the build injects `<script data-goatcounter="https://jeda.goatcounter.com/count" async src="https://gc.zgo.at/count.js">` (site `jeda` → dashboard https://jeda.goatcounter.com, events under `/tanya/…`, grouped by studio). Set it back to `""` to turn tracking off (no third-party script is loaded and clicks become a no-op) and rebuild + push.
 - Each studio card: "Tanya jadwal via WhatsApp" button with a prefilled message, schedule/booking link, Instagram, map
 - Nothing is invented: unknown values show as "tanya studio"
 
@@ -35,7 +35,7 @@ uv run --with pyyaml python scripts/rezerv_scrape.py   # rewrites 3 Rezerv files
 uv run --with pyyaml python scripts/build_site.py
 ```
 
-Turning on the Tanya click counts: set `GOATCOUNTER_SITE` in `scripts/build_site.py`, then rebuild `docs/`.
+Tanya click counts are on via GoatCounter site `jeda` (`GOATCOUNTER_SITE` in `scripts/build_site.py`) — set it to `""` to turn them off, then rebuild `docs/`.
 
 Pixel sprites (only if you change the art): `python3 scripts/make_px.py` needs Pillow (`uv run --with pillow python scripts/make_px.py`) and rewrites `site/assets/px-*.png`.
 

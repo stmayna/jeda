@@ -48,7 +48,7 @@ UNKNOWN_DURATION = 60   # minutes drawn on the calendar when a poster lists only
 
 # Tanya click counts (optional, privacy-friendly): put your GoatCounter site code here (e.g. "jeda" ->
 # https://jeda.goatcounter.com/count). Empty = tracker off (no third-party script is loaded).
-GOATCOUNTER_SITE = ""
+GOATCOUNTER_SITE = "jeda"
 
 
 def esc(value) -> str:
