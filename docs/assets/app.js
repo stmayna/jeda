@@ -22,6 +22,28 @@
   const cityNames = { banjarbaru: "Banjarbaru", banjarmasin: "Banjarmasin" };
   const params = new URLSearchParams(window.location.search);
 
+  // Tanya click tracker: every ask link carries data-tanya (event path like /tanya/<studio>/<day>-<time>-<class>).
+  // Only fires when window.goatcounter is loaded (GoatCounter site code set in scripts/build_site.py); no cookies,
+  // no personal data — just which class/studio button was tapped. Capture phase so it runs before the new tab opens.
+  document.addEventListener(
+    "click",
+    (e) => {
+      const a = e.target instanceof Element ? e.target.closest("a[data-tanya]") : null;
+      if (!a) return;
+      const gc = window.goatcounter;
+      if (gc && typeof gc.count === "function") {
+        try {
+          gc.count({
+            path: a.getAttribute("data-tanya"),
+            title: a.getAttribute("data-tanya-title") || undefined,
+            event: true,
+          });
+        } catch (err) {}
+      }
+    },
+    true
+  );
+
   // "Hari ini" = today's weekday in WITA (UTC+8); 0 = Senin … 6 = Minggu
   const wd = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Makassar", weekday: "short" });
   const today = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(wd);

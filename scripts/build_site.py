@@ -46,6 +46,10 @@ SCHED_REQUIRED = [
 TIME_RE = re.compile(r"^\d{2}:\d{2}$")
 UNKNOWN_DURATION = 60   # minutes drawn on the calendar when a poster lists only the start time
 
+# Tanya click counts (optional, privacy-friendly): put your GoatCounter site code here (e.g. "jeda" ->
+# https://jeda.goatcounter.com/count). Empty = tracker off (no third-party script is loaded).
+GOATCOUNTER_SITE = ""
+
 
 def esc(value) -> str:
     return html.escape(str(value), quote=True)
@@ -113,6 +117,17 @@ def class_ask_link(studio: dict, c: dict) -> str:
         f"jam {c['start']}. Masih ada slot drop-in? Terima kasih."
     )
     return wa_link(str(studio["whatsapp"]), text)
+
+
+def _tanya_slug(value) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(value).lower()).strip("-") or "kelas"
+
+
+def class_tanya_event(studio: dict, c: dict) -> tuple[str, str]:
+    """Stable event path + readable title for one class's Tanya link (Daftar & Kalender share it)."""
+    path = f"/tanya/{studio['id']}/{c['weekday']}-{str(c['start']).replace(':', '')}-{_tanya_slug(c['name'])}"
+    title = f"Tanya {c['name']} · {studio['name']} · {DAY_NAMES[c['weekday']]} {c['start']}"
+    return path, title
 
 
 def source_label(classes: list[dict]) -> str:
@@ -230,7 +245,7 @@ def render_card(s: dict, sched_count: int = 0) -> str:
       </dl>{schedline}
 {note_html}
       <div class="actions">
-        <a class="btn btn--primary" href="{esc(wa)}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+        <a class="btn btn--primary" data-tanya="/tanya/{esc(s['id'])}/studio-wa" data-tanya-title="Tanya {esc(name)} via WhatsApp" href="{esc(wa)}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
 {ghost}
 {link_html}
       </div>
@@ -244,6 +259,7 @@ def render_list_item(c: dict, studio: dict) -> str:
     chip = f' <span class="chip chip--lvl">{esc(lvl)}</span>' if lvl else ""
     coach = f' · <span class="sclass__coach">{esc(c["coach"]).replace(" ", "&nbsp;")}</span>' if c.get("coach") else ""
     aria = f'Tanya {c["name"]} hari {DAY_NAMES[c["weekday"]]} jam {c["start"]} ke {studio["name"]} via WhatsApp'
+    tpath, ttitle = class_tanya_event(studio, c)
     price = f'<span class="sclass__price">{rupiah(c["price"])}</span>' if c.get("price") else ""
     return f"""      <li class="sclass" data-city="{esc(studio['city'])}" data-cats="{esc(' '.join(studio.get('categories') or []))}" data-studio-id="{esc(studio['id'])}">
         <div class="sclass__when">
@@ -254,7 +270,7 @@ def render_list_item(c: dict, studio: dict) -> str:
           <p class="sclass__name">{esc(pretty_name(c['name']))}{chip}</p>
           <p class="sclass__meta">{esc(studio['name'])}{coach}</p>
         </div>
-        <a class="sclass__ask" href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">Tanya</a>
+        <a class="sclass__ask" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">Tanya</a>
       </li>"""
 
 
@@ -285,8 +301,9 @@ def render_tt_block(c: dict, studio: dict) -> str:
         f'{c["name"]} — {DAY_NAMES[c["weekday"]]} {c["start"]}, {studio["name"]}. '
         "Buka WhatsApp untuk tanya."
     )
+    tpath, ttitle = class_tanya_event(studio, c)
     return (
-        f'<a class="ttblk" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" data-studio-id="{esc(studio["id"])}" '
+        f'<a class="ttblk" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" data-studio-id="{esc(studio["id"])}" '
         f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">'
         f'<span class="ttblk__name">{esc(pretty_name(c["name"]))}</span>'
         f'<span class="ttblk__studio">{esc(short)}</span>{coach}{price}</a>'
@@ -488,8 +505,17 @@ def main() -> None:
     else:
         sched_notice = "jadwal kelas belum ada — semua studio ditandai <em>tanya studio</em>."
 
+    if GOATCOUNTER_SITE:
+        track_script = (
+            f'<script data-goatcounter="https://{GOATCOUNTER_SITE}.goatcounter.com/count" '
+            'async src="https://gc.zgo.at/count.js"></script>'
+        )
+    else:
+        track_script = ""
+
     page = (
         template.replace("{{STUDIO_CARDS}}", cards)
+        .replace("{{TRACK_SCRIPT}}", track_script)
         .replace("{{MAP_SECTION}}", render_map_section(studios))
         .replace("{{SCHEDULE_SECTION}}", render_schedule_section(classes, studios, studios_by_id))
         .replace("{{SCHED_NOTICE}}", sched_notice)
