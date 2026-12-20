@@ -398,6 +398,7 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
       <div>
         <h2 class="sched__title" id="sched-title">Jadwal mingguan</h2>
         <p class="sched__sub" id="sched-sub">{sub}</p>
+        <p class="sched__note">Sumber: {esc(source_label(classes))} · {esc(date_label(last))} — jadwal bisa berubah; konfirmasi dulu sebelum berangkat.</p>
       </div>
       <div class="sched__view" role="group" aria-label="Tampilan jadwal">
         <button type="button" class="viewbtn" data-view="list" aria-pressed="true">Daftar</button>
@@ -426,7 +427,6 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
 {cal}
     </div>
 
-    <p class="sched__note">Sumber: {esc(source_label(classes))} · {esc(date_label(last))} — jadwal bisa berubah; konfirmasi dulu sebelum berangkat.</p>
   </section>"""
 
 
@@ -460,6 +460,7 @@ def main() -> None:
     n_all = len(studios)
     n_bjb = sum(1 for s in studios if s["city"] == "banjarbaru")
     n_bjm = sum(1 for s in studios if s["city"] == "banjarmasin")
+    studios_sub = f"{n_all} studio · Banjarbaru {n_bjb} · Banjarmasin {n_bjm}"
 
     cat_counts: dict[str, int] = {}
     for s in studios:
@@ -495,6 +496,7 @@ def main() -> None:
         .replace("{{N_ALL}}", str(n_all))
         .replace("{{N_BJB}}", str(n_bjb))
         .replace("{{N_BJM}}", str(n_bjm))
+        .replace("{{STUDIOS_SUB}}", studios_sub)
         .replace("{{CAT_FILTERS}}", cat_filters)
         .replace("{{UPDATED}}", updated_label())
     )

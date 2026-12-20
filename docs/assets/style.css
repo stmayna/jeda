@@ -343,7 +343,11 @@ a { color: inherit; }
 .sclass__ask:hover { background: var(--pink-light); }
 .sclass__ask:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
 
-.sched__note { margin: 12px 0 0; color: var(--text-muted); font-size: .84rem; }
+.sched__note { margin: 4px 0 0; color: var(--text-muted); font-size: .84rem; }
+
+/* Studio directory heading (inside main#studios grid) */
+.secthead { grid-column: 1 / -1; margin: 28px 0 0; }
+.secthead .sched__sub { margin-top: 4px; }
 
 .schedlink { margin: 0; font-size: .76rem; }
 .schedlink a { color: var(--rose); font-weight: 600; text-underline-offset: 2px; }
