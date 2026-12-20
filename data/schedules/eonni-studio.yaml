@@ -8,8 +8,9 @@
 # end: not printed on either poster → null.
 
 # ---- eonni-studio__jadwal-mingguan.jpg — weekly grid (Senin–Sabtu) ----
-# price: Samap Yoga rows (below) = 80000 per datang (data/prices/eonni-studio.yaml, 2026-12-20);
-#        weekly-grid rows in this section = null, no price yet (tanya studio).
+# price: from EONNI price lists (data/prices/eonni-studio.yaml, 2026-12-20): Trampoline 50000 · Yoga Prenatal 85000 ·
+#        Mat Pilates 50000 · Barre Intensity 50000 · Hatha Yoga 70000 · Yoga 70000 · Pound Fit 50000 (Rip Stix studio; 45000 if own).
+#        NOT in the list → null (tanya studio): Mat Pilates Spine Corrector (Nina) ×2, Mat Pilates Konnecting Band (Maureen).
 - studio_id: eonni-studio
   name: "Trampoline"
   style: other
@@ -18,7 +19,7 @@
   weekday: 0                 # Senin
   start: "09:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -36,7 +37,7 @@
   weekday: 0                 # Senin
   start: "09:00"
   end: null
-  price: null
+  price: 85000
   capacity: null
   women_only: null
   valid_from: null
@@ -54,7 +55,7 @@
   weekday: 0                 # Senin
   start: "17:15"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -108,7 +109,7 @@
   weekday: 1                 # Selasa
   start: "17:15"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -126,7 +127,7 @@
   weekday: 2                 # Rabu
   start: "09:00"
   end: null
-  price: null
+  price: 70000
   capacity: null
   women_only: null
   valid_from: null
@@ -162,7 +163,7 @@
   weekday: 3                 # Kamis
   start: "09:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -180,7 +181,7 @@
   weekday: 3                 # Kamis
   start: "09:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -198,7 +199,7 @@
   weekday: 3                 # Kamis
   start: "17:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null
@@ -216,7 +217,7 @@
   weekday: 4                 # Jumat
   start: "09:00"
   end: null
-  price: null
+  price: 70000
   capacity: null
   women_only: null
   valid_from: null
@@ -234,7 +235,7 @@
   weekday: 5                 # Sabtu
   start: "09:00"
   end: null
-  price: null
+  price: 70000
   capacity: null
   women_only: null
   valid_from: null
@@ -252,7 +253,7 @@
   weekday: 5                 # Sabtu
   start: "17:00"
   end: null
-  price: null
+  price: 50000
   capacity: null
   women_only: null
   valid_from: null

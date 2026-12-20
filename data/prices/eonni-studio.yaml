@@ -1,25 +1,34 @@
-# data/prices/eonni-studio.yaml — PRICE LIST SAMAP YOGA (EONNI Studio programme, teachers Chendra & Maureen).
-# Source: text from Mayna, chat 2026-12-20 (no poster image):
-#   Kelas Private : Private 1 orang = 200.000 · Private (max 3 orang) = 500.000
-#   Kelas Reguler : Per datang = 80.000 · Paket member 10x pertemuan = 700.000 (dalam 2 bulan)
-# Applies to the 7 "Alignment Yoga Lv. 1" rows in data/schedules/eonni-studio.yaml (source_ref eonni-studio__samap-yoga.jpg).
-# Other EONNI weekly-grid classes (Trampoline, Mat Pilates, Hatha Yoga, Barre Intensity, Pound Fit, Yoga, Yoga Prenatal) have NO price yet.
-# NOTE: WA EONNI stays 0812-5599-6773 (Mayna 2026-12-20: the 0821 poster number is wrong; the new poster uploads are not used).
+# data/prices/eonni-studio.yaml — EONNI Studio price lists (two text messages from Mayna, chat 2026-12-20).
+# 1) PRICE LIST SAMAP YOGA (by Teacher Chendra & Maureen):
+#      Kelas Private : Private 1 orang = 200.000 · Private (max 3 orang) = 500.000
+#      Kelas Reguler : Per datang = 80.000 · Paket member 10x pertemuan = 700.000 (dalam 2 bulan)
+# 2) PRICE LIST EONNI STUDIO lainnya:
+#      Yoga (Nina) 70.000 · Mat Pilates (Nina) 50.000 · Hatha Yoga (Maureen) 70.000 · Barre Intensity 50.000
+#      Pound Fit: Rip Stix studio 50.000 / Rip Stix sendiri 45.000; 4x 170.000 / 150.000 (jangka 1,5 bulan)
+#      Trampoline Dance Fitness (Dewasa) 50.000; 4x 170.000 (1 bulan)
+#      Bollywood 45.000; 4x 160.000 (1 bulan)
+#      Yoga Prenatal 85.000; 4x 300.000 (jangka 1–1,5 bulan)
+# Applied to the 7 "Alignment Yoga Lv. 1" rows (Samap Yoga) and the matching weekly-grid rows in data/schedules/eonni-studio.yaml.
+# NOT priced (not in the list): Mat Pilates Spine Corrector (Nina) ×2 rows & Mat Pilates Konnecting Band (Maureen) → null (tanya studio).
+# Bollywood is on the price list but is NOT on the current weekly schedule.
+# WA EONNI stays 0812-5599-6773 (0821 poster number is wrong — Mayna 2026-12-20); 15 poster uploads (data/inbox/eonni-studio__pricelist-01..15.jpg) are archive only, not used.
 # per_session is derived (price ÷ sessions) except where printed.
 
 studio_id: eonni-studio
 currency: IDR
 source: whatsapp
-source_ref: "chat Mayna 2026-12-20 — PRICE LIST SAMAP YOGA by Teacher Chendra & Maureen"
+source_ref: "chat Mayna 2026-12-20 — PRICE LIST SAMAP YOGA + price list EONNI Studio lainnya"
 last_verified: 2026-12-20
 confidence: high
-drop_in_price: 80000
+drop_in_price: null      # varies 45.000–85.000 (Samap Yoga per datang 80.000, Mat Pilates 50.000, Yoga Prenatal 85.000, …)
 notes:
-  - "PRICE LIST SAMAP YOGA by Teacher Chendra & Maureen (program EONNI Studio) — teks dari Mayna 2026-12-20."
-  - "Kelas Reguler: per datang 80.000; paket member 10x pertemuan 700.000 (dalam 2 bulan) → 70.000 per sesi."
-  - "Kelas Private: 1 orang 200.000; maks 3 orang 500.000 (bukan kelas di jadwal mingguan publik)."
-  - "Dipakai untuk 7 kelas \"Alignment Yoga Lv. 1\" (Samap Yoga) di data/schedules/eonni-studio.yaml."
-  - "Kelas lain di jadwal EONNI (weekly grid) belum ada harga → tanya studio."
+  - "PRICE LIST SAMAP YOGA by Teacher Chendra & Maureen (EONNI Studio programme) — teks dari Mayna 2026-12-20."
+  - "Samap Yoga Reguler: per datang 80.000; paket member 10x 700.000 (dalam 2 bulan) → 70.000/sesi. Private: 1 orang 200.000; maks 3 orang 500.000."
+  - "Dipakai untuk 7 kelas \"Alignment Yoga Lv. 1\" di data/schedules/eonni-studio.yaml."
+  - "Pricelist EONNI Studio lainnya (teks dari Mayna 2026-12-20): per datang — Yoga (Nina) 70.000 · Mat Pilates (Nina) 50.000 · Hatha Yoga (Maureen) 70.000 · Barre Intensity 50.000 · Trampoline Dance Fitness (Dewasa) 50.000 · Bollywood 45.000 · Yoga Prenatal 85.000 · Pound Fit 50.000 (Rip Stix studio) / 45.000 (Rip Stix sendiri)."
+  - "Paket 4x: Trampoline 170.000 (1 bulan) · Bollywood 160.000 (1 bulan) · Yoga Prenatal 300.000 (1–1,5 bulan) · Pound Fit 170.000 Rip Stix studio / 150.000 Rip Stix sendiri (1,5 bulan)."
+  - "Belum ada harga (tidak di list): Mat Pilates Spine Corrector (Nina) ×2 dan Mat Pilates Konnecting Band (Maureen). Bollywood ada di pricelist tapi tidak di jadwal mingguan sekarang."
+  - "Harga Pound Fit default = 50.000 (pakai Rip Stix studio); 45.000 kalau bawa Rip Stix sendiri."
 lists:
   - name: samap_yoga_reguler
     title: "PRICE LIST SAMAP YOGA — Kelas Reguler"
@@ -44,3 +53,70 @@ lists:
         price: 500000
         sessions: 1
         per_session: 500000
+  - name: kelas_harian
+    title: "PRICE LIST EONNI STUDIO — per datang"
+    items:
+      - name: "Yoga (Nina)"
+        price: 70000
+        sessions: 1
+        per_session: 70000
+      - name: "Mat Pilates (Nina)"
+        price: 50000
+        sessions: 1
+        per_session: 50000
+      - name: "Hatha Yoga (Maureen)"
+        price: 70000
+        sessions: 1
+        per_session: 70000
+      - name: "Pound Fit — pakai Rip Stix studio"
+        price: 50000
+        sessions: 1
+        per_session: 50000
+      - name: "Pound Fit — pakai Rip Stix sendiri"
+        price: 45000
+        sessions: 1
+        per_session: 45000
+      - name: "Trampoline Dance Fitness (Dewasa)"
+        price: 50000
+        sessions: 1
+        per_session: 50000
+      - name: "Bollywood"
+        price: 45000
+        sessions: 1
+        per_session: 45000
+      - name: "Yoga Prenatal"
+        price: 85000
+        sessions: 1
+        per_session: 85000
+      - name: "Barre Intensity"
+        price: 50000
+        sessions: 1
+        per_session: 50000
+  - name: paket_4x
+    title: "PRICE LIST EONNI STUDIO — paket 4x"
+    items:
+      - name: "Pound Fit 4x — Rip Stix studio"
+        price: 170000
+        sessions: 4
+        per_session: 42500
+        terms: "jangka waktu 1,5 bulan"
+      - name: "Pound Fit 4x — Rip Stix sendiri"
+        price: 150000
+        sessions: 4
+        per_session: 37500
+        terms: "jangka waktu 1,5 bulan"
+      - name: "Trampoline Dance Fitness 4x"
+        price: 170000
+        sessions: 4
+        per_session: 42500
+        terms: "dalam 1 bulan"
+      - name: "Bollywood 4x"
+        price: 160000
+        sessions: 4
+        per_session: 40000
+        terms: "dalam 1 bulan"
+      - name: "Yoga Prenatal 4x"
+        price: 300000
+        sessions: 4
+        per_session: 75000
+        terms: "jangka 1–1,5 bulan"
