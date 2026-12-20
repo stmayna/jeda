@@ -215,7 +215,7 @@ def render_card(s: dict, sched_count: int = 0) -> str:
         links.append(f'<a href="{esc(s["maps_url"])}" target="_blank" rel="noopener">Peta</a>')
     link_html = f'        <p class="links">{" ".join(links)}</p>'
 
-    return f"""    <article class="studio" id="{esc(s['id'])}" data-city="{esc(city)}" data-cats="{esc(' '.join(cats))}" data-name="{esc(str(name).lower())}">
+    return f"""    <article class="studio" id="{esc(s['id'])}" data-city="{esc(city)}" data-cats="{esc(' '.join(cats))}">
       <div class="studio__top">
         <h2>{esc(name)}</h2>
         <span class="city-badge">{esc(CITY_LABEL[city])}</span>
@@ -244,7 +244,7 @@ def render_list_item(c: dict, studio: dict) -> str:
     coach = f' · <span class="sclass__coach">{esc(c["coach"]).replace(" ", "&nbsp;")}</span>' if c.get("coach") else ""
     aria = f'Tanya {c["name"]} hari {DAY_NAMES[c["weekday"]]} jam {c["start"]} ke {studio["name"]} via WhatsApp'
     price = f'<span class="sclass__price">{rupiah(c["price"])}</span>' if c.get("price") else ""
-    return f"""      <li class="sclass" data-city="{esc(studio['city'])}" data-cats="{esc(' '.join(studio.get('categories') or []))}" data-studio="{esc(str(studio['name']).lower())}">
+    return f"""      <li class="sclass" data-city="{esc(studio['city'])}" data-cats="{esc(' '.join(studio.get('categories') or []))}">
         <div class="sclass__when">
           <span class="sclass__time">{esc(time_label(c))}</span>
           {price}
@@ -285,7 +285,7 @@ def render_tt_block(c: dict, studio: dict) -> str:
         "Buka WhatsApp untuk tanya."
     )
     return (
-        f'<a class="ttblk" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" data-studio="{esc(str(studio["name"]).lower())}" '
+        f'<a class="ttblk" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" '
         f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">'
         f'<span class="ttblk__name">{esc(pretty_name(c["name"]))}</span>'
         f'<span class="ttblk__studio">{esc(short)}</span>{coach}{price}</a>'

@@ -30,9 +30,6 @@
   </aside>
 
   <section class="controls" aria-label="Filter">
-    <div class="search">
-      <input id="cari" class="search__input" type="search" placeholder="Cari studio (mis. Lotus, EONNI)…" aria-label="Cari studio" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-    </div>
     <div class="filters" role="group" aria-label="Pilih kota">
       <button type="button" class="filter" data-filter="all" aria-pressed="true">Semua <span class="n">{{N_ALL}}</span></button>
       <button type="button" class="filter" data-filter="banjarbaru" aria-pressed="false">Banjarbaru <span class="n">{{N_BJB}}</span></button>
@@ -51,7 +48,7 @@
   <main id="studios" class="grid">
 {{STUDIO_CARDS}}
   </main>
-  <p class="empty" id="studios-empty" hidden>Tidak ada studio yang cocok dengan pencarian/filter ini. Coba kata kunci lain atau pilih Semua.</p>
+  <p class="empty" id="studios-empty" hidden>Tidak ada studio yang cocok dengan filter ini. Coba pilih Semua / Semua jenis.</p>
 
   <footer>
     <p>Jeda — ambil jeda sebentar untuk dirimu.</p>
