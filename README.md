@@ -38,6 +38,8 @@ uv run --with pyyaml python scripts/build_site.py
 
 Tanya click counts are on via GoatCounter site `jeda` (`GOATCOUNTER_SITE` in `scripts/build_site.py`) — set it to `""` to turn them off, then rebuild `docs/`.
 
+App icons / share image: `python3 scripts/make_icon.py` (needs Pillow + DejaVu fonts for the og card) rewrites the six files in `site/assets/` — edit the 32×32 glyph maps / colours at the top of the script.
+
 Pixel sprites (only if you change the art): `python3 scripts/make_px.py` needs Pillow (`uv run --with pillow python scripts/make_px.py`) and rewrites `site/assets/px-*.png`.
 
 Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages serves `docs/`. Raw API responses are cached in `data/raw/rezerv/` (git-ignored).
@@ -56,6 +58,7 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 | `scripts/build_site.py` | Builds `docs/` from `site/` + `data/studios.yaml` + `data/schedules/*.yaml` |
 | `scripts/rezerv_scrape.py` | Scrapes Rezerv timetables (3 studios) into `data/schedules/<studio>.yaml` |
 | `scripts/make_px.py` | Redraws the pixel mascot sprite sheets `site/assets/px-*.png` (cat 4 frames, rabbit 2, flowers 3 each; palette §7a colours only) |
+| `scripts/make_icon.py` | Generates the app icon set — chibi pixel "jeda." wordmark on pink: `favicon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` (180) and `og-image.png` (1200×630 share card) |
 | `site/vendor/` | Leaflet 1.9.4 + leaflet.markercluster + MapLibre GL 4/5 + leaflet-maplibre-gl (vendored from the Teduh fork; no CDN at runtime). MapLibre scripts are injected lazily by `app.js` after first paint. |
 | `docs/` | Generated static site — served by GitHub Pages |
 
