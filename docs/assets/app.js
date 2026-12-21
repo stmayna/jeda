@@ -346,9 +346,10 @@
   function clusterIcon(c) {
     const cities = new Set(c.getAllChildMarkers().map((m) => m.jedaCity));
     const city = cities.size === 1 ? Array.from(cities)[0] : "";
+    const names = c.getAllChildMarkers().map((m) => m.options.title || "").filter(Boolean).join(", ");
     return L.divIcon({
       className: "jeda-cluster-wrap",
-      html: '<div class="jeda-cluster" data-city="' + city + '"><span>' + c.getChildCount() + "</span></div>",
+      html: '<div class="jeda-cluster" data-city="' + city + '" title="' + names.replace(/"/g, "&quot;") + '"><span>' + c.getChildCount() + "</span></div>",
       iconSize: [34, 34],
       iconAnchor: [17, 17],
     });
@@ -446,6 +447,84 @@
       .catch(() => {});
   }
 
+  // Pin name labels: above the pin by default; slide sideways to stay inside the map, or flip to
+  // bottom/right/left, when they would overlap other labels or pins (lowest overlap cost wins).
+  function boxesOverlap(a, b) {
+    return overlapArea(a, b) > 0;
+  }
+
+  function overlapArea(a, b) {
+    const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+
+  function placeMapLabels() {
+    if (!map || !mapEl) return;
+    const bounds0 = mapEl.getBoundingClientRect();
+    const items = [];
+    for (const m of mapMarkers) {
+      const el = m.getElement ? m.getElement() : null;
+      const tip = m.getTooltip ? m.getTooltip() : null;
+      const tel = tip && tip.getElement ? tip.getElement() : null;
+      if (!el || !tel || !tip._updatePosition) continue;
+      const pin = el.getBoundingClientRect();
+      // ignore markers sitting outside the visible map (their DOM elements still exist off-screen)
+      if (pin.right < bounds0.left - 40 || pin.left > bounds0.right + 40 ||
+          pin.bottom < bounds0.top - 60 || pin.top > bounds0.bottom + 60) continue;
+      items.push({ tip, tel, pin });
+    }
+    if (!items.length) return;
+    const bounds = bounds0;
+    const pins = items.map((it) => it.pin);
+    const placed = [];
+    const order = items.slice().sort((a, b) => a.pin.top - b.pin.top || a.pin.left - b.pin.left);
+    for (const it of order) {
+      const w = it.tel.offsetWidth, h = it.tel.offsetHeight;
+      const cx = (it.pin.left + it.pin.right) / 2 - bounds.left;
+      const naturalLeft = cx - w / 2;
+      const dx = Math.min(Math.max(naturalLeft, 2), Math.max(2, bounds.width - 2 - w)) - naturalLeft;
+      const cands = [
+        ["top", [dx, -34]],
+        ["bottom", [dx, 8]],
+        ["right", [18, -18]],
+        ["left", [-18, -18]],
+        ["bottom", [dx - 24, 8]],
+        ["bottom", [dx + 24, 8]],
+        ["top", [dx - 24, -34]],
+        ["top", [dx + 24, -34]],
+        ["bottom", [dx - 48, 8]],
+        ["bottom", [dx + 48, 8]],
+      ];
+      let best = null;
+      for (const [dir, off] of cands) {
+        it.tip.options.direction = dir;
+        it.tip.options.offset = off;
+        it.tip._updatePosition();
+        const r = it.tel.getBoundingClientRect();
+        let cost = 0;
+        if (r.left < bounds.left + 2) cost += (bounds.left + 2 - r.left) * r.height;
+        if (r.right > bounds.right - 2) cost += (r.right - (bounds.right - 2)) * r.height;
+        if (r.top < bounds.top + 2) cost += (bounds.top + 2 - r.top) * r.width;
+        if (r.bottom > bounds.bottom - 2) cost += (r.bottom - (bounds.bottom - 2)) * r.width;
+        for (const p of pins) if (p !== it.pin) cost += overlapArea(r, p);
+        for (const l of placed) cost += overlapArea(r, l);
+        if (!best || cost < best.cost) best = { dir, off, cost };
+        if (cost === 0) break;
+      }
+      it.tip.options.direction = best.dir;
+      it.tip.options.offset = best.off;
+      it.tip._updatePosition();
+      placed.push(it.tel.getBoundingClientRect());
+    }
+  }
+
+  let mapLabelTimer = null;
+  function scheduleMapLabels() {
+    clearTimeout(mapLabelTimer);
+    mapLabelTimer = setTimeout(placeMapLabels, 60);
+  }
+
   function initMap() {
     if (!mapEl || !mapDataEl || !window.L || !window.L.markerClusterGroup) return;
     let pts = [];
@@ -463,7 +542,7 @@
     for (const city of ["banjarbaru", "banjarmasin"]) {
       const g = L.markerClusterGroup({
         showCoverageOnHover: false,
-        maxClusterRadius: 60,
+        maxClusterRadius: (zoom) => (zoom >= 13 ? 44 : 60),
         animate: false,
         iconCreateFunction: clusterIcon,
       });
@@ -471,13 +550,39 @@
       cityGroups[city] = g;
     }
 
+    // Short map labels: drop the trailing city, unless two studios share the base name
+    // (then add BJB/BJM so they stay distinguishable). Full name stays in title/alt.
+    const baseOf = (name) => name.replace(/\s+(Banjarbaru|Banjarmasin)$/i, "");
+    const baseCount = {};
+    for (const p of pts) {
+      const b = baseOf(p.name);
+      baseCount[b] = (baseCount[b] || 0) + 1;
+    }
+    const mapLabel = (p) => {
+      const b = baseOf(p.name);
+      return baseCount[b] > 1 ? b + (p.city === "banjarbaru" ? " BJB" : " BJM") : b;
+    };
+
     for (const p of pts) {
       const m = L.marker([p.lat, p.lng], { icon: mapPinIcon(p.city), title: p.name, alt: p.name });
       m.jedaCity = p.city;
       m.jedaCats = p.cats || "";
+      // Permanent name label above the pin so the map is readable without tapping.
+      m.bindTooltip(mapLabel(p), {
+        permanent: true,
+        direction: "top",
+        offset: [0, -34],
+        className: "jeda-mapname",
+        opacity: 1,
+      });
       m.on("click", () => openStudio(p.id));
       mapMarkers.push(m);
       if (cityGroups[p.city]) cityGroups[p.city].addLayer(m);
+    }
+    map.on("zoomend moveend", scheduleMapLabels);
+    map.on("zoomend", () => setTimeout(scheduleMapLabels, 300));
+    for (const c of Object.keys(cityGroups)) {
+      cityGroups[c].on("animationend spiderfied unspiderfied", scheduleMapLabels);
     }
     setTimeout(() => map.invalidateSize(), 250);
     useVectorBase();
