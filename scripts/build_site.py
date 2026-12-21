@@ -130,6 +130,20 @@ def class_tanya_event(studio: dict, c: dict) -> tuple[str, str]:
     return path, title
 
 
+def class_key(studio: dict, c: dict) -> str:
+    """Stable id for one class row: ?kelas= deep link + data-kelas."""
+    return f"{studio['id']}--{c['weekday']}-{str(c['start']).replace(':', '')}-{_tanya_slug(c['name'])}"
+
+
+def class_ajak_text(studio: dict, c: dict) -> str:
+    """Opener of the "Ajak" chat template (app.js appends the ?kelas= link)."""
+    when = f"{DAY_NAMES[c['weekday']]} {time_label(c)}"
+    price = f" ({rupiah(c['price'])})" if c.get("price") else ""
+    city = CITY_LABEL.get(studio["city"], studio["city"])
+    place = studio["name"] if city.lower() in studio["name"].lower() else f"{studio['name']}, {city}"
+    return f"Yuk ikut {c['name']} bareng! {when} · {place}{price}."
+
+
 def source_label(classes: list[dict]) -> str:
     parts = []
     if any(c.get("source") == "rezerv" for c in classes):
@@ -260,8 +274,10 @@ def render_list_item(c: dict, studio: dict) -> str:
     coach = f' · <span class="sclass__coach">{esc(c["coach"]).replace(" ", "&nbsp;")}</span>' if c.get("coach") else ""
     aria = f'Tanya {c["name"]} hari {DAY_NAMES[c["weekday"]]} jam {c["start"]} ke {studio["name"]} via WhatsApp'
     tpath, ttitle = class_tanya_event(studio, c)
+    key = class_key(studio, c)
+    ajak_msg = class_ajak_text(studio, c)
     price = f'<span class="sclass__price">{rupiah(c["price"])}</span>' if c.get("price") else ""
-    return f"""      <li class="sclass" data-city="{esc(studio['city'])}" data-cats="{esc(' '.join(studio.get('categories') or []))}" data-studio-id="{esc(studio['id'])}">
+    return f"""      <li class="sclass" data-kelas="{esc(key)}" data-city="{esc(studio['city'])}" data-cats="{esc(' '.join(studio.get('categories') or []))}" data-studio-id="{esc(studio['id'])}">
         <div class="sclass__when">
           <span class="sclass__time">{esc(time_label(c))}</span>
           {price}
@@ -270,7 +286,10 @@ def render_list_item(c: dict, studio: dict) -> str:
           <p class="sclass__name">{esc(pretty_name(c['name']))}{chip}</p>
           <p class="sclass__meta">{esc(studio['name'])}{coach}</p>
         </div>
-        <a class="sclass__ask" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">Tanya</a>
+        <div class="sclass__actions">
+          <a class="sclass__ask" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">Tanya</a>
+          <button type="button" class="sclass__ajak" data-ajak="{esc(key)}" data-ajak-text="{esc(ajak_msg)}" aria-label="Ajak teman ikut {esc(c['name'])} · {esc(DAY_NAMES[c['weekday']])} {esc(c['start'])} di {esc(studio['name'])}">Ajak</button>
+        </div>
       </li>"""
 
 
@@ -302,8 +321,9 @@ def render_tt_block(c: dict, studio: dict) -> str:
         "Buka WhatsApp untuk tanya."
     )
     tpath, ttitle = class_tanya_event(studio, c)
+    key = class_key(studio, c)
     return (
-        f'<a class="ttblk" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" data-studio-id="{esc(studio["id"])}" '
+        f'<a class="ttblk" data-kelas="{esc(key)}" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" data-studio-id="{esc(studio["id"])}" '
         f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">'
         f'<span class="ttblk__name">{esc(pretty_name(c["name"]))}</span>'
         f'<span class="ttblk__studio">{esc(short)}</span>{coach}{price}</a>'
@@ -430,6 +450,7 @@ def render_schedule_section(classes: list[dict], studios: list[dict], studios_by
       </select>
     </div>
     <p class="sched__legend">{legend}</p>
+    <p class="ajakbanner" id="ajak-banner" role="status" hidden></p>
 
     <div class="daytabs" role="group" aria-label="Pilih hari">
 {tabs}

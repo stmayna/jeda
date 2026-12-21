@@ -344,6 +344,35 @@ a { color: inherit; }
 .sclass__ask:hover { background: var(--pink-light); }
 .sclass__ask:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
 
+.sclass__actions { display: flex; align-items: center; gap: 6px; }
+
+/* phones: the two buttons drop to their own row so the class name keeps its width */
+@media (max-width: 639px) {
+  .sclass { grid-template-columns: auto 1fr; row-gap: 4px; }
+  .sclass__when { grid-column: 1; grid-row: 1; }
+  .sclass__body { grid-column: 2; grid-row: 1; }
+  .sclass__actions { grid-column: 1 / -1; grid-row: 2; justify-content: flex-end; }
+}
+
+.sclass__ajak {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 6px 12px;
+  border: 1px solid transparent; border-radius: 999px;
+  background: var(--pink-light); color: var(--rose-deep);
+  font: inherit; font-size: .82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.sclass__ajak:hover { border-color: var(--pink); }
+.sclass__ajak:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+/* "Kamu diajak ikut kelas ini" (?kelas= deep link) */
+.ajakbanner {
+  margin: 0 0 12px; padding: 8px 12px;
+  border: 1px dashed var(--pink); border-radius: var(--radius-sm);
+  background: var(--pink-light); color: var(--rose-deep);
+  font-size: .86rem; font-weight: 600;
+}
+.sclass.is-ajak { background: var(--pink-light); border-radius: 10px; box-shadow: 0 0 0 4px var(--pink-light); }
+
 .sched__note { margin: 4px 0 0; color: var(--text-muted); font-size: .84rem; }
 
 /* Studio directory heading (inside main#studios grid) */

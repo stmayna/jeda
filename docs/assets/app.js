@@ -13,6 +13,7 @@
   const schedSub = document.getElementById("sched-sub");
   const emptyEl = document.getElementById("studios-empty");
   const legendEl = document.querySelector(".sched__legend");
+  const ajakBanner = document.getElementById("ajak-banner");
   const studioPick = document.getElementById("studio-pick");
   const listPane = document.getElementById("sched-list");
   const calPane = document.getElementById("sched-cal");
@@ -88,6 +89,7 @@
   }
 
   function setDay(day, remember) {
+    if (remember) clearAjakTarget();
     if (!dayBtns.some((b) => b.dataset.day === String(day))) day = today >= 0 ? today : 0;
     activeDay = Number(day);
     for (const b of dayBtns) {
@@ -174,6 +176,7 @@
   }
 
   function setCity(city, remember) {
+    if (remember) clearAjakTarget();
     if (!buttons.some((btn) => btn.dataset.filter === city)) city = "all";
     currentCity = city;
     applyFilters();
@@ -186,6 +189,7 @@
   }
 
   function setCat(cat, remember) {
+    if (remember) clearAjakTarget();
     if (!catButtons.some((btn) => btn.dataset.cat === cat)) cat = "all";
     currentCat = cat;
     applyFilters();
@@ -198,6 +202,7 @@
   }
 
   function setStudio(id, remember) {
+    if (remember) clearAjakTarget();
     if (!studioPick || !Array.from(studioPick.options).some((o) => o.value === id)) id = "all";
     currentStudio = id;
     if (studioPick && studioPick.value !== id) studioPick.value = id;
@@ -225,6 +230,7 @@
   }
 
   function setView(view, remember) {
+    if (remember) clearAjakTarget();
     if (!viewBtns.some((b) => b.dataset.view === view)) view = "list";
     if (listPane) listPane.hidden = view !== "list";
     if (calPane) calPane.hidden = view !== "kalender";
@@ -242,6 +248,83 @@
 
   for (const btn of viewBtns) {
     btn.addEventListener("click", () => setView(btn.dataset.view, true));
+  }
+
+  // ---------- ajak teman: shareable ?kelas= link + chat template (Grab/Gojek-style "ajak") ----------
+
+  function ajakLink(key) {
+    // Always share the primary domain, even when the page is opened on the github.io mirror.
+    const onGitHub = /\.github\.io$/i.test(window.location.hostname);
+    const base = onGitHub ? "https://jeda.mayden.id/" : window.location.origin + window.location.pathname;
+    return base + "?kelas=" + encodeURIComponent(key);
+  }
+
+  function trackAjak(key, title) {
+    const gc = window.goatcounter;
+    if (gc && typeof gc.count === "function") {
+      try { gc.count({ path: "/ajak/" + key, title: title || "Ajak teman", event: true }); } catch (err) {}
+    }
+  }
+
+  function shareAjak(btn) {
+    const key = btn.dataset.ajak;
+    if (!key) return;
+    const text = (btn.dataset.ajakText || "Yuk ikut kelas ini bareng!") + "\n" + ajakLink(key);
+    trackAjak(key, btn.dataset.ajakText);
+    if (navigator.share) {
+      navigator.share({ text }).catch((err) => {
+        if (err && err.name === "AbortError") return;
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+      });
+      return;
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target instanceof Element ? e.target.closest("[data-ajak]") : null;
+    if (btn) shareAjak(btn);
+  });
+
+  function clearAjakTarget() {
+    document.querySelectorAll(".sclass.is-ajak").forEach((el) => el.classList.remove("is-ajak"));
+    if (ajakBanner) ajakBanner.hidden = true;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("kelas")) {
+      url.searchParams.delete("kelas");
+      history.replaceState(null, "", url);
+    }
+  }
+
+  function showAjakTarget() {
+    const key = params.get("kelas");
+    if (!key) return;
+    const row = Array.from(document.querySelectorAll(".sclass[data-kelas]")).find((el) => el.dataset.kelas === key);
+    if (!row) return;
+    const day = row.closest(".sday") ? Number(row.closest(".sday").dataset.day) : 0;
+    setCity("all", false);
+    setCat("all", false);
+    setStudio("all", false);
+    setView("list", false);
+    setDay(day, false);
+    row.classList.add("is-ajak");
+    if (ajakBanner) {
+      const nameEl = row.querySelector(".sclass__name");
+      const metaEl = row.querySelector(".sclass__meta");
+      const name = nameEl && nameEl.firstChild ? nameEl.firstChild.textContent.trim() : "kelas ini";
+      const studio = metaEl && metaEl.firstChild ? metaEl.firstChild.textContent.replace(/\s*·\s*$/, "").trim() : "";
+      ajakBanner.textContent = "Kamu diajak ikut " + name + (studio ? " · " + studio : "") + " — tanya slot lewat tombol Tanya.";
+      ajakBanner.hidden = false;
+    }
+    if (dayTabs) {
+      const active = dayBtns.find((b) => b.getAttribute("aria-pressed") === "true");
+      if (active) {
+        const r = active.getBoundingClientRect();
+        const tr = dayTabs.getBoundingClientRect();
+        dayTabs.scrollLeft += Math.round(r.left - tr.left) - 8;
+      }
+    }
+    requestAnimationFrame(() => row.scrollIntoView({ block: "center" }));
   }
 
 
@@ -421,4 +504,5 @@
       dayTabs.scrollLeft += Math.round(r.left - tr.left) - 8;
     }
   }
+  showAjakTarget();
 })();
