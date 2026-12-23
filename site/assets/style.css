@@ -523,3 +523,5 @@ a { color: inherit; }
   * { transition: none !important; }
   .px { animation: none !important; }
 }
+
+.footnote { font-size: .78rem; color: var(--text-muted); }

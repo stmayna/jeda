@@ -49,6 +49,7 @@ Commit `data/` and the regenerated `docs/`, then push to `main`. GitHub Pages se
 | Path | What it is |
 |---|---|
 | `AGENTS.md` | Project context + rules for coding agents (incl. §7a colour palette) |
+| `SECURITY.md` | Security policy + responsible-use rules for the studio data and WhatsApp message templates (no spam/scraping; studio correction/removal) |
 | `data/studios.yaml` | 8 studios — contacts, booking links, schedule source |
 | `data/schedules/` | Weekly class templates per studio (approved) — with `price` per class |
 | `data/prices/` | Price lists collected 2026-12-18 (data only; `class price` already copied into schedules) |
@@ -108,6 +109,12 @@ Rezerv packages: `GET https://customer-api.rezerv.co/v1/pricing/package` with th
 The drop-in price is copied into each class row's `price` (IDR) in `data/schedules/<studio>.yaml` and shown in the schedule — **Daftar**: under the time; **Kalender**: last line of the block. 156 of 160 rows have a price; still `null` (no price shown): EONNI's `Mat Pilates Spine Corrector` ×2 + `Mat Pilates Konnecting Band` (not in the price list) and Sunshine's `Poundfit x Mat Pilates`. Matching used: Agape group class 413.402, `… with Trainee` 299.969; Sama Sculpt 182.301; REBATIQ 75.000; Lotus per class price list (HATHA BY HERFA 60k, HATHA / VINYASA 65k, …); Shavasana per class list + reformer 200.000 (single drop-in, promo 150k not used); Sunshine yoga 55.000; EONNI Samap Yoga 80.000 (per datang), Yoga 70.000, Mat Pilates 50.000, Hatha Yoga 70.000, Barre Intensity 50.000, Trampoline 50.000, Yoga Prenatal 85.000, Pound Fit 50.000 (Rip Stix studio; 45.000 if own; paket 4x 150.000–300.000 stored in the price file only).
 
 EONNI Studio: **Samap Yoga** (7 `Alignment Yoga Lv. 1` rows @ 80.000) and the other weekly-grid classes are priced from the 20 Dec 2026 text (Yoga 70.000 · Mat Pilates 50.000 · Hatha Yoga 70.000 · Barre Intensity 50.000 · Trampoline 50.000 · Yoga Prenatal 85.000 · Pound Fit 50.000); 3 EONNI rows still have no price (Mat Pilates Spine Corrector ×2, Mat Pilates Konnecting Band). **Bollywood** (45.000) is on the price list but not on the current schedule; the 4x packages are stored in the price file only. The 15 EONNI price-list uploads saved as `data/inbox/eonni-studio__pricelist-01..15.jpg` (chat upload 2026-12-20 15:13 that never reached the chat) are archived for reference only — not transcribed (Mayna: the new poster is not used; WA stays 0812-5599-6773).
+
+## Security & responsible use
+
+See `SECURITY.md`. Short version: the site is static (no login, no server, no cookies); studio contacts and the "Tanya" template are for a person asking a studio about a class — not for scraping, bulk messaging, spam, or impersonation. Jeda never sends WhatsApp messages automatically. Only `jeda.mayden.id` (+ `stmayna.github.io/jeda`) is official. Report issues privately via GitHub Security advisories.
+
+Hardening: CSP + referrer meta, `rel="noopener noreferrer"`, `robots.txt` (search allowed, bulk/AI scrapers disallowed), `.well-known/security.txt`, GitHub secret scanning + push protection, Dependabot alerts, private vulnerability reporting, Actions local-only/read-only, ruleset `protect-main` (no force-push/delete), Pages HTTPS enforced.
 
 ## Data rules
 

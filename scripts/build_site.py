@@ -214,12 +214,12 @@ def render_card(s: dict, sched_count: int = 0) -> str:
     booking_url = s.get("booking_url")
     if booking_url:
         ghost = (
-            f'        <a class="btn btn--ghost" href="{esc(booking_url)}" target="_blank" rel="noopener">'
+            f'        <a class="btn btn--ghost" href="{esc(booking_url)}" target="_blank" rel="noopener noreferrer">'
             f"Jadwal di {esc(platform)}</a>"
         )
     elif schedule_url and schedule_url != "image":
         ghost = (
-            f'        <a class="btn btn--ghost" href="{esc(schedule_url)}" target="_blank" rel="noopener">'
+            f'        <a class="btn btn--ghost" href="{esc(schedule_url)}" target="_blank" rel="noopener noreferrer">'
             "Jadwal di Instagram</a>"
         )
     else:
@@ -240,9 +240,9 @@ def render_card(s: dict, sched_count: int = 0) -> str:
 
     links = []
     if s.get("instagram"):
-        links.append(f'<a href="{esc(s["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
+        links.append(f'<a href="{esc(s["instagram"])}" target="_blank" rel="noopener noreferrer">Instagram</a>')
     if s.get("maps_url"):
-        links.append(f'<a href="{esc(s["maps_url"])}" target="_blank" rel="noopener">Peta</a>')
+        links.append(f'<a href="{esc(s["maps_url"])}" target="_blank" rel="noopener noreferrer">Peta</a>')
     link_html = f'        <p class="links">{" ".join(links)}</p>'
 
     return f"""    <article class="studio" id="{esc(s['id'])}" data-city="{esc(city)}" data-cats="{esc(' '.join(cats))}">
@@ -259,7 +259,7 @@ def render_card(s: dict, sched_count: int = 0) -> str:
       </dl>{schedline}
 {note_html}
       <div class="actions">
-        <a class="btn btn--primary" data-tanya="/tanya/{esc(s['id'])}/studio-wa" data-tanya-title="Tanya {esc(name)} via WhatsApp" href="{esc(wa)}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+        <a class="btn btn--primary" data-tanya="/tanya/{esc(s['id'])}/studio-wa" data-tanya-title="Tanya {esc(name)} via WhatsApp" href="{esc(wa)}" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a>
 {ghost}
 {link_html}
       </div>
@@ -287,7 +287,7 @@ def render_list_item(c: dict, studio: dict) -> str:
           <p class="sclass__meta">{esc(studio['name'])}{coach}</p>
         </div>
         <div class="sclass__actions">
-          <a class="sclass__ask" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">Tanya</a>
+          <a class="sclass__ask" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener noreferrer" aria-label="{esc(aria)}">Tanya</a>
           <button type="button" class="sclass__ajak" data-ajak="{esc(key)}" data-ajak-text="{esc(ajak_msg)}" aria-label="Ajak teman ikut {esc(c['name'])} · {esc(DAY_NAMES[c['weekday']])} {esc(c['start'])} di {esc(studio['name'])}">Ajak</button>
         </div>
       </li>"""
@@ -324,7 +324,7 @@ def render_tt_block(c: dict, studio: dict) -> str:
     key = class_key(studio, c)
     return (
         f'<a class="ttblk" data-kelas="{esc(key)}" data-tanya="{esc(tpath)}" data-tanya-title="{esc(ttitle)}" data-city="{esc(studio["city"])}" data-cats="{esc(" ".join(studio.get("categories") or []))}" data-studio-id="{esc(studio["id"])}" '
-        f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener" aria-label="{esc(aria)}">'
+        f'href="{esc(class_ask_link(studio, c))}" target="_blank" rel="noopener noreferrer" aria-label="{esc(aria)}">'
         f'<span class="ttblk__name">{esc(pretty_name(c["name"]))}</span>'
         f'<span class="ttblk__studio">{esc(short)}</span>{coach}{price}</a>'
     )
